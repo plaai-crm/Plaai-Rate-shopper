@@ -248,6 +248,56 @@ details p{font-size:13px;color:var(--muted);line-height:1.6}
 .section-nav button{flex:1;justify-content:center}
 .report-controls{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;align-items:end}
 @media(max-width:820px){.report-controls{grid-template-columns:1fr}.section-nav button{flex:auto}}
+
+/* ---------- Executive presentation layer ---------- */
+:root{
+  --bg:#07111d;--panel:#0d1a29;--panel2:#122235;--line:#20364d;
+  --text:#f4f7fb;--muted:#91a6bc;--brand:#23c7b8;--brand2:#18a99d;
+  --gold:#dcb869;--shadow:0 18px 48px rgba(0,0,0,.28);--radius:18px;
+}
+body{background:
+  radial-gradient(circle at 12% 0%,rgba(35,199,184,.08),transparent 28%),
+  radial-gradient(circle at 88% 0%,rgba(220,184,105,.07),transparent 25%),var(--bg)}
+.wrap{max-width:1380px;padding:22px 24px 72px}
+header.top{padding:18px 22px;background:rgba(13,26,41,.92);border-color:rgba(255,255,255,.08);
+  box-shadow:0 12px 40px rgba(0,0,0,.22);backdrop-filter:blur(18px)}
+.logo{background:linear-gradient(145deg,#30d4c4,#118c83);box-shadow:0 8px 22px rgba(35,199,184,.2)}
+.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:.01em}
+.brand-sub{letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.hotelbar{margin-top:20px}.hotelbar .label{text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.hotel-cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hcard{padding:15px 16px;background:rgba(13,26,41,.82);border-color:rgba(255,255,255,.08)}
+.hcard:hover{transform:translateY(-1px)}.hcard.active{background:linear-gradient(145deg,rgba(35,199,184,.13),rgba(13,26,41,.96))}
+nav.tabs{position:sticky;top:8px;z-index:20;padding:7px;background:rgba(7,17,29,.9);border:1px solid rgba(255,255,255,.07);
+  border-radius:15px;backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+nav.tabs button{background:transparent;border-color:transparent;padding:10px 13px;font-size:12.5px}
+nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
+.card{background:rgba(13,26,41,.88);border-color:rgba(255,255,255,.08);box-shadow:var(--shadow);padding:22px}
+.exec-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.75fr);gap:16px;margin-bottom:16px}
+.exec-main{position:relative;overflow:hidden;padding:30px;border-radius:22px;background:
+  radial-gradient(circle at 90% 15%,rgba(35,199,184,.18),transparent 30%),
+  linear-gradient(135deg,#10283a,#0d1a29 62%);border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow)}
+.exec-main::after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.06);
+  border-radius:50%;right:-72px;bottom:-105px}
+.exec-eyebrow{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.exec-main h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.12;margin:10px 0 8px;font-weight:500}
+.exec-main .lead{max-width:700px;color:#b7c6d5;font-size:14px;line-height:1.65;margin:0}
+.exec-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.exec-meta .pill{background:rgba(5,15,24,.45)}
+.exec-side{padding:22px;border-radius:22px;background:linear-gradient(150deg,#142437,#0c1826);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+.exec-side h3{margin:2px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.decision-list{display:grid;gap:9px}.decision{padding:11px 12px;border-radius:11px;background:rgba(255,255,255,.035);
+  border-left:3px solid var(--gold);font-size:12.5px;line-height:1.5;color:#c4d1de}
+.decision strong{display:block;color:#fff;margin-bottom:2px}
+.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{min-height:140px;padding:18px;background:linear-gradient(155deg,#14273a,#0e1d2c);border-color:rgba(255,255,255,.08)}
+.kpi .k-t{text-transform:uppercase;letter-spacing:.075em;font-size:10.5px}.kpi .k-v{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:500;margin-top:18px}
+.kpi .k-d{margin-top:9px}.exec-section-title{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:16px}
+.exec-section-title h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:500}
+.data-confidence{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11.5px}
+.confidence-ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--green);font-size:9px;color:#fff}
+#groupTable th{padding-top:12px;padding-bottom:12px}#groupTable td{padding-top:14px;padding-bottom:14px}
+@media(max-width:980px){.exec-hero{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{padding:12px 12px 50px}.exec-main{padding:22px}.exec-main h1{font-size:27px}.kpi-grid{grid-template-columns:1fr}.kpi{min-height:auto}}
 </style>
 </head>
 <body>
@@ -303,16 +353,36 @@ details p{font-size:13px;color:var(--muted);line-height:1.6}
 
   <!-- DASHBOARD -->
   <section class="view active" id="view-dash">
+    <div class="exec-hero">
+      <div class="exec-main">
+        <div class="exec-eyebrow">Owner & Executive Briefing</div>
+        <h1>ภาพรวมผลประกอบการ<br><span id="dashHotelName">—</span></h1>
+        <p class="lead">สรุปข้อมูลที่จำเป็นต่อการตัดสินใจด้านรายได้ ราคา และความต้องการตลาด โดยแสดงเฉพาะข้อมูลที่ตรวจสอบแหล่งที่มาและเวลาอัปเดตได้</p>
+        <div class="exec-meta">
+          <span class="pill" id="execDate">—</span>
+          <span class="pill">รอบรายงานประจำวัน</span>
+          <span class="pill" id="execDataLabel">กำลังตรวจสอบข้อมูล</span>
+        </div>
+      </div>
+      <aside class="exec-side">
+        <div class="exec-eyebrow">Management Attention</div>
+        <h3>ประเด็นที่ควรพิจารณา</h3>
+        <div class="decision-list" id="decisionList"></div>
+      </aside>
+    </div>
     <div class="card">
-      <div class="page-kicker">หน้าแสดงผล · ข้อมูลจริงเท่านั้น</div>
-      <h2>ภาพรวมวันนี้ · <span class="em" id="dashHotelName">—</span></h2>
-      <p class="desc">จะแสดงตัวเลขเมื่อเชื่อม PMS/Channel Manager และมีเวลาซิงก์ล่าสุดที่ตรวจสอบได้เท่านั้น</p>
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Performance Snapshot</div><h2>ตัวชี้วัดสำคัญวันนี้</h2></div>
+        <div class="data-confidence"><span class="confidence-ring" id="confidenceRing">—</span><span id="confidenceText">กำลังตรวจสอบความครบถ้วน</span></div>
+      </div>
       <div class="status-strip" id="dashDataStatus"></div>
       <div class="kpi-grid" id="kpiGrid"></div>
     </div>
     <div class="card" id="groupCard">
-      <h2>เปรียบเทียบทุกโรงแรมในกลุ่ม</h2>
-      <p class="desc">เรียงตามรายได้ต่อห้อง (RevPAR)</p>
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Portfolio Performance</div><h2>เปรียบเทียบโรงแรมในกลุ่ม</h2></div>
+        <div class="desc">เรียงตาม RevPAR เพื่อเห็นผลงานและจุดที่ต้องติดตาม</div>
+      </div>
       <div style="overflow-x:auto">
         <table id="groupTable">
           <thead><tr><th>โรงแรม</th><th class="num">Occ</th><th class="num">ADR</th>
@@ -805,14 +875,35 @@ function renderDash() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
   const k = h.kpi || {};
   $("#dashHotelName").textContent = h.name;
+  $("#execDate").textContent = new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   $("#dashDataStatus").innerHTML = statusHTML("PMS", connectorFor(h, "pms")) + statusHTML("Channel Manager", connectorFor(h, "channel"));
   if (!hasRealKpi(h)) {
+    $("#execDataLabel").textContent = "ยังไม่มีข้อมูลที่ยืนยันแล้ว";
+    $("#confidenceRing").textContent = "0%";
+    $("#confidenceRing").style.borderColor = "var(--red)";
+    $("#confidenceText").textContent = "ยังไม่พร้อมสำหรับการตัดสินใจ";
+    $("#decisionList").innerHTML = `<div class="decision"><strong>รอข้อมูลจาก PMS</strong>ยังไม่ควรใช้ตัวเลขเพื่อกำหนดราคา หรือนำเสนอผลประกอบการ</div>
+      <div class="decision"><strong>ตรวจการรับรายงานรายวัน</strong>ยืนยันชื่อโรงแรม วันที่รายงาน และเวลาที่นำเข้าล่าสุด</div>`;
     $("#kpiGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><b>ยังไม่มีข้อมูลจริงสำหรับภาพรวมวันนี้</b>เชื่อม PMS และซิงก์ยอดขายรายวันสำเร็จก่อน ระบบจึงจะแสดง Occupancy, ADR, RevPAR และรายได้</div>`;
     $("#groupTable tbody").innerHTML = DATA.hotels.map(hh => `<tr><td><b>${esc(hh.name)}</b></td><td colspan="4" style="text-align:center;color:var(--muted)">${hasRealKpi(hh) ? "มีข้อมูลพร้อมใช้งาน" : "— ไม่แสดงตัวเลข: ยังไม่เชื่อม PMS —"}</td><td><span class="tag ${hasRealKpi(hh) ? "g" : "gray"}">${hasRealKpi(hh) ? "พร้อมใช้" : "ไม่มีข้อมูล"}</span></td></tr>`).join("");
     return;
   }
+  $("#execDataLabel").textContent = "ข้อมูลพร้อมนำเสนอ";
+  const connectedCount = ["pms", "channel", "rate", "event"].filter(t => isConnected(h, t)).length;
+  const confidence = Math.round(connectedCount / 4 * 100);
+  $("#confidenceRing").textContent = confidence + "%";
+  $("#confidenceRing").style.borderColor = confidence >= 75 ? "var(--green)" : confidence >= 50 ? "var(--gold)" : "var(--red)";
+  $("#confidenceText").textContent = confidence >= 75 ? "ข้อมูลครบถ้วนระดับสูง" : "ข้อมูลการขายพร้อม · ข้อมูลตลาดยังไม่ครบ";
   const occDelta = (k.occ || 0) - (k.occLast || 0);
   const revDelta = k.revLast ? ((k.mtd - k.revLast) / k.revLast * 100) : 0;
+  const decisions = [];
+  if (k.occ >= 85) decisions.push(["โอกาสเพิ่มรายได้", `Occupancy ${k.occ}% ควรทบทวนการขึ้นราคาและข้อจำกัดการเข้าพัก`]);
+  else if (k.occ < 55) decisions.push(["เร่งสร้าง Demand", `Occupancy ${k.occ}% ควรตรวจราคา คู่แข่ง และกิจกรรมกระตุ้นยอดขาย`]);
+  else decisions.push(["รักษาสมดุลราคา", `Occupancy ${k.occ}% อยู่ในระดับปกติ ติดตาม Pickup ก่อนเปลี่ยนราคา`]);
+  if (revDelta < 0) decisions.push(["รายได้ต้องติดตาม", `MTD ต่ำกว่าฐานเปรียบเทียบ ${Math.abs(revDelta).toFixed(1)}% ควรตรวจ Segment และ ADR`]);
+  else decisions.push(["แนวโน้มรายได้", `MTD สูงกว่าฐานเปรียบเทียบ ${revDelta.toFixed(1)}% รักษาคุณภาพราคาและส่วนผสมช่องทาง`]);
+  if (!isConnected(h, "rate")) decisions.push(["ข้อมูลตลาดยังไม่ครบ", "ยังไม่มีราคาคู่แข่งที่ยืนยันแหล่งที่มา จึงไม่ควรสรุปตำแหน่งราคา"]);
+  $("#decisionList").innerHTML = decisions.slice(0, 3).map(([title, note]) => `<div class="decision"><strong>${title}</strong>${note}</div>`).join("");
   const cards = [
     { t: "อัตราเข้าพักวันนี้", ic: "🛏️", v: (k.occ || 0) + "%", d: (occDelta >= 0 ? "▲ +" : "▼ ") + occDelta + " จุด vs เดือนก่อน", cls: occDelta >= 0 ? "up" : "down" },
     { t: "ADR (ราคาขายเฉลี่ย)", ic: "💵", v: baht(k.adr), d: "ราคาฐาน " + baht(h.base_rate), cls: "flat" },

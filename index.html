@@ -257,7 +257,7 @@ details p{font-size:13px;color:var(--muted);line-height:1.6}
     </div>
     <div class="top-right">
       <span class="pill"><span class="who" id="whoName">—</span> <span class="role-badge" id="whoRole"></span></span>
-      <span class="pill" id="modePill"><span class="dot" id="modeDot"></span><span id="modeText">Demo</span></span>
+      <span class="pill" id="modePill"><span class="dot" id="modeDot"></span><span id="modeText">Live</span></span>
       <span class="pill" id="idlePill">⏱️ <span id="idleLeft">30:00</span></span>
       <button class="btn ghost sm" id="logoutBtn">ออกจากระบบ</button>
     </div>
@@ -549,6 +549,11 @@ function boot() {
     $("#loginBtn").disabled = true;
     return;
   }
+  if (!window.supabase) {
+    $("#loginHint").innerHTML = "⚠️ โหลดไลบรารี Supabase ไม่ได้ — ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าใหม่";
+    $("#loginBtn").disabled = true;
+    return;
+  }
   SB = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
   $("#loginHint").innerHTML = "บัญชีเริ่มต้น เช่น <b>owner / 1111</b> · <b>prime / 3333</b> (เปลี่ยนรหัสได้ในหน้าจัดการระบบ)";
   $("#loginForm").addEventListener("submit", doLogin);
@@ -575,7 +580,7 @@ async function doLogin(e) {
   $("#loginBtn").disabled = true; $("#loginBtn").innerHTML = '<span class="spin"></span> กำลังเข้าสู่ระบบ...';
   const { data, error } = await SB.rpc("login", { p_username: u, p_password: p });
   $("#loginBtn").disabled = false; $("#loginBtn").textContent = "เข้าสู่ระบบ";
-  if (error) { showLoginErr("เชื่อมต่อระบบไม่ได้ ตรวจสอบการตั้งค่า Supabase / อินเทอร์เน็ต"); return; }
+  if (error) { console.error("login error:", error); showLoginErr("เชื่อมต่อระบบไม่ได้ ตรวจสอบการตั้งค่า Supabase / อินเทอร์เน็ต"); return; }
   if (!data.ok) { showLoginErr(data.error || "เข้าสู่ระบบไม่สำเร็จ"); return; }
   SESSION = { token: data.token, user: data.user };
   localStorage.setItem(SESS_KEY, JSON.stringify(SESSION));
@@ -598,6 +603,8 @@ async function startApp() {
   $("#whoName").textContent = SESSION.user.username;
   const roleLabel = { owner: "Owner", revenue_manager: "Revenue", hotel_manager: "ผจก.ตึก" }[role()] || role();
   $("#whoRole").textContent = roleLabel;
+  $("#modeText").textContent = "Live";
+  $("#modeDot").classList.add("live");
   // ซ่อนแท็บ/ปุ่มตามสิทธิ์
   $("#tabAdmin").style.display = isOwner() ? "" : "none";
   $$(".mgr-only").forEach(el => el.style.display = isManager() ? "" : "none");

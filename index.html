@@ -386,6 +386,11 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 .sales-card .priority{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800}
 .sales-card h3{font-size:15px;margin:5px 0 7px}.sales-card p{font-size:11.5px;color:#b9c7d5;line-height:1.55;margin:0}
 .sales-card .target{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+.account-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.account-list a{font-size:10.5px;color:#cfeeea;border:1px solid rgba(35,199,184,.28);background:rgba(35,199,184,.07);padding:5px 8px;border-radius:999px;text-decoration:none}.account-list a:hover{border-color:var(--brand)}
+.event-typebar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.event-typebar button{border:1px solid var(--line);background:#0d1926;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font:inherit;font-size:11.5px}.event-typebar button.active{background:var(--brand);border-color:var(--brand);color:#05201f;font-weight:800}.demand-up{color:#7de0a8}.demand-down{color:#ff9b9b}.demand-mixed{color:var(--gold)}
+.invest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px;margin-top:15px}.invest-card{padding:18px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:linear-gradient(155deg,#14273a,#0d1926)}.invest-head{display:flex;justify-content:space-between;gap:12px}.invest-rank{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;font-weight:800}.invest-card h3{margin:5px 0 4px;font-size:18px}.invest-score{min-width:52px;height:52px;border:1px solid rgba(35,199,184,.35);border-radius:50%;display:grid;place-items:center;color:#fff;font:700 19px Georgia,serif}.invest-benchmark{margin:13px 0;padding:11px;border-radius:11px;background:rgba(35,199,184,.07);font-size:11px;color:#c7d6e4;line-height:1.5}.invest-row{font-size:11.5px;color:#b9c7d5;line-height:1.55;margin:7px 0}.invest-row b{color:#fff}.invest-risk{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:#e5bd78;line-height:1.5}.invest-source{margin-top:10px;font-size:10.5px}.invest-source a{color:#75d8cf}.invest-method{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.invest-method div{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0d1926;font-size:10.5px;color:var(--muted);line-height:1.45}.invest-method b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+@media(max-width:800px){.invest-method{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.invest-method{grid-template-columns:1fr}}
 .market-entry{margin:16px 0;padding:17px;border:1px solid rgba(35,199,184,.28);border-radius:15px;background:rgba(35,199,184,.055)}
 .market-entry-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}.market-entry-head h3{margin:0 0 3px;font-size:15px}.market-entry-head p{margin:0;color:var(--muted);font-size:11.5px}
 .market-input-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr)) auto;gap:9px;align-items:end}
@@ -441,6 +446,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     <button data-tab="comp">💰 ราคาวันนี้</button>
     <button data-tab="event">📅 Event ออนไลน์</button>
     <button data-tab="market">🗺️ ตลาดและโอกาสขาย</button>
+    <button data-tab="invest">🏨 ทำเลน่าลงทุน</button>
     <button data-tab="report">🗂️ บันทึกผู้บริหาร</button>
     <button data-tab="review">💬 Social Listening</button>
     <button data-tab="admin" id="tabAdmin">🔐 จัดการระบบ</button>
@@ -486,6 +492,27 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
           <tbody></tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- INVESTMENT LOCATIONS -->
+  <section class="view" id="view-invest">
+    <div class="card">
+      <div class="page-kicker">Hotel Investment Radar · ข้อมูลประกอบการคัดกรอง</div>
+      <h2>โซนโรงแรมที่น่าศึกษาต่อในประเทศไทย</h2>
+      <p class="desc">ไม่มีทำเลใด “เต็มตลอด” หน้านี้ใช้ข้อมูลอัตราเข้าพักจากกระทรวงการท่องเที่ยวฯ ร่วมกับตัวขับเคลื่อนดีมานด์และความเสี่ยง เพื่อเลือกพื้นที่ไปทำ Feasibility Study ต่อ</p>
+      <div class="market-alert"><b>ก่อนซื้อที่หรือเซ็นสัญญา:</b> ต้องตรวจ Occupancy, ADR, RevPAR, จำนวนห้องใหม่ใน Pipeline, ราคาที่ดิน และดีมานด์รายวันระดับอำเภออีกครั้ง คะแนนด้านล่างเป็นการคัดกรองเบื้องต้น ไม่ใช่คำแนะนำลงทุน</div>
+      <div class="invest-method">
+        <div><b>40%</b>ความแข็งแรงของอัตราเข้าพัก</div><div><b>25%</b>ความหลากหลายของดีมานด์</div><div><b>20%</b>ความสม่ำเสมอตลอดปี</div><div><b>15%</b>ความเสี่ยงด้าน Supply/ฤดูกาล</div>
+      </div>
+      <div class="market-filter" id="investFilter">
+        <button data-invest-filter="all" class="active">ทั้งหมด</button>
+        <button data-invest-filter="mixed">ดีมานด์ผสม</button>
+        <button data-invest-filter="leisure">ท่องเที่ยว</button>
+        <button data-invest-filter="industrial">อุตสาหกรรม</button>
+      </div>
+      <div class="invest-grid" id="investmentGrid"></div>
+      <div class="src">Benchmark ล่าสุดที่ใช้: ครึ่งปีแรก 2568 — ภาคใต้ 76.50%, กรุงเทพฯ 75.11%, ภาคตะวันออก 75.10% · แหล่งข้อมูล: กองเศรษฐกิจการท่องเที่ยวและกีฬา</div>
     </div>
   </section>
 
@@ -608,6 +635,16 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 
       <div id="notifyBanner"></div>
 
+      <div class="event-typebar" id="eventTypeFilter">
+        <button data-event-type="all" class="active">ทั้งหมด</button>
+        <button data-event-type="holiday">วันหยุดไทย/จีน</button>
+        <button data-event-type="concert">คอนเสิร์ต</button>
+        <button data-event-type="golf">กอล์ฟ</button>
+        <button data-event-type="academic">แข่งขันวิชาการ</button>
+        <button data-event-type="government_exam">สอบราชการ</button>
+        <button data-event-type="other">งานอื่น</button>
+      </div>
+
       <div class="hr"></div>
       <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:6px">พื้นที่ที่สนใจ (คลิกวงกลมเพื่อเปิด/ปิด)</div>
       <div class="chips" id="areaChips"></div>
@@ -659,6 +696,15 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
         </table>
       </div>
       <div class="src" id="marketFootnote"></div>
+    </div>
+    <div class="card">
+      <div class="page-kicker">Primary Benchmark · GO! Hotel Bowin</div>
+      <h2>ติดตามคู่เทียบหลักอย่างใกล้ชิด</h2>
+      <p class="desc">เทียบราคาพักคืนนี้กับโรงแรมที่เลือก และเก็บสัญญาณรีวิว/การขยายสาขาจากแหล่งที่ตรวจสอบได้ โดยไม่ประมาณ Occupancy ของคู่แข่ง</p>
+      <div class="market-kpis" id="goHotelKpis"></div>
+      <div id="goHotelSummary"></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>สัญญาณ</th><th>ค่าล่าสุด</th><th>ความหมายเชิงแข่งขัน</th><th>แหล่งข้อมูล</th></tr></thead><tbody id="goHotelSignals"></tbody></table></div>
+      <div class="src" id="goHotelFootnote"></div>
     </div>
     <div class="card">
       <div class="page-kicker">Sales Opportunity Map · สมมติฐานสำหรับทดลองตลาด</div>
@@ -813,9 +859,9 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
+let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
 let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
-              range: "month", showHidden: false, connectors: {}, marketFilter: "all" };
+              range: "month", showHidden: false, connectors: {}, marketFilter: "all", eventType: "all", investFilter: "all" };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
 
 const MARKET_SOURCES = {
@@ -869,14 +915,22 @@ const MARKET_PROPERTIES = [
   {name:"R.J. Mansion",zone:"bowin",type:"alternative",source:"bowin"}
 ];
 const SALES_OPPORTUNITIES = [
-  {priority:"A · เริ่มก่อน",province:"กรุงเทพฯ",why:"สำนักงานใหญ่ ผู้รับเหมา ทีมวิศวกร/ติดตั้ง และครอบครัวเที่ยวสุดสัปดาห์",target:"ระยอง + บ่อวิน"},
-  {priority:"A · เริ่มก่อน",province:"ชลบุรี · ศรีราชา · แหลมฉบัง",why:"โรงงาน โลจิสติกส์ ท่าเรือ ซัพพลายเออร์ และความต้องการห้องพักล้นจากนิคม",target:"เน้นบ่อวิน"},
-  {priority:"A · เริ่มก่อน",province:"สมุทรปราการ",why:"ฐานยานยนต์ อิเล็กทรอนิกส์ โลจิสติกส์ และทีมงานที่เดินทางเข้า EEC",target:"ระยอง + บ่อวิน"},
-  {priority:"A · เริ่มก่อน",province:"ฉะเชิงเทรา",why:"โรงงานและซัพพลายเออร์ในแนว EEC เหมาะกับ Corporate Rate และ Long Stay",target:"ระยอง + บ่อวิน"},
-  {priority:"B · ขยายต่อ",province:"นนทบุรี · ปทุมธานี",why:"SME ผู้รับเหมา หน่วยงานรัฐ และครอบครัวท่องเที่ยวชายฝั่งระยอง",target:"เน้นระยอง"},
-  {priority:"B · ขยายต่อ",province:"อยุธยา · ปราจีนบุรี",why:"ทีมซ่อมบำรุง ติดตั้งเครื่องจักร และซัพพลายเออร์โรงงาน",target:"ระยอง + บ่อวิน"},
-  {priority:"B · ขยายต่อ",province:"จันทบุรี · ตราด",why:"ประชุมราชการ กีฬา เยี่ยมญาติ และพักระหว่างเดินทาง",target:"เน้นระยอง"},
-  {priority:"ทดลอง",province:"นครราชสีมา · สระแก้ว",why:"ทดสอบตลาดทีมงานข้ามภูมิภาค กรุ๊ป และการเดินทางเชื่อมภาคตะวันออก",target:"ทดลองทั้งสองโซน"}
+  {priority:"A · เริ่มก่อน",province:"ชลบุรี · ศรีราชา · แหลมฉบัง",why:"โรงงานและทีมวิศวกรใกล้บ่อวิน เหมาะกับ Corporate Rate / Long Stay",target:"เน้นบ่อวิน",accounts:[{name:"Mitsubishi Motors Thailand",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"DENSO Bangpakong",url:"https://www.denso.com/th/en/about-us/company-information/dnth/"},{name:"Air Systems Thailand · Pinthong 3",url:"https://www.denso.com/th/en/careers/opportunities/"}]},
+  {priority:"A · เริ่มก่อน",province:"สมุทรปราการ",why:"ฐานยานยนต์และอิเล็กทรอนิกส์ที่ส่งทีมเข้า EEC เป็นประจำ",target:"ระยอง + บ่อวิน",accounts:[{name:"Toyota · Samrong",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"DENSO · Samrong",url:"https://www.denso.com/th/en/about-us/company-information/dnth/"},{name:"DENSO International Asia",url:"https://www.denso.com/th/en/careers/opportunities/"}]},
+  {priority:"A · เริ่มก่อน",province:"ฉะเชิงเทรา",why:"โรงงานรถยนต์และชิ้นส่วนตามแนว Gateway / Wellgrow / บ้านโพธิ์",target:"ระยอง + บ่อวิน",accounts:[{name:"Toyota · Gateway",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"Toyota · Ban Pho",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"DENSO · Wellgrow",url:"https://www.denso.com/th/en/about-us/company-information/dnth/"}]},
+  {priority:"B · ขยายต่อ",province:"ปทุมธานี",why:"คลังอะไหล่ ศูนย์ฝึก และโรงงานนวนครมีทีมเดินทาง/อบรม",target:"ระยอง + บ่อวิน",accounts:[{name:"Mitsubishi Parts Center",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"Mitsubishi Education Academy",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"NMB-Minebea · Navanakorn",url:"https://www.minebeamitsumi.com/english/corp/company/Business/Directory/1182809_6751.html"}]},
+  {priority:"B · ขยายต่อ",province:"อยุธยา · ปราจีนบุรี",why:"ทีมซ่อมบำรุง ติดตั้งเครื่องจักร ซัพพลายเออร์ และโครงการข้ามนิคม",target:"ระยอง + บ่อวิน",accounts:[{name:"Honda · Ayutthaya",url:"https://www.honda.co.th/en/contact"},{name:"Honda · Prachin Buri",url:"https://www.honda.co.th/en/contact"},{name:"Western Digital Thailand",url:"https://www.wd.com/content/dam/western-digital/en-us/assets/company/certifications/wdt_iso-45001-2018.pdf"},{name:"NMB-Minebea · Bang Pa-in",url:"https://www.minebeamitsumi.com/english/corp/company/factories/thai/1182031_6758.html"}]},
+  {priority:"ทดลอง",province:"กรุงเทพฯ · สำนักงานใหญ่",why:"ผู้จัดการโครงการ ผู้รับเหมา ฝ่ายขาย และทีมอบรมที่ส่งคนเข้าโรงงาน",target:"ระยอง + บ่อวิน",accounts:[{name:"Toyota Bangkok Office",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"Mitsubishi Motors HQ",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"}]}
+];
+
+const INVESTMENT_LOCATIONS = [
+  {rank:"กลุ่มนำ",name:"กรุงเทพฯ · แนวรถไฟฟ้า / MICE",type:"mixed",score:86,benchmark:"กรุงเทพฯ 75.11% · ครึ่งปีแรก 2568",drivers:"ธุรกิจ, ต่างชาติ, MICE, รักษาพยาบาล และเที่ยวพักผ่อน",format:"โรงแรม Select-service 80–150 ห้อง ใกล้รถไฟฟ้าหรือศูนย์ประชุม",risk:"ราคาที่ดินและ Supply สูง ต้องชนะด้วยทำเลระดับ Micro-location",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"กลุ่มนำ",name:"ภูเก็ต · สนามบิน / ป่าตอง / เมืองเก่า",type:"leisure",score:84,benchmark:"ภาคใต้ 76.50% · ครึ่งปีแรก 2568",drivers:"นักท่องเที่ยวต่างชาติ, เที่ยวบินตรง และ Leisure ระดับสากล",format:"เลือก Segment ชัด เช่น Airport, Lifestyle หรือ Extended Stay",risk:"ฤดูกาล, ค่าแรง/ที่ดิน, Supply ใหม่ และการพึ่งตลาดต่างชาติ",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"กลุ่มนำ",name:"ชลบุรี · พัทยา–ศรีราชา–EEC",type:"mixed",score:82,benchmark:"ภาคตะวันออก 75.10% · ครึ่งปีแรก 2568",drivers:"Leisure, MICE, ท่าเรือ, โรงงานญี่ปุ่น/จีน และทีมโครงการ",format:"แยกให้ชัด: พัทยา = Leisure/MICE, ศรีราชา = Corporate/Long Stay",risk:"Supply มากและตลาดย่อยต่างกันมาก ห้ามใช้ค่าเฉลี่ยจังหวัดตัดสิน",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"น่าศึกษาต่อ",name:"สมุย · เฉวง–บ่อผุด–สนามบิน",type:"leisure",score:80,benchmark:"ภาคใต้ 76.50% · ครึ่งปีแรก 2568",drivers:"รีสอร์ตต่างชาติ, Wedding, Wellness และเที่ยวบินเชื่อมกรุงเทพฯ",format:"Boutique/Upper-midscale ที่สร้าง ADR ได้ มากกว่าห้องราคาประหยัด",risk:"ฤดูกาล การเดินทางเข้าเกาะ ค่าก่อสร้าง และข้อจำกัดด้านสิ่งแวดล้อม",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"เหมาะกับกลุ่ม PLAAI",name:"ระยองเมือง–มาบตาพุด",type:"industrial",score:78,benchmark:"ภาคตะวันออก 75.10% · ครึ่งปีแรก 2568",drivers:"นิคมอุตสาหกรรม, ทีมซ่อมบำรุง, ราชการ, ชายหาด และ Event",format:"Midscale 60–120 ห้อง มีที่จอดรถ โต๊ะทำงาน และแพ็กเกจ Long Stay",risk:"Weekday/Weekend ต่างกัน ต้องวัด Pickup แยก Corporate กับ Leisure",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"เหมาะกับกลุ่ม PLAAI",name:"บ่อวิน–ปลวกแดง–นิคม Eastern Seaboard",type:"industrial",score:76,benchmark:"ใช้ Benchmark ภาคตะวันออก 75.10% · ต้องเก็บข้อมูลอำเภอเพิ่ม",drivers:"โรงงาน, ผู้รับเหมา, วิศวกรต่างชาติ, Training และ Long Stay",format:"Budget/Midscale เน้น Corporate Contract, รถตู้, ซักรีด และรายเดือน",risk:"ลูกค้าจีนอาจหายช่วงวันหยุดยาวจีน; ต้องกระจายฐานบริษัทและวัด Occupancy รายวัน",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
+  {rank:"เฝ้าดู",name:"เชียงใหม่ · นิมมาน–เมือง–สนามบิน",type:"leisure",score:72,benchmark:"ภาคเหนือ 66.33% · ครึ่งปีแรก 2568",drivers:"ท่องเที่ยว, Digital nomad, มหาวิทยาลัย, งานประชุม และสุขภาพ",format:"Lifestyle/Extended Stay ที่รับทั้งพักสั้นและรายเดือน",risk:"Low season และฝุ่นควันทำให้รายได้ผันผวน ต้องทดสอบ Break-even หลายกรณี",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"}
 ];
 
 /* ---------- helpers ---------- */
@@ -1015,7 +1069,7 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow] = await Promise.all([
+  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
@@ -1027,6 +1081,7 @@ async function loadAll() {
     SB.from("daily_sales").select("*").order("business_date", { ascending: false }).limit(5000),
     SB.rpc("market_share_input_status", { p_token: SESSION.token }),
     SB.rpc("guest_voice_status", { p_token: SESSION.token }),
+    SB.from("competitor_benchmark_snapshots").select("*").order("observed_at", { ascending: false }).limit(200),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -1039,6 +1094,7 @@ async function loadAll() {
   DATA.propertyRates = ownRates.data || [];
   DATA.dailySales = sales.data || [];
   DATA.marketInputs = Array.isArray(marketInputs.data) ? marketInputs.data : [];
+  DATA.competitorBenchmarks = competitorBenchmarks.data || [];
   DATA.reviewWorkflow = (Array.isArray(reviewWorkflow.data) ? reviewWorkflow.data : []).reduce((out, row) => {
     out[`${row.hotel_key}:${row.issue_key}`] = { status: row.status, updatedAt: row.updated_at, owner: row.owner_team || "" };
     return out;
@@ -1094,10 +1150,18 @@ function initUI() {
   $("#saveEventSettings").onclick = saveEventSettings;
   $("#addEventBtn").onclick = () => openEventModal(null);
   $("#refreshEventData").onclick = async () => { await loadAll(); syncAll(); toast("อัปเดตข้อมูลที่รับล่าสุดแล้ว"); };
+  $$("#eventTypeFilter button").forEach(b => b.onclick = () => {
+    $$("#eventTypeFilter button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); STATE.eventType = b.dataset.eventType; renderEvents();
+  });
   $("#addAreaBtn").onclick = addArea;
   $$("#marketFilter button").forEach(b => b.onclick = () => {
     $$("#marketFilter button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); STATE.marketFilter = b.dataset.marketFilter; renderMarket();
+  });
+  $$("#investFilter button").forEach(b => b.onclick = () => {
+    $$("#investFilter button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); STATE.investFilter = b.dataset.investFilter; renderInvestment();
   });
   ["marketRoomsAvailable", "marketOcc", "marketAdr"].forEach(id => $("#" + id).oninput = renderMarketOwnCalc);
   $("#saveMarketInput").onclick = saveMarketInput;
@@ -1109,7 +1173,7 @@ function initUI() {
 
 function syncAll() {
   renderHotelCards(); renderDash(); renderPricing(); renderRules();
-  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderReviews(); renderReport();
+  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderInvestment(); renderReviews(); renderReport();
   if (isOwner()) { renderUsers(); renderHotelAdmin(); }
 }
 
@@ -1203,7 +1267,38 @@ function renderMarket() {
     return `<tr><td><div class="market-name">${esc(p.name)}</div>${roomProof}${p.note ? `<div class="market-meta">${esc(p.note)}</div>` : ""}</td><td>${type}</td><td>${status}</td><td class="num">${distance}</td><td class="num"><b>${rooms}</b></td><td><a href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(sourceLabel)} ↗</a></td></tr>`;
   }).join("") || `<tr><td colspan="6"><div class="empty-state"><b>ยังไม่มีรายการในตัวกรองนี้</b></div></td></tr>`;
   $("#marketFootnote").innerHTML = `พบรายชื่อเบื้องต้น ${all.length} แห่ง · พบจำนวนห้องพร้อมแหล่งอ้างอิง ${roomsFound.length} แห่ง รวม ${knownRooms.toLocaleString("th-TH")} ห้อง · ตัวเลขนี้ยังไม่ใช่จำนวนห้องตลาดทั้งหมด และยังไม่ใช้คำนวณ Market Share จนกว่าจะยืนยันจำนวนห้องและพิกัดครบตามรัศมี`;
-  $("#salesOpportunityGrid").innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card"><div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p><div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
+  $("#salesOpportunityGrid").innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card"><div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p><div class="account-list">${(s.accounts || []).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>`).join("")}</div><div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
+  renderGoHotelWatch(h);
+}
+
+function renderGoHotelWatch(h) {
+  const today = localDateKey();
+  const goRates = latestRateSnapshotsForHotel(h.key).filter(r => r.stay_date === today && /go!?\s*hotel|go!?hotel/i.test(r.competitor_name || ""));
+  const goRate = goRates.sort((a,b) => new Date(b.fetched_at) - new Date(a.fetched_at))[0];
+  const own = realOwnRate(h);
+  const gap = goRate && own ? Number(own.price) - Number(goRate.price) : null;
+  $("#goHotelKpis").innerHTML = [
+    ["ราคาพักคืนนี้", goRate ? baht(goRate.price) : "รอข้อมูล", goRate ? `${esc(goRate.platform)} · ${fmtTime(goRate.fetched_at)}` : "Rate Shopper ยังไม่พบราคาวันนี้"],
+    ["ส่วนต่างราคาของเรา", gap == null ? "—" : `${gap > 0 ? "+" : ""}${baht(gap)}`, gap == null ? "ต้องมีราคาจริงทั้งสองฝั่ง" : gap > 0 ? "โรงแรมเราสูงกว่า GO" : gap < 0 ? "โรงแรมเราต่ำกว่า GO" : "ราคาเท่ากัน"],
+    ["จำนวนห้อง", "79", "เปิด ธ.ค. 2565 · ข้อมูล Central Pattana"],
+    ["รอบติดตาม", "รายวัน / สัปดาห์", "ราคา: ทุกวัน · รีวิว: ทุกสัปดาห์ · บริษัท: รายไตรมาส"]
+  ].map(x => `<div class="market-kpi"><div class="mk-label">${x[0]}</div><div class="mk-value">${x[1]}</div><div class="mk-note">${x[2]}</div></div>`).join("");
+  const saved = DATA.competitorBenchmarks.filter(x => x.hotel_key === h.key && /go!?\s*hotel/i.test(x.competitor_name || ""));
+  const baseline = saved.length ? saved : [
+    {metric_type:"review_score",platform:"Agoda",metric_value:8.6,review_count:1333,observed_at:"2026-07-27",source_url:"https://www.agoda.com/en-ca/go-hotel-robinson-lifestyle-bowin/hotel/chonburi-th.html",note:"คะแนนเต็ม 10"},
+    {metric_type:"review_score",platform:"Booking.com",metric_value:8.0,review_count:79,observed_at:"2026-07-27",source_url:"https://www.booking.com/hotel/th/go-ronbinson-life-style-bowin.en-gb.html",note:"คะแนนเต็ม 10"},
+    {metric_type:"review_score",platform:"Google Hotels",metric_value:4.5,review_count:749,observed_at:"2026-07-27",source_url:"https://www.google.com/travel/hotels/entity/CgoItJvmgJfUnYtOEAE",note:"คะแนนเต็ม 5"},
+    {metric_type:"portfolio",platform:"Central Pattana",metric_value:4,review_count:null,observed_at:"2024-12-31",source_url:"https://www.centralpattana.co.th/en/investor-relations/assets-under-central-pattana/hotel-properties",note:"GO! Hotel ที่เปิดแล้วในรายการสินทรัพย์ ณ สิ้นปี 2567"}
+  ];
+  const label = r => r.metric_type === "portfolio" ? `${Number(r.metric_value).toLocaleString("th-TH")} สาขา` : `${r.metric_value} คะแนน · ${Number(r.review_count || 0).toLocaleString("th-TH")} รีวิว`;
+  $("#goHotelSignals").innerHTML = baseline.map(r => `<tr><td><b>${esc(r.platform)}</b><div class="market-meta">ข้อมูล ณ ${new Date(r.observed_at).toLocaleDateString("th-TH")}</div></td><td>${label(r)}</td><td>${esc(r.note || "ใช้ติดตามแนวโน้มเทียบรอบก่อน")}</td><td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">เปิดแหล่งข้อมูล ↗</a></td></tr>`).join("");
+  $("#goHotelSummary").innerHTML = `<div class="market-alert"><b>อ่านผลอย่างถูกต้อง:</b> จุดแข็งที่เห็นซ้ำคือทำเลติด Robinson และความสะอาด/เตียง ส่วนประเด็นที่ควรจับตาคือความคุ้มค่าราคา ห้องขนาดกะทัดรัด และความสม่ำเสมอของบริการ · CPN ไม่ได้เปิดเผย Occupancy หรือ RevPAR ของ GO! Hotel Bowin แยกรายโรงแรม จึงไม่สร้างตัวเลขประมาณขึ้นมา</div>`;
+  $("#goHotelFootnote").textContent = "GO! Hotel Bowin ถูกตั้งเป็นคู่เทียบหลักของบ่อวิน ระบบจะให้ความสำคัญกับ Rate Snapshot ของโรงแรมนี้ก่อนคู่แข่งทั่วไป";
+}
+
+function renderInvestment() {
+  const list = INVESTMENT_LOCATIONS.filter(x => STATE.investFilter === "all" || x.type === STATE.investFilter);
+  $("#investmentGrid").innerHTML = list.map(x => `<article class="invest-card"><div class="invest-head"><div><div class="invest-rank">${esc(x.rank)}</div><h3>${esc(x.name)}</h3></div><div class="invest-score">${x.score}</div></div><div class="invest-benchmark"><b>ข้อมูลอ้างอิง:</b> ${esc(x.benchmark)}</div><div class="invest-row"><b>ตัวขับเคลื่อน:</b> ${esc(x.drivers)}</div><div class="invest-row"><b>รูปแบบที่ควรศึกษา:</b> ${esc(x.format)}</div><div class="invest-risk"><b>ความเสี่ยง:</b> ${esc(x.risk)}</div><div class="invest-source"><a href="${esc(x.source)}" target="_blank" rel="noopener">เปิดรายงานกระทรวงฯ ↗</a></div></article>`).join("");
 }
 
 /* ================= HOTEL CARDS ================= */
@@ -1522,24 +1617,33 @@ function renderEvents() {
   const end = rangeEnd();
   const lead = +($("#leadDays").value || DATA.settings.lead_days || 7);
   const areaSet = new Set(DATA.areas.filter(a => a.enabled).map(a => a.name));
+  const typeGroup = e => ["thai_holiday","china_holiday"].includes(e.event_type) ? "holiday" : ["concert","golf","academic","government_exam"].includes(e.event_type) ? e.event_type : "other";
   let list = DATA.events.filter(e => {
     if (!isConnected(h, "event") || e.source !== "auto" || !e.source_url || !e.fetched_at) return false;
     if (e.status === "hidden" && !(isManager() && STATE.showHidden)) return false;
     const d = new Date(e.ev_date); d.setHours(0, 0, 0, 0);
-    if (d < today || d > end) return false;
-    if (areaSet.size && e.area && !areaSet.has(e.area) && !areaSet.has(e.city)) return false;
+    const last = new Date(e.end_date || e.ev_date); last.setHours(0, 0, 0, 0);
+    if (last < today || d > end) return false;
+    if (Array.isArray(e.hotel_scope) && e.hotel_scope.length && !e.hotel_scope.includes(h.key)) return false;
+    const national = ["ประเทศไทย","จีน · กระทบบ่อวิน"].includes(e.area);
+    if (!national && areaSet.size && e.area && !areaSet.has(e.area) && !areaSet.has(e.city)) return false;
+    if (STATE.eventType !== "all" && typeGroup(e) !== STATE.eventType) return false;
     return true;
   }).sort((a, b) => new Date(a.ev_date) - new Date(b.ev_date));
 
   // แจ้งเตือนล่วงหน้า
   const soon = list.filter(e => { const d = Math.ceil((new Date(e.ev_date) - today) / 864e5); return d >= 0 && d <= lead; });
-  $("#notifyBanner").innerHTML = soon.length
+  const chinaRisk = list.find(e => e.event_type === "china_holiday" && e.demand_effect === "decrease");
+  $("#notifyBanner").innerHTML = chinaRisk
+    ? `<div class="alert warn"><span>🇨🇳</span><span><b>Bowin Demand Warning:</b> ${esc(chinaRisk.name)} ${esc(chinaRisk.ev_date)}${chinaRisk.end_date ? "–" + esc(chinaRisk.end_date) : ""} · ${esc(chinaRisk.rec || "เตรียมชดเชยดีมานด์บริษัทจีน")}</span></div>`
+    : soon.length
     ? `<div class="alert warn"><span>🔔</span><span><b>แจ้งเตือนล่วงหน้า ${lead} วัน:</b> มี ${soon.length} กิจกรรมกำลังจะถึง — ` +
       soon.slice(0, 3).map(e => `${esc(e.name)} (อีก ${Math.ceil((new Date(e.ev_date) - today) / 864e5)} วัน)`).join(", ") +
       (soon.length > 3 ? " ..." : "") + " · พิจารณาปรับราคา/ตั้ง Min Stay</span></div>"
     : `<div class="alert ok"><span>✅</span><span>ยังไม่มีกิจกรรมภายใน ${lead} วันข้างหน้า</span></div>`;
 
   const impLbl = { high: "ผลกระทบสูง", med: "ปานกลาง", low: "เล็กน้อย" };
+  const typeLbl = {thai_holiday:"🇹🇭 วันหยุดไทย",china_holiday:"🇨🇳 วันหยุดจีน",concert:"🎤 คอนเสิร์ต",golf:"⛳ กอล์ฟ",academic:"🎓 แข่งขันวิชาการ",government_exam:"📝 สอบราชการ",sports:"🏃 กีฬา",conference:"🤝 ประชุม",festival:"🎪 เทศกาล",event:"📅 Event"};
   $("#eventList").innerHTML = list.map(e => {
     const d = new Date(e.ev_date); const days = Math.ceil((d - today) / 864e5);
     const isSoon = days >= 0 && days <= lead;
@@ -1548,10 +1652,13 @@ function renderEvents() {
     const actions = isManager() ? `<div class="ev-actions">
       <button class="btn ghost sm" onclick="openEventModal('${e.id}')">แก้ไข</button>
       <button class="btn danger sm" onclick="deleteEvent('${e.id}')">ลบ</button></div>` : "";
+    const effect = e.demand_effect === "decrease" ? `<span class="demand-down">▼ ดีมานด์ลด</span>` : e.demand_effect === "increase" ? `<span class="demand-up">▲ ดีมานด์เพิ่ม</span>` : `<span class="demand-mixed">◆ ผลผสม</span>`;
+    const endLabel = e.end_date && e.end_date !== e.ev_date ? `–${new Date(e.end_date).toLocaleDateString("th-TH", {day:"numeric",month:"short"})}` : "";
     return `<div class="event ${isSoon ? "soon" : ""}">
       <div class="ev-date"><div class="d">${d.getDate()}</div><div class="m">${M[d.getMonth()]}</div>
         <div class="countdown">${days === 0 ? "วันนี้" : "อีก " + days + " วัน"}</div></div>
       <div><div class="ev-name">${esc(e.name)}${srcTag}${hid}</div>
+        <div class="ev-meta">${typeLbl[e.event_type] || typeLbl.event} · ${effect} · ${esc(e.ev_date)}${endLabel}</div>
         <div class="ev-meta">📍 ${esc(e.area || e.city || "")} · ${esc(e.note || "")}</div>
         <div class="source-proof">ดึง ${fmtTime(e.fetched_at)} · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">ดูแหล่งออนไลน์ ↗</a></div>
         <div class="ev-rec">➜ ${esc(e.rec || "")}</div></div>

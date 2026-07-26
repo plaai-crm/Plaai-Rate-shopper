@@ -151,8 +151,18 @@ label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-we
 .rule .rx{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
 
 /* ---------- Rate shopper ---------- */
-.comp-controls{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:820px){.comp-controls{grid-template-columns:1fr}}
+.today-rate-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.today-rate-date{background:rgba(18,179,166,.12);border:1px solid rgba(18,179,166,.35);color:var(--brand);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800}
+.today-rate-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.today-rate-kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px}
+.today-rate-kpi .label{font-size:11.5px;color:var(--muted);font-weight:700}
+.today-rate-kpi .value{font-size:25px;font-weight:800;margin-top:5px}
+.today-rate-kpi .note{font-size:11px;color:var(--muted);margin-top:4px}
+.rate-settings{margin-top:15px;background:#0d1720;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.rate-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rate-diff{font-size:11.5px;font-weight:800;white-space:nowrap}
+@media(max-width:820px){.today-rate-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.today-rate-kpis{grid-template-columns:1fr}}
 .maplink{font-size:12px;color:var(--brand);text-decoration:none}
 .radius-val{font-weight:800;color:var(--brand)}
 .comp-add{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-top:12px;align-items:end}
@@ -428,7 +438,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     <button data-tab="dash" class="active">📊 หน้าแสดงผล</button>
     <button data-tab="price">✍️ หน้ากรอกข้อมูล</button>
     <button data-tab="connect">🔌 การเชื่อมต่อ</button>
-    <button data-tab="comp">🔍 ราคาคู่แข่ง</button>
+    <button data-tab="comp">💰 ราคาวันนี้</button>
     <button data-tab="event">📅 Event ออนไลน์</button>
     <button data-tab="market">🗺️ ตลาดและโอกาสขาย</button>
     <button data-tab="report">🗂️ บันทึกผู้บริหาร</button>
@@ -543,29 +553,21 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
   <!-- COMPETITORS -->
   <section class="view" id="view-comp">
     <div class="card">
-      <h2>ราคาคู่แข่ง (Rate Shopper) · <span class="em" id="compHotelName">—</span></h2>
-      <p class="desc">ตรวจราคา OTA วันละครั้ง เวลา 12:00 น. สำหรับ 1 ห้อง · 2 ผู้ใหญ่ · 1 คืน และแสดงเฉพาะราคาที่มี URL ต้นทางกับเวลาที่ตรวจจริง</p>
+      <div class="today-rate-head"><div><div class="page-kicker">Today's Rate Check · พักคืนนี้</div>
+        <h2>ราคาวันนี้ · <span class="em" id="compHotelName">—</span></h2>
+        <p class="desc">แสดงเฉพาะราคาเข้าพักวันนี้ 1 ห้อง · 2 ผู้ใหญ่ · 1 คืน ที่ตรวจพบพร้อม URL ต้นทางและเวลาอัปเดต</p></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="today-rate-date" id="compTodayLabel">—</span><button class="btn ghost sm" id="refreshComp">รีเฟรช</button></div></div>
       <div class="status-strip" id="rateDataStatus"></div>
-      <div id="rateTargetPicker"></div>
-      <div id="rateJobStatus"></div>
-      <div style="margin-bottom:12px;font-size:12.5px">📍 พิกัด: <span id="compCoord" style="color:var(--muted)"></span>
-        &nbsp;·&nbsp;<a class="maplink" id="compMapLink" target="_blank" rel="noopener">เปิดใน Google Maps ↗</a></div>
-      <div class="comp-controls">
-        <div><label class="fld">รัศมี: <span class="radius-val"><span id="radVal">3</span> กม.</span></label>
-          <input type="range" id="radiusSlider" min="1" max="15" value="3" /></div>
-        <div><label class="fld">เรียงตาม</label><select id="compSort">
-          <option value="dist">ระยะใกล้สุด</option><option value="price">ราคาสูง→ต่ำ</option></select></div>
-        <button class="btn" id="refreshComp">🔄 ค้นหาใหม่</button>
-      </div>
+      <div class="today-rate-kpis" id="todayRateKpis"></div>
       <div class="alert info" style="margin-top:14px" id="compSummary"></div>
       <div style="overflow-x:auto">
         <table id="compTable">
-          <thead><tr><th style="width:44px">ใช้</th><th>โรงแรมคู่แข่ง</th><th class="num">ระยะ (กม.)</th>
-            <th class="num">ราคา/คืน</th><th>แพลตฟอร์ม</th></tr></thead>
+          <thead><tr><th>โรงแรมคู่แข่ง</th><th class="num">ราคาวันนี้</th><th class="num">เทียบกับเรา</th><th>แหล่งข้อมูล</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <div class="src">ตัวเลขที่กรอกเองจะไม่ถูกนำมาแสดงหรือคำนวณใน Rate Shopper</div>
+      <div class="src">เรียงจากราคาต่ำไปสูง · ไม่แสดงราคาในวันอื่นหรือข้อมูลที่ไม่มีหลักฐานต้นทาง</div>
+      <details class="rate-settings"><summary>⚙️ ตั้งค่าคู่แข่งที่ต้องการติดตาม <span style="font-size:11px;color:var(--muted);font-weight:600">ไม่จำเป็นต้องเปิดทุกวัน</span></summary><div id="rateJobStatus"></div><div id="rateTargetPicker"></div></details>
     </div>
   </section>
 
@@ -904,6 +906,11 @@ function fmtTime(value) {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? "ยังไม่เคยอัปเดต" : d.toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
 }
+function localDateKey(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return "";
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
 function statusHTML(label, c) {
   const st = c?.status || "disconnected";
   const cls = st === "connected" ? "connected" : st === "pending" ? "pending" : "disconnected";
@@ -1065,9 +1072,7 @@ function initUI() {
     $("#view-" + b.dataset.tab).classList.add("active");
   });
   $("#occSlider").oninput = e => { STATE.occ = +e.target.value; renderPricing(); };
-  $("#radiusSlider").oninput = e => { STATE.radius = +e.target.value; $("#radVal").textContent = e.target.value; renderComp(); };
-  $("#compSort").onchange = renderComp;
-  $("#refreshComp").onclick = renderComp;
+  $("#refreshComp").onclick = async () => { await loadAll(); renderComp(); toast("อัปเดตราคาวันนี้แล้ว"); };
   $("#saveConnector").onclick = saveConnectorRequest;
   $("#applyCompare").onclick = renderReport;
   const years = Array.from({ length: 8 }, (_, i) => CURRENT_YEAR - i);
@@ -1413,7 +1418,10 @@ async function saveConnectorRequest() {
 function renderComp() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
   const rateConn = connectorFor(h, "rate");
+  const todayKey = localDateKey();
+  const todayLabel = new Date(todayKey + "T00:00:00").toLocaleDateString("th-TH", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
   $("#compHotelName").textContent = h.name;
+  $("#compTodayLabel").textContent = todayLabel;
   $("#rateDataStatus").innerHTML = statusHTML("ราคาคู่แข่ง", rateConn) + statusHTML("ราคาของโรงแรม", connectorFor(h, "channel"));
   const jobs = DATA.rateTargets.filter(t => t.hotel_key === h.key);
   const activeJobs = jobs.filter(t => t.active);
@@ -1431,37 +1439,37 @@ function renderComp() {
     : `<div class="empty-state"><b>ยังไม่มีรายชื่อคู่แข่งสำหรับโรงแรมนี้</b>ผู้ดูแลระบบต้องเพิ่มแหล่งราคาก่อน</div>`;
   $$(".rate-target-toggle").forEach(cb => cb.onchange = () => saveRateTargetSelection(cb.dataset.id, cb.checked));
   $("#rateJobStatus").innerHTML = activeJobs.length
-    ? `<div class="rate-job"><span>🕛</span><span><b style="color:var(--text)">ตรวจวันละครั้ง · 12:00 น.</b><br>
+    ? `<div class="rate-job"><span>🕛</span><span><b style="color:var(--text)">ตรวจราคาเข้าพักวันนี้ · วันละครั้ง 12:00 น.</b><br>
        เลือกตรวจ ${activeJobs.length} แห่ง · อ่านราคาได้ ${okJobs.length} · ยังอ่านไม่ได้ ${failedJobs.length}
        ${failedJobs.length ? " · รายการที่ OTA บล็อก/ไม่แสดงราคา จะไม่ถูกนำไปคำนวณ" : ""}
        ${activeJobs.some(t => t.last_checked_at) ? "<br>ตรวจล่าสุด " + fmtTime(activeJobs.map(t => t.last_checked_at).filter(Boolean).sort().pop()) : " · รอการตรวจรอบแรก"}</span></div>`
     : `<div class="rate-job"><span>🕛</span><span><b style="color:var(--text)">ยังไม่ได้เลือกคู่แข่งสำหรับตรวจรายวัน</b><br>ติ๊กเลือกรายการด้านบน แล้วระบบจะตรวจในรอบ 12:00 น. ถัดไป</span></div>`;
-  $("#compCoord").textContent = `${(h.lat || 0).toFixed(4)}, ${(h.lng || 0).toFixed(4)}`;
-  $("#compMapLink").href = `https://www.google.com/maps/search/hotels/@${h.lat},${h.lng},14z`;
-  $("#radVal").textContent = STATE.radius;
   const selectedCompetitors = new Set(activeJobs.map(t => t.competitor_name));
   let list = isConnected(h, "rate")
     ? latestRateSnapshotsForHotel(h.key)
-      .filter(c => selectedCompetitors.has(c.competitor_name))
-      .map(c => ({ ...c, name: c.competitor_name, plat: c.platform, dist: (c.latitude && c.longitude) ? distKm(h.lat, h.lng, c.latitude, c.longitude) : null, out: false }))
+      .filter(c => selectedCompetitors.has(c.competitor_name) && c.stay_date === todayKey && localDateKey(c.fetched_at) === todayKey)
+      .map(c => ({ ...c, name: c.competitor_name, plat: c.platform }))
     : [];
-  list = list.filter(c => c.out || c.dist == null || c.dist <= STATE.radius);
-  if ($("#compSort").value === "price") list.sort((a, b) => b.price - a.price);
-  else list.sort((a, b) => (a.dist ?? 999) - (b.dist ?? 999));
-  const sel = STATE.compSel[STATE.hotel] || {};
+  list.sort((a, b) => a.price - b.price);
+  const own = isConnected(h, "channel") ? DATA.propertyRates.find(r => r.hotel_key === h.key && r.stay_date === todayKey && localDateKey(r.fetched_at) === todayKey && r.price != null && r.source_url) : null;
+  const avg = list.length ? list.reduce((sum, x) => sum + Number(x.price), 0) / list.length : null;
+  const low = list.length ? Math.min(...list.map(x => Number(x.price))) : null;
+  const high = list.length ? Math.max(...list.map(x => Number(x.price))) : null;
+  $("#todayRateKpis").innerHTML = [
+    ["ราคาของเราวันนี้", own ? baht(own.price) : "—", own ? `ดึง ${fmtTime(own.fetched_at)}` : "ยังไม่มีราคาจริงจาก Channel Manager"],
+    ["ต่ำสุดของคู่แข่ง", low != null ? baht(low) : "—", list.length ? `${list.length} โรงแรมที่ตรวจพบ` : "ยังไม่พบราคาวันนี้"],
+    ["เฉลี่ยคู่แข่ง", avg != null ? baht(avg) : "—", "เฉลี่ยเฉพาะข้อมูลที่มีหลักฐาน"],
+    ["สูงสุดของคู่แข่ง", high != null ? baht(high) : "—", list.length ? "ราคาเข้าพักคืนนี้" : "ยังไม่พบราคาวันนี้"]
+  ].map(x => `<div class="today-rate-kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="note">${x[2]}</div></div>`).join("");
   $("#compTable tbody").innerHTML = list.map(c => {
-    const checked = sel[c.name] !== false;
-    return `<tr><td><input type="checkbox" class="chk comp-chk" data-k="${esc(c.name)}" ${checked ? "checked" : ""}></td>
-      <td><b>${esc(c.name)}</b> ${c.out ? '<span class="out">(เพิ่มเอง)</span>' : ""}</td>
-      <td class="num">${c.dist == null ? "—" : c.dist.toFixed(1)}</td>
-      <td class="num"><b>${baht(c.price)}</b><div class="source-proof">เข้าพัก ${c.stay_date ? new Date(c.stay_date + "T00:00:00").toLocaleDateString("th-TH", { dateStyle: "medium" }) : "—"}<br>ดึง ${fmtTime(c.fetched_at)}</div></td>
-      <td style="font-size:12px;color:var(--muted)">${esc(c.plat || "")}<div class="source-proof">${esc(c.room_type || "ราคาเริ่มต้นที่หน้าแสดง")}<br><a href="${esc(c.source_url)}" target="_blank" rel="noopener">ดูต้นทาง ↗</a></div></td></tr>`;
-  }).join("") || `<tr><td colspan="5"><div class="empty-state"><b>ยังไม่มีราคาออนไลน์ที่ตรวจสอบได้</b>${isConnected(h, "rate") ? "ไม่พบรายการที่มีทั้งราคา, URL ต้นทาง และเวลาที่ดึง" : "ยังไม่เชื่อม Online Rate Shopper จึงไม่แสดงตัวเลข"}</div></td></tr>`;
-  $$(".comp-chk").forEach(cb => cb.onchange = () => {
-    if (!STATE.compSel[STATE.hotel]) STATE.compSel[STATE.hotel] = {};
-    STATE.compSel[STATE.hotel][cb.dataset.k] = cb.checked; compSummary(list);
-  });
-  compSummary(list);
+    const diff = own ? Number(c.price) - Number(own.price) : null;
+    const diffHtml = diff == null ? '<span class="flat">—</span>' : diff === 0 ? '<span class="flat">ราคาเท่ากัน</span>' : diff > 0 ? `<span class="rate-diff up">คู่แข่งแพงกว่า +${baht(diff)}</span>` : `<span class="rate-diff down">คู่แข่งถูกกว่า ${baht(Math.abs(diff))}</span>`;
+    return `<tr><td><b>${esc(c.name)}</b><div class="source-proof">${esc(c.room_type || "ราคาเริ่มต้น · 1 ห้อง 2 ผู้ใหญ่")}</div></td>
+      <td class="num"><b style="font-size:16px">${baht(c.price)}</b><div class="source-proof">ดึง ${fmtTime(c.fetched_at)}</div></td>
+      <td class="num">${diffHtml}</td>
+      <td style="font-size:12px;color:var(--muted)">${esc(c.plat || "")}<div class="source-proof"><a href="${esc(c.source_url)}" target="_blank" rel="noopener">ดูราคาต้นทาง ↗</a></div></td></tr>`;
+  }).join("") || `<tr><td colspan="4"><div class="empty-state"><b>ยังไม่พบราคาคู่แข่งสำหรับเข้าพักวันนี้</b>${isConnected(h, "rate") ? "ระบบจะแสดงผลเมื่อรอบตรวจวันนี้พบราคาพร้อม URL และเวลาอัปเดต" : "ยังไม่เชื่อม Online Rate Shopper จึงไม่แสดงตัวเลข"}</div></td></tr>`;
+  compSummary(list, own);
 }
 async function saveRateTargetSelection(targetId, active) {
   const target = DATA.rateTargets.find(t => t.id === targetId);
@@ -1480,20 +1488,17 @@ async function saveRateTargetSelection(targetId, active) {
   }
   toast(active ? "✓ เปิดตรวจราคาคู่แข่งแล้ว" : "✓ ปิดรายการนี้แล้ว");
 }
-function compSummary(list) {
-  const sel = STATE.compSel[STATE.hotel] || {}, h = hotelByKey(STATE.hotel);
-  const used = list.filter(c => sel[c.name] !== false);
-  if (!used.length) { $("#compSummary").innerHTML = "ยังไม่มีข้อมูลจริงสำหรับคำนวณค่าเฉลี่ยตลาด"; return; }
-  const avg = used.reduce((s, c) => s + c.price, 0) / used.length;
-  const mn = Math.min(...used.map(c => c.price)), mx = Math.max(...used.map(c => c.price));
-  const own = realOwnRate(h);
-  if (!own || !isConnected(h, "channel")) {
-    $("#compSummary").innerHTML = `คู่เทียบ <b>${used.length}</b> แห่ง · เฉลี่ยตลาด <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ยังไม่เปรียบเทียบกับราคาของโรงแรม เพราะยังไม่มีราคาออนไลน์ที่ตรวจสอบได้`;
+function compSummary(list, own) {
+  if (!list.length) { $("#compSummary").innerHTML = "วันนี้ยังไม่มีราคาคู่แข่งที่ตรวจสอบได้ ระบบจะไม่ใช้ราคาเก่าหรือราคาในวันอื่นมาปะปน"; return; }
+  const avg = list.reduce((s, c) => s + Number(c.price), 0) / list.length;
+  const mn = Math.min(...list.map(c => Number(c.price))), mx = Math.max(...list.map(c => Number(c.price)));
+  if (!own) {
+    $("#compSummary").innerHTML = `วันนี้พบคู่แข่ง <b>${list.length}</b> แห่ง · เฉลี่ย <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ยังไม่มีราคาจริงของโรงแรมสำหรับเทียบ`;
     return;
   }
-  const diff = own.price - avg;
-  const pos = diff < 0 ? `เราถูกกว่าตลาด <b>${baht(Math.abs(diff))}</b> → <b style="color:var(--gold)">มีช่องขึ้นราคา</b>` : `เราสูงกว่าตลาด <b>${baht(diff)}</b> → ระวังแพงเกิน`;
-  $("#compSummary").innerHTML = `คู่เทียบ <b>${used.length}</b> แห่ง · เฉลี่ยตลาด <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ราคาจริงของเรา ${baht(own.price)} ดึง ${fmtTime(own.fetched_at)} — ${pos}`;
+  const diff = Number(own.price) - avg;
+  const pos = diff < 0 ? `ราคาของเราต่ำกว่าค่าเฉลี่ย <b>${baht(Math.abs(diff))}</b>` : diff > 0 ? `ราคาของเราสูงกว่าค่าเฉลี่ย <b>${baht(diff)}</b>` : "ราคาของเราเท่าค่าเฉลี่ยตลาด";
+  $("#compSummary").innerHTML = `วันนี้พบคู่แข่ง <b>${list.length}</b> แห่ง · เฉลี่ย <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ราคาของเรา <b>${baht(own.price)}</b> — ${pos}`;
 }
 
 /* ================= EVENTS ================= */

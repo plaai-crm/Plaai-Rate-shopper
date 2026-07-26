@@ -197,6 +197,45 @@ label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-we
 .rev .sc{font-size:29px;font-weight:800;margin:6px 0 2px}
 .rev .st{color:var(--gold);font-size:14px;letter-spacing:2px}
 .rev .cnt{font-size:11.5px;color:var(--muted);margin-top:3px}
+.voice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.voice-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.data-badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(232,182,76,.14);color:var(--gold);border:1px solid rgba(232,182,76,.3)}
+.voice-summary{background:linear-gradient(135deg,rgba(18,179,166,.16),rgba(77,143,240,.09));border:1px solid rgba(18,179,166,.35);border-radius:14px;padding:15px 17px;margin:14px 0}
+.voice-summary .title{font-size:12px;text-transform:uppercase;letter-spacing:.45px;color:var(--brand);font-weight:800}
+.voice-summary p{font-size:14px;line-height:1.65;margin:7px 0 0}
+.voice-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0 16px}
+.voice-kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px}
+.voice-kpi .label{font-size:11.5px;color:var(--muted);font-weight:700}
+.voice-kpi .value{font-size:25px;font-weight:800;margin-top:5px}
+.voice-kpi .delta{font-size:11.5px;margin-top:3px;font-weight:700}
+.voice-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin-bottom:14px}
+.voice-panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.voice-panel h3{font-size:14px;margin:0 0 4px}
+.voice-panel .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.trend-chart{height:150px;width:100%;display:block}
+.trend-labels{display:grid;grid-template-columns:repeat(6,1fr);font-size:10.5px;color:var(--muted);text-align:center;margin-top:2px}
+.sent-row{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:9px;margin:11px 0;font-size:12.5px}
+.sent-track{height:9px;background:#0d1720;border-radius:999px;overflow:hidden}
+.sent-fill{height:100%;border-radius:999px}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+.topic-list{list-style:none;padding:0;margin:8px 0 0}
+.topic-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.topic-list li:last-child{border-bottom:0}
+.topic-count{white-space:nowrap;font-weight:800}
+.rising-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rising-chip{background:#0d1720;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
+.rising-chip b{color:var(--red);margin-left:5px}
+.urgent-card{border:1px solid rgba(239,91,91,.35);background:rgba(239,91,91,.075);border-radius:12px;padding:13px;margin-top:9px}
+.urgent-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.urgent-meta{font-size:11px;color:var(--muted);margin-bottom:5px}
+.urgent-text{font-size:13px;line-height:1.55}
+.urgent-stars{color:var(--gold);font-size:12px;white-space:nowrap}
+.workflow-select{background:#0d1720;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:11.5px;width:auto;min-width:132px}
+.workflow-table{overflow-x:auto;margin-top:10px}
+.workflow-table td{font-size:12.5px}
+.platform-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 9px;flex-wrap:wrap}
+@media(max-width:820px){.voice-kpis{grid-template-columns:1fr 1fr}.voice-grid,.topic-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.voice-kpis{grid-template-columns:1fr}.sent-row{grid-template-columns:70px 1fr 38px}.urgent-top{display:block}.workflow-select{margin-top:8px;width:100%}}
 
 .toggle{display:inline-flex;background:#0d1720;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .toggle button{background:transparent;border:none;color:var(--muted);padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
@@ -393,7 +432,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     <button data-tab="event">📅 Event ออนไลน์</button>
     <button data-tab="market">🗺️ ตลาดและโอกาสขาย</button>
     <button data-tab="report">🗂️ บันทึกผู้บริหาร</button>
-    <button data-tab="review">⭐ คะแนนรีวิว</button>
+    <button data-tab="review">💬 Social Listening</button>
     <button data-tab="admin" id="tabAdmin">🔐 จัดการระบบ</button>
     <button data-tab="help">❓ วิธีใช้</button>
   </nav>
@@ -648,16 +687,36 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
   <!-- REVIEWS -->
   <section class="view" id="view-review">
     <div class="card">
-      <h2>คะแนนรีวิวออนไลน์ · <span class="em" id="revHotelName">—</span></h2>
-      <p class="desc">แยกตามแพลตฟอร์มที่ดึงมา · เลือกดูรวมทุกปี หรือเฉพาะปีปัจจุบัน</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div class="voice-head">
+        <div><div class="page-kicker">Social Listening &amp; Guest Voice</div>
+          <h2>เสียงของผู้เข้าพัก · <span class="em" id="revHotelName">—</span></h2>
+          <p class="desc">สรุปทุก 7 วันจากรีวิวออนไลน์ พร้อมประเด็นเร่งด่วนและสถานะการแก้ไข</p></div>
+        <div class="voice-actions"><span class="data-badge" id="voiceDataBadge">WAITING FOR VERIFIED DATA</span>
         <div class="toggle" id="revToggle">
-          <button data-yr="all" class="active">รวมทุกปี (ตั้งแต่เปิด)</button>
-          <button data-yr="cur">เฉพาะปี 2026</button>
+          <button data-yr="all" class="active">สัปดาห์นี้</button>
+          <button data-yr="cur">สะสมทั้งหมด</button>
         </div>
-        <div style="font-size:13px;color:var(--muted)">คะแนนรวมเฉลี่ย: <b id="revAvg" style="color:var(--gold);font-size:16px"></b></div>
+        </div>
       </div>
+      <div class="voice-summary" id="voiceSummary"></div>
+      <div id="voiceInsightContent">
+      <div class="voice-kpis" id="voiceKpis"></div>
+      <div class="voice-grid">
+        <div class="voice-panel"><h3>แนวโน้มคะแนน 6 สัปดาห์</h3><div class="sub">คะแนนมาตรฐานเต็ม 5 · เทียบแบบสัปดาห์ต่อสัปดาห์</div><div id="voiceTrend"></div></div>
+        <div class="voice-panel"><h3>Sentiment Breakdown</h3><div class="sub">วิเคราะห์คำชม ความเห็นกลาง และคำติจากรีวิวใหม่</div><div id="voiceSentiment"></div></div>
+      </div>
+      <div class="topic-grid">
+        <div class="voice-panel"><h3>💚 สิ่งที่ลูกค้าชมมากที่สุด</h3><div class="sub">หัวข้อที่สร้างความประทับใจในสัปดาห์นี้</div><ul class="topic-list" id="voicePraises"></ul></div>
+        <div class="voice-panel"><h3>⚠️ สิ่งที่ลูกค้าติบ่อยที่สุด</h3><div class="sub">หัวข้อที่ควรส่งต่อให้ทีมปฏิบัติการ</div><ul class="topic-list" id="voiceComplaints"></ul></div>
+      </div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>📈 หัวข้อที่กำลังเพิ่มขึ้น</h3><div class="sub">จำนวนการพูดถึงเพิ่มจากสัปดาห์ก่อน</div><div class="rising-wrap" id="voiceRising"></div></div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>🚨 รีวิวเร่งด่วนที่ควรตอบ</h3><div class="sub">รีวิว 1–2 ดาว หรือประเด็นความปลอดภัย/ความสะอาดที่ต้องติดตามทันที</div><div id="voiceUrgent"></div></div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>Workflow การรับเรื่องและแก้ไข</h3><div class="sub">สถานะถูกบันทึกแยกรายโรงแรมในเครื่องนี้</div><div class="workflow-table"><table><thead><tr><th>ประเด็น</th><th>ผู้รับผิดชอบ</th><th>อัปเดตล่าสุด</th><th>สถานะ</th></tr></thead><tbody id="voiceWorkflow"></tbody></table></div></div>
+      </div>
+      <div id="voicePlatformContent">
+      <div class="platform-note"><div><b>คะแนนแยกตามแพลตฟอร์ม</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Google · Agoda · Booking.com · Tripadvisor · Facebook</div></div><div style="font-size:13px;color:var(--muted)">คะแนนรวมเฉลี่ย: <b id="revAvg" style="color:var(--gold);font-size:16px"></b></div></div>
       <div class="rev-grid" id="revGrid"></div>
+      </div>
       <div class="src" id="revSrc"></div>
     </div>
   </section>
@@ -752,7 +811,7 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], settings: { lead_days: 7, default_range: "month" } };
+let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
 let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
               range: "month", showHidden: false, connectors: {}, marketFilter: "all" };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
@@ -949,7 +1008,7 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs] = await Promise.all([
+  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
@@ -960,6 +1019,7 @@ async function loadAll() {
     SB.from("property_rate_snapshots").select("*").order("fetched_at", { ascending: false }).limit(1000),
     SB.from("daily_sales").select("*").order("business_date", { ascending: false }).limit(5000),
     SB.rpc("market_share_input_status", { p_token: SESSION.token }),
+    SB.rpc("guest_voice_status", { p_token: SESSION.token }),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -972,6 +1032,10 @@ async function loadAll() {
   DATA.propertyRates = ownRates.data || [];
   DATA.dailySales = sales.data || [];
   DATA.marketInputs = Array.isArray(marketInputs.data) ? marketInputs.data : [];
+  DATA.reviewWorkflow = (Array.isArray(reviewWorkflow.data) ? reviewWorkflow.data : []).reduce((out, row) => {
+    out[`${row.hotel_key}:${row.issue_key}`] = { status: row.status, updatedAt: row.updated_at, owner: row.owner_team || "" };
+    return out;
+  }, {});
   DATA.hotels = hotels.map(hotel => ({
     ...hotel,
     integrations: DATA.integrations.filter(c => c.hotel_key === hotel.key).reduce((o, c) => {
@@ -1633,30 +1697,113 @@ function openEventModal(id) {
 }
 
 /* ================= REVIEWS ================= */
+const REVIEW_STATUSES = ["ยังไม่รับเรื่อง", "มอบหมายแล้ว", "กำลังแก้ไข", "แก้ไขแล้ว", "ติดตามผล"];
+function readReviewWorkflow() {
+  let local = {};
+  try { local = JSON.parse(localStorage.getItem("plaai_review_workflow") || "{}"); } catch (e) {}
+  return { ...local, ...(DATA.reviewWorkflow || {}) };
+}
+async function updateReviewStatus(issueId, status) {
+  const key = `${STATE.hotel}:${issueId}`, saved = readReviewWorkflow();
+  const record = { status, updatedAt: new Date().toISOString() };
+  if (SB && SESSION?.token) {
+    try {
+      const social = socialDataForHotel(hotelByKey(STATE.hotel)) || {};
+      const issue = [...(social.workflows || []), ...(social.urgent || [])].find(x => x.id === issueId) || {};
+      const { data, error } = await SB.rpc("save_guest_voice_status", {
+        p_token: SESSION.token, p_hotel_key: STATE.hotel, p_issue_key: issueId, p_status: status,
+        p_topic: issue.topic || issue.text || issueId, p_owner_team: issue.owner || ""
+      });
+      if (!error && data?.ok) {
+        DATA.reviewWorkflow[key] = record;
+        renderReviews(); toast("✓ บันทึกสถานะลง Supabase แล้ว"); return;
+      }
+    } catch (e) { console.warn("guest voice workflow fallback:", e); }
+  }
+  saved[key] = record;
+  localStorage.setItem("plaai_review_workflow", JSON.stringify(saved));
+  renderReviews(); toast("บันทึกไว้ในเครื่องชั่วคราว · ยังไม่เชื่อม Supabase");
+}
+function socialDataForHotel(h) {
+  const data = h?.social_listening;
+  if (!data || typeof data !== "object") return null;
+  const complete = Array.isArray(data.platforms) && Array.isArray(data.trend) &&
+    Array.isArray(data.praises) && Array.isArray(data.complaints) &&
+    Array.isArray(data.rising) && Array.isArray(data.urgent) && Array.isArray(data.workflows);
+  return complete ? { ...data } : null;
+}
+function renderTrendChart(values, labels) {
+  const safe = values.map(v => Math.max(3.5, Math.min(5, Number(v) || 0)));
+  const pointList = safe.map((v, i) => `${i * 100},${115 - ((v - 3.5) / 1.5) * 90}`).join(" ");
+  const dots = safe.map((v, i) => { const x = i * 100, y = 115 - ((v - 3.5) / 1.5) * 90; return `<circle cx="${x}" cy="${y}" r="5" fill="#12b3a6"/><text x="${x}" y="${y - 11}" text-anchor="middle" fill="#eaf1f8" font-size="12" font-weight="700">${v.toFixed(2)}</text>`; }).join("");
+  return `<svg class="trend-chart" viewBox="-18 0 536 135" role="img" aria-label="กราฟแนวโน้มคะแนนรีวิว 6 สัปดาห์"><line x1="0" y1="115" x2="500" y2="115" stroke="#26374a"/><line x1="0" y1="70" x2="500" y2="70" stroke="#26374a" stroke-dasharray="4 5"/><polyline points="${pointList}" fill="none" stroke="#12b3a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg><div class="trend-labels">${labels.map((x, i) => `<span>${i === labels.length - 1 ? "สัปดาห์นี้" : `W-${labels.length - i - 1}`}</span>`).join("")}</div>`;
+}
 function renderReviews() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
-  const r = h.reviews || {}; const yr = STATE.revYear;
+  const social = socialDataForHotel(h), weekly = STATE.revYear === "all";
+  const saved = readReviewWorkflow(), hasPlatformSource = !!(h.reviews_updated_at && h.reviews_source_url);
   $("#revHotelName").textContent = h.name;
-  if (!h.reviews_updated_at || !h.reviews_source_url) {
-    $("#revGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><b>ยังไม่มีคะแนนรีวิวที่ตรวจสอบแหล่งที่มาได้</b>ระบบจะไม่แสดงคะแนนเดิมจนกว่าจะมี URL ต้นทางและเวลาอัปเดต</div>`;
-    $("#revAvg").textContent = "—";
-    $("#revSrc").textContent = "ยังไม่เชื่อมแหล่งข้อมูลรีวิว";
+  const badge = $("#voiceDataBadge");
+  badge.textContent = social || hasPlatformSource ? "LIVE DATA" : "WAITING FOR VERIFIED DATA";
+  badge.style.color = social || hasPlatformSource ? "var(--green)" : "var(--muted)";
+  $("#voiceInsightContent").classList.toggle("hidden", !social);
+  $("#voicePlatformContent").classList.toggle("hidden", !hasPlatformSource && !social);
+  if (!social) {
+    $("#voiceSummary").innerHTML = `<div class="title">ยังไม่มีข้อมูล Social Listening ที่ตรวจสอบได้</div><p>ระบบจะเริ่มแสดง Weekly Summary, Sentiment, คำชม/คำติ และรีวิวเร่งด่วน เมื่อเชื่อมแหล่งรีวิวจริงและมีข้อมูลพร้อม URL ต้นทางกับเวลาอัปเดตแล้ว</p>`;
+    $("#voiceKpis").innerHTML = ""; $("#voiceTrend").innerHTML = ""; $("#voiceSentiment").innerHTML = "";
+    $("#voicePraises").innerHTML = ""; $("#voiceComplaints").innerHTML = ""; $("#voiceRising").innerHTML = "";
+    $("#voiceUrgent").innerHTML = ""; $("#voiceWorkflow").innerHTML = "";
+    if (!hasPlatformSource) {
+      $("#revGrid").innerHTML = ""; $("#revAvg").textContent = "—";
+      $("#revSrc").textContent = "ยังไม่เชื่อมแหล่งข้อมูลรีวิวจริง · ไม่มีการแสดงข้อมูลจำลอง";
+      return;
+    }
+    const realReviews = h.reviews || {};
+    const platformDefs = [["google","Google Reviews"],["agoda","Agoda"],["booking","Booking.com"],["tripadvisor","Tripadvisor"],["facebook","Facebook"]];
+    const available = platformDefs.filter(([key]) => realReviews[key] && Number(realReviews[key].all ?? realReviews[key].cur) > 0);
+    let total = 0;
+    $("#revGrid").innerHTML = available.map(([key, name]) => {
+      const d = realReviews[key], scale = Number(d.scale) || 10;
+      const score = Number(weekly ? (d.cur ?? d.all) : d.all) || 0;
+      const count = Number(weekly ? (d.cntCur ?? d.cntAll) : d.cntAll) || 0;
+      const stars = Math.max(0, Math.min(5, Math.round(score / scale * 5))); total += score / scale * 5;
+      return `<div class="rev"><div class="plt">${name}</div><div class="sc">${score.toFixed(1)}<span style="font-size:14px;color:var(--muted)">/${scale}</span></div><div class="st">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div><div class="cnt">${count.toLocaleString()} รีวิว</div></div>`;
+    }).join("");
+    $("#revAvg").textContent = available.length ? (total / available.length).toFixed(2) + " / 5" : "—";
+    $("#revSrc").innerHTML = `คะแนนแพลตฟอร์มอัปเดต ${fmtTime(h.reviews_updated_at)} · <a href="${esc(h.reviews_source_url)}" target="_blank" rel="noopener">ดูแหล่งข้อมูล ↗</a> · ยังไม่มีข้อมูลสำหรับวิเคราะห์ข้อความรีวิว`;
     return;
   }
-  const plats = [{ k: "agoda", n: "Agoda" }, { k: "booking", n: "Booking.com" }, { k: "google", n: "Google Reviews" }, { k: "tripadvisor", n: "Tripadvisor" }];
-  let sum = 0, cnt = 0;
-  $("#revGrid").innerHTML = plats.map(p => {
-    const d = r[p.k] || { all: 0, cur: 0, cntAll: 0, cntCur: 0 };
-    const sc = yr === "all" ? d.all : d.cur, c = yr === "all" ? d.cntAll : d.cntCur;
-    const scale = d.scale || 10, stars = Math.round(sc / scale * 5);
-    sum += sc / scale; cnt++;
-    return `<div class="rev"><div class="plt">${p.n}</div>
-      <div class="sc">${(sc || 0).toFixed(1)}<span style="font-size:14px;color:var(--muted)">/${scale}</span></div>
-      <div class="st">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
-      <div class="cnt">${(c || 0).toLocaleString()} รีวิว</div></div>`;
+  const openUrgent = social.urgent.filter(x => !["แก้ไขแล้ว", "ติดตามผล"].includes(saved[`${h.key}:${x.id}`]?.status || "ยังไม่รับเรื่อง")).length;
+  const countDelta = social.weeklyCount - social.previousCount;
+  $("#voiceSummary").innerHTML = `<div class="title">Weekly Summary · 7 วันที่ผ่านมา</div><p><b>${esc(h.name)}</b> ได้คะแนนเฉลี่ย <b>${social.score.toFixed(2)} / 5</b> จากรีวิวใหม่ <b>${social.weeklyCount} รีวิว</b> ${social.scoreDelta >= 0 ? "ดีขึ้น" : "ลดลง"} <b class="${social.scoreDelta >= 0 ? "up" : "down"}">${social.scoreDelta >= 0 ? "+" : ""}${social.scoreDelta.toFixed(2)}</b> จากสัปดาห์ก่อน · ลูกค้าชมเรื่อง <b>${esc(social.praises[0].name)}</b> มากที่สุด และควรเร่งติดตามเรื่อง <b>${esc(social.complaints[0].name)}</b></p>`;
+  $("#voiceKpis").innerHTML = `
+    <div class="voice-kpi"><div class="label">คะแนนเฉลี่ยสัปดาห์นี้</div><div class="value">${social.score.toFixed(2)}<small style="font-size:13px;color:var(--muted)"> / 5</small></div><div class="delta ${social.scoreDelta >= 0 ? "up" : "down"}">${social.scoreDelta >= 0 ? "▲" : "▼"} ${Math.abs(social.scoreDelta).toFixed(2)} จากสัปดาห์ก่อน</div></div>
+    <div class="voice-kpi"><div class="label">รีวิวใหม่</div><div class="value">${social.weeklyCount}</div><div class="delta ${countDelta >= 0 ? "up" : "down"}">${countDelta >= 0 ? "+" : ""}${countDelta} รีวิว WoW</div></div>
+    <div class="voice-kpi"><div class="label">ความรู้สึกเชิงบวก</div><div class="value" style="color:var(--green)">${social.sentiment.positive}%</div><div class="delta flat">จากข้อความรีวิวใหม่</div></div>
+    <div class="voice-kpi"><div class="label">ประเด็นเร่งด่วน</div><div class="value" style="color:${openUrgent ? "var(--red)" : "var(--green)"}">${openUrgent}</div><div class="delta ${openUrgent ? "down" : "up"}">${openUrgent ? "รอติดตาม/ตอบกลับ" : "จัดการครบแล้ว"}</div></div>`;
+  $("#voiceTrend").innerHTML = renderTrendChart(social.trend, social.trendLabels);
+  const sentimentRows = [["คำชม", social.sentiment.positive, "var(--green)"], ["กลาง ๆ", social.sentiment.neutral, "var(--gold)"], ["คำติ", social.sentiment.negative, "var(--red)"]];
+  $("#voiceSentiment").innerHTML = sentimentRows.map(x => `<div class="sent-row"><span>${x[0]}</span><div class="sent-track"><div class="sent-fill" style="width:${x[1]}%;background:${x[2]}"></div></div><b style="color:${x[2]};text-align:right">${x[1]}%</b></div>`).join("");
+  $("#voicePraises").innerHTML = social.praises.map((x, i) => `<li><span>${i + 1}. ${esc(x.name)}</span><span class="topic-count up">${x.count} ครั้ง</span></li>`).join("");
+  $("#voiceComplaints").innerHTML = social.complaints.map((x, i) => `<li><span>${i + 1}. ${esc(x.name)}</span><span class="topic-count down">${x.count} ครั้ง</span></li>`).join("");
+  $("#voiceRising").innerHTML = social.rising.map(x => `<span class="rising-chip">${esc(x.name)} <b>▲ ${x.delta}</b></span>`).join("");
+  $("#voiceUrgent").innerHTML = social.urgent.map(x => { const current = saved[`${h.key}:${x.id}`]?.status || "ยังไม่รับเรื่อง"; return `<div class="urgent-card"><div class="urgent-top"><div><div class="urgent-meta">${esc(x.platform)} · ${esc(x.when)} · ผู้รับผิดชอบ ${esc(x.owner)}</div><div class="urgent-text">“${esc(x.text)}”</div></div><div><div class="urgent-stars">${"★".repeat(x.stars)}${"☆".repeat(5 - x.stars)}</div><select class="workflow-select" aria-label="สถานะรีวิวเร่งด่วน" onchange="updateReviewStatus('${esc(x.id)}',this.value)">${REVIEW_STATUSES.map(st => `<option ${st === current ? "selected" : ""}>${st}</option>`).join("")}</select></div></div></div>`; }).join("");
+  $("#voiceWorkflow").innerHTML = social.workflows.map(x => { const rec = saved[`${h.key}:${x.id}`], current = rec?.status || x.defaultStatus; return `<tr><td><b>${esc(x.topic)}</b></td><td>${esc(x.owner)}</td><td>${rec?.updatedAt ? fmtTime(rec.updatedAt) : "ข้อมูลสรุปสัปดาห์นี้"}</td><td><select class="workflow-select" onchange="updateReviewStatus('${esc(x.id)}',this.value)">${REVIEW_STATUSES.map(st => `<option ${st === current ? "selected" : ""}>${st}</option>`).join("")}</select></td></tr>`; }).join("");
+
+  const realReviews = h.reviews || {}, platformMap = { "Google Reviews": "google", "Agoda": "agoda", "Booking.com": "booking", "Tripadvisor": "tripadvisor", "Facebook": "facebook" };
+  let normalizedSum = 0;
+  $("#revGrid").innerHTML = social.platforms.map(p => {
+    const real = realReviews[platformMap[p.name]], useReal = hasPlatformSource && real;
+    const scale = useReal ? (Number(real.scale) || 10) : (p.scale || 5);
+    const score = useReal ? Number(weekly ? (real.cur ?? real.all) : real.all) : p.score;
+    const reviewCount = useReal ? Number(weekly ? (real.cntCur ?? real.cntAll) : real.cntAll) : (weekly ? p.weekCount : p.totalCount);
+    const starCount = Math.max(0, Math.min(5, Math.round((score / scale) * 5)));
+    normalizedSum += score / scale * 5;
+    return `<div class="rev"><div class="plt">${esc(p.name)}</div><div class="sc">${score.toFixed(1)}<span style="font-size:14px;color:var(--muted)">/${scale}</span></div><div class="st">${"★".repeat(starCount)}${"☆".repeat(5 - starCount)}</div><div class="cnt">${reviewCount.toLocaleString()} รีวิว${weekly ? "ในช่วงที่เลือก" : "สะสม"}</div></div>`;
   }).join("");
-  $("#revAvg").textContent = (sum / cnt * 5).toFixed(2) + " / 5";
-  $("#revSrc").innerHTML = `อัปเดต ${fmtTime(h.reviews_updated_at)} · <a href="${esc(h.reviews_source_url)}" target="_blank" rel="noopener">ดูแหล่งข้อมูล ↗</a> · ${yr === "all" ? "รวมทุกปี" : "เฉพาะปี " + CURRENT_YEAR}`;
+  $("#revAvg").textContent = (normalizedSum / social.platforms.length).toFixed(2) + " / 5";
+  const sourceText = hasPlatformSource ? `คะแนนแพลตฟอร์มอัปเดต ${fmtTime(h.reviews_updated_at)} · <a href="${esc(h.reviews_source_url)}" target="_blank" rel="noopener">ดูแหล่งข้อมูล ↗</a>` : "ข้อมูล Social Listening มาจากแหล่งข้อมูลจริงที่เชื่อมไว้ใน Supabase";
+  $("#revSrc").innerHTML = `${sourceText} · สรุปเต็มทุกวันจันทร์ และแจ้งเตือนทันทีเมื่อพบรีวิว 1–2 ดาวหรือประเด็นร้ายแรง`;
 }
 
 /* ================= ADMIN: USERS ================= */

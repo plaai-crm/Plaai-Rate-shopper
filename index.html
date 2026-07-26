@@ -319,6 +319,31 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 #groupTable th{padding-top:12px;padding-bottom:12px}#groupTable td{padding-top:14px;padding-bottom:14px}
 @media(max-width:980px){.exec-hero{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{padding:12px 12px 50px}.exec-main{padding:22px}.exec-main h1{font-size:27px}.kpi-grid{grid-template-columns:1fr}.kpi{min-height:auto}}
+.market-alert{padding:14px 16px;border:1px solid rgba(232,182,76,.42);border-radius:13px;background:rgba(232,182,76,.08);color:#e7d8aa;font-size:12.5px;line-height:1.6;margin:14px 0}
+.market-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.market-kpi{padding:16px;border-radius:15px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(155deg,#14273a,#0e1d2c)}
+.market-kpi .mk-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.market-kpi .mk-value{font-family:Georgia,"Times New Roman",serif;font-size:27px;color:#fff;margin:8px 0 3px}
+.market-kpi .mk-note{font-size:10.5px;color:var(--muted);line-height:1.45}
+.market-tools{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.market-filter{display:flex;gap:7px;flex-wrap:wrap}.market-filter button{border:1px solid var(--line);background:#0d1926;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font:inherit;font-size:11.5px}
+.market-filter button.active{background:var(--brand);border-color:var(--brand);color:#05201f;font-weight:800}
+.market-name{font-weight:750;color:#fff}.market-meta{font-size:10.5px;color:var(--muted);margin-top:3px}
+.status-chip{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.status-chip.ok{color:#7ce4d9;background:rgba(35,199,184,.12);border:1px solid rgba(35,199,184,.28)}
+.status-chip.wait{color:#f0cf7d;background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.25)}
+.sales-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.sales-card{padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#0d1926}
+.sales-card .priority{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800}
+.sales-card h3{font-size:15px;margin:5px 0 7px}.sales-card p{font-size:11.5px;color:#b9c7d5;line-height:1.55;margin:0}
+.sales-card .target{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+.market-entry{margin:16px 0;padding:17px;border:1px solid rgba(35,199,184,.28);border-radius:15px;background:rgba(35,199,184,.055)}
+.market-entry-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}.market-entry-head h3{margin:0 0 3px;font-size:15px}.market-entry-head p{margin:0;color:var(--muted);font-size:11.5px}
+.market-input-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr)) auto;gap:9px;align-items:end}
+.market-calc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.market-calc div{padding:11px;border-radius:11px;background:rgba(5,15,24,.48);font-size:10.5px;color:var(--muted)}.market-calc b{display:block;color:#fff;font-size:16px;margin-top:4px}
+@media(max-width:800px){.market-kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.market-input-grid{grid-template-columns:repeat(2,1fr)}.market-input-grid .btn{width:100%}}
+@media(max-width:520px){.market-kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -366,6 +391,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     <button data-tab="connect">🔌 การเชื่อมต่อ</button>
     <button data-tab="comp">🔍 ราคาคู่แข่ง</button>
     <button data-tab="event">📅 Event ออนไลน์</button>
+    <button data-tab="market">🗺️ ตลาดและโอกาสขาย</button>
     <button data-tab="report">🗂️ บันทึกผู้บริหาร</button>
     <button data-tab="review">⭐ คะแนนรีวิว</button>
     <button data-tab="admin" id="tabAdmin">🔐 จัดการระบบ</button>
@@ -551,6 +577,50 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     </div>
   </section>
 
+  <!-- MARKET INTELLIGENCE -->
+  <section class="view" id="view-market">
+    <div class="card">
+      <div class="page-kicker">Market Intelligence · รายชื่อเบื้องต้น</div>
+      <h2>ตลาดที่พักรอบ <span class="em" id="marketHotelName">—</span></h2>
+      <p class="desc">ใช้ระยะเส้นตรง 5 กม. จากพิกัดโรงแรมของเรา และแยกโรงแรมหลักออกจากที่พักทางเลือก</p>
+      <div class="market-alert"><b>หลักการใช้ข้อมูล:</b> รายการที่ขึ้น “รอยืนยัน” เป็นผู้เล่นในพื้นที่ที่พบจากแหล่งออนไลน์ แต่ยังไม่ใช้รวมจำนวนห้องหรือคำนวณ Market Share จนกว่าจะยืนยันพิกัดและจำนวนห้องจากแหล่งที่เชื่อถือได้</div>
+      <div class="market-entry">
+        <div class="market-entry-head"><div><h3>กรอกผลงานของโรงแรมเรา</h3><p>บันทึกแยกตามโรงแรมที่เลือก · ใช้เตรียมตัวตั้งของ Market Share ฝั่งเรา</p></div><span class="status-chip wait" id="marketInputStatus">ยังไม่บันทึก</span></div>
+        <div class="market-input-grid">
+          <div><label class="fld">วันที่ข้อมูล</label><input type="date" id="marketBusinessDate"></div>
+          <div><label class="fld">ห้องพร้อมขาย</label><input type="number" id="marketRoomsAvailable" min="0" step="1" placeholder="เช่น 100"></div>
+          <div><label class="fld">Occupancy (%)</label><input type="number" id="marketOcc" min="0" max="100" step="0.1" placeholder="เช่น 72.5"></div>
+          <div><label class="fld">ADR (บาท)</label><input type="number" id="marketAdr" min="0" step="1" placeholder="เช่น 1,250"></div>
+          <button class="btn sm" id="saveMarketInput">บันทึก</button>
+        </div>
+        <div class="market-calc" id="marketOwnCalc"></div>
+      </div>
+      <div class="market-kpis" id="marketKpis"></div>
+      <div class="market-tools">
+        <div class="market-filter" id="marketFilter">
+          <button data-market-filter="all" class="active">ทั้งหมด</button>
+          <button data-market-filter="primary">โรงแรมหลัก</button>
+          <button data-market-filter="alternative">ที่พักทางเลือก</button>
+        </div>
+        <span class="src" style="margin:0">ระยะทาง = เส้นตรงจากพิกัด · ไม่ใช่ระยะขับรถ</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>ชื่อที่พัก</th><th>ประเภท</th><th>สถานะ</th><th class="num">ระยะจากเรา</th><th class="num">จำนวนห้อง</th><th>แหล่งข้อมูล</th></tr></thead>
+          <tbody id="marketTable"></tbody>
+        </table>
+      </div>
+      <div class="src" id="marketFootnote"></div>
+    </div>
+    <div class="card">
+      <div class="page-kicker">Sales Opportunity Map · สมมติฐานสำหรับทดลองตลาด</div>
+      <h2>พื้นที่ขยายฐานลูกค้า</h2>
+      <p class="desc">จัดลำดับจังหวัดต้นทางและเหตุผลการเดินทาง เพื่อให้ฝ่ายขายเริ่มทำรายชื่อบริษัท เอเจนต์ และกลุ่มลูกค้าที่มีโอกาสเข้าพัก</p>
+      <div class="sales-grid" id="salesOpportunityGrid"></div>
+      <div class="src">ข้อเสนอส่วนนี้เป็นสมมติฐานเชิงพาณิชย์ ควรทดลองแคมเปญและวัดยอดจองจริงก่อนขยายงบ · <a href="https://www.eeco.or.th/rayong-th/" target="_blank" rel="noopener">ข้อมูลพื้นที่ EEC ↗</a> · <a href="https://www.eeco.or.th/development-and-promotion-of-tourism-within-eec-th/" target="_blank" rel="noopener">ท่องเที่ยว/MICE ใน EEC ↗</a> · <a href="https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222" target="_blank" rel="noopener">งานศึกษาผู้เข้าพักระยอง ↗</a></div>
+    </div>
+  </section>
+
   <!-- EXECUTIVE RECORDS -->
   <section class="view" id="view-report">
     <div class="card">
@@ -675,10 +745,71 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], settings: { lead_days: 7, default_range: "month" } };
+let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], settings: { lead_days: 7, default_range: "month" } };
 let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
-              range: "month", showHidden: false, connectors: {} };
+              range: "month", showHidden: false, connectors: {}, marketFilter: "all" };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
+
+const MARKET_SOURCES = {
+  rayong: "https://www.tripadvisor.com/HotelsNear-g297935-d10255933-Plaai_Prime_Hotel_Rayong-Rayong_Rayong_Province.html",
+  bowin: "https://www.traveloka.com/en-en/hotel/thailand/landmark/bo-win-91753374040472",
+  eec: "https://www.eeco.or.th/rayong-th/",
+  tourism: "https://www.eeco.or.th/development-and-promotion-of-tourism-within-eec-th/",
+  study: "https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222"
+};
+const MARKET_PROPERTIES = [
+  {name:"Holiday Inn & Suites Rayong City Centre",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"HOP INN Rayong",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Golden City Rayong Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Marquise Boutique Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"B2 Rayong Boutique & Budget Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Novotel Rayong Star Convention Centre",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Star Convention Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Kameo Grand Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Classic Kameo Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Tamarind Garden Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Rayong City Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Central Place Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Fortune Saeng Chan Beach Hotel Rayong",zone:"rayong",type:"primary",lat:12.6632963,lng:101.2458603,source:"rayong"},
+  {name:"Kantary Bay Hotel Rayong",zone:"rayong",type:"primary",lat:12.6655294,lng:101.2364596,source:"rayong"},
+  {name:"I Talay Lodge Boutique Hotel",zone:"rayong",type:"primary",lat:12.6619289,lng:101.2529459,source:"rayong"},
+  {name:"Banchaitalay Room",zone:"rayong",type:"alternative",lat:12.6638355,lng:101.2435226,source:"rayong"},
+  {name:"Star 3 Residence",zone:"rayong",type:"alternative",source:"rayong"},
+  {name:"Charisma Residence",zone:"rayong",type:"alternative",source:"rayong"},
+  {name:"Phavina Service Residence",zone:"rayong",type:"alternative",source:"rayong"},
+  {name:"Banyan Residence",zone:"rayong",type:"alternative",source:"rayong"},
+  {name:"Prew Lom Chom Nam Resort",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"ATOUR Rayong Hotel",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"Interpark Hotel & Residence Eastern Seaboard",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"HOP INN Chonburi Bowin",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"OK Resort Borwin",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"Arcadia Resort",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"Sakura Boutique Hotel",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"I-Home Residence and Hotel",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"Platinum Hotel",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"Saitran Resort Bowin",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"GO Hotel Bowin",zone:"bowin",type:"primary",source:"bowin",note:"จุดอ้างอิงบ่อวินพบประมาณ 5.02 กม. ต้องยืนยันจากพิกัดโรงแรมของเรา"},
+  {name:"The Contrast i Hotel",zone:"bowin",type:"primary",source:"bowin",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
+  {name:"Eastpana Hotel",zone:"bowin",type:"primary",source:"bowin",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
+  {name:"Grand Esie Service Apartment",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"I Am Daily Mansion",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"ST Residence@Rayong",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"Baan Mae Residence",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"Kiangtan Houses",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"Thana Apartment",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"SPM Residence",zone:"bowin",type:"alternative",source:"bowin"},
+  {name:"R.J. Mansion",zone:"bowin",type:"alternative",source:"bowin"}
+];
+const SALES_OPPORTUNITIES = [
+  {priority:"A · เริ่มก่อน",province:"กรุงเทพฯ",why:"สำนักงานใหญ่ ผู้รับเหมา ทีมวิศวกร/ติดตั้ง และครอบครัวเที่ยวสุดสัปดาห์",target:"ระยอง + บ่อวิน"},
+  {priority:"A · เริ่มก่อน",province:"ชลบุรี · ศรีราชา · แหลมฉบัง",why:"โรงงาน โลจิสติกส์ ท่าเรือ ซัพพลายเออร์ และความต้องการห้องพักล้นจากนิคม",target:"เน้นบ่อวิน"},
+  {priority:"A · เริ่มก่อน",province:"สมุทรปราการ",why:"ฐานยานยนต์ อิเล็กทรอนิกส์ โลจิสติกส์ และทีมงานที่เดินทางเข้า EEC",target:"ระยอง + บ่อวิน"},
+  {priority:"A · เริ่มก่อน",province:"ฉะเชิงเทรา",why:"โรงงานและซัพพลายเออร์ในแนว EEC เหมาะกับ Corporate Rate และ Long Stay",target:"ระยอง + บ่อวิน"},
+  {priority:"B · ขยายต่อ",province:"นนทบุรี · ปทุมธานี",why:"SME ผู้รับเหมา หน่วยงานรัฐ และครอบครัวท่องเที่ยวชายฝั่งระยอง",target:"เน้นระยอง"},
+  {priority:"B · ขยายต่อ",province:"อยุธยา · ปราจีนบุรี",why:"ทีมซ่อมบำรุง ติดตั้งเครื่องจักร และซัพพลายเออร์โรงงาน",target:"ระยอง + บ่อวิน"},
+  {priority:"B · ขยายต่อ",province:"จันทบุรี · ตราด",why:"ประชุมราชการ กีฬา เยี่ยมญาติ และพักระหว่างเดินทาง",target:"เน้นระยอง"},
+  {priority:"ทดลอง",province:"นครราชสีมา · สระแก้ว",why:"ทดสอบตลาดทีมงานข้ามภูมิภาค กรุ๊ป และการเดินทางเชื่อมภาคตะวันออก",target:"ทดลองทั้งสองโซน"}
+];
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -811,7 +942,7 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales] = await Promise.all([
+  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
@@ -821,6 +952,7 @@ async function loadAll() {
     SB.rpc("rate_shop_status", { p_token: SESSION.token }),
     SB.from("property_rate_snapshots").select("*").order("fetched_at", { ascending: false }).limit(1000),
     SB.from("daily_sales").select("*").order("business_date", { ascending: false }).limit(5000),
+    SB.rpc("market_share_input_status", { p_token: SESSION.token }),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -832,6 +964,7 @@ async function loadAll() {
   DATA.rateTargets = Array.isArray(rateTargets.data) ? rateTargets.data : [];
   DATA.propertyRates = ownRates.data || [];
   DATA.dailySales = sales.data || [];
+  DATA.marketInputs = Array.isArray(marketInputs.data) ? marketInputs.data : [];
   DATA.hotels = hotels.map(hotel => ({
     ...hotel,
     integrations: DATA.integrations.filter(c => c.hotel_key === hotel.key).reduce((o, c) => {
@@ -886,6 +1019,12 @@ function initUI() {
   $("#addEventBtn").onclick = () => openEventModal(null);
   $("#refreshEventData").onclick = async () => { await loadAll(); syncAll(); toast("อัปเดตข้อมูลที่รับล่าสุดแล้ว"); };
   $("#addAreaBtn").onclick = addArea;
+  $$("#marketFilter button").forEach(b => b.onclick = () => {
+    $$("#marketFilter button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); STATE.marketFilter = b.dataset.marketFilter; renderMarket();
+  });
+  ["marketRoomsAvailable", "marketOcc", "marketAdr"].forEach(id => $("#" + id).oninput = renderMarketOwnCalc);
+  $("#saveMarketInput").onclick = saveMarketInput;
   // admin
   $("#addUserBtn").onclick = () => openUserModal(null);
   $("#addHotelBtn").onclick = () => openHotelModal(null);
@@ -894,8 +1033,95 @@ function initUI() {
 
 function syncAll() {
   renderHotelCards(); renderDash(); renderPricing(); renderRules();
-  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderReviews(); renderReport();
+  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderReviews(); renderReport();
   if (isOwner()) { renderUsers(); renderHotelAdmin(); }
+}
+
+/* ================= MARKET INTELLIGENCE ================= */
+function marketZone(h) {
+  const text = `${h?.key || ""} ${h?.city || ""}`.toLowerCase();
+  return text.includes("bowin") || text.includes("บ่อวิน") || text.includes("ปลวกแดง") ? "bowin" : "rayong";
+}
+function readMarketInputs() {
+  try { return JSON.parse(localStorage.getItem("plaai_market_inputs") || "{}"); } catch (e) { return {}; }
+}
+function currentMarketInput(h) {
+  const remote = DATA.marketInputs.find(x => x.hotel_key === h.key);
+  if (remote) return {date: remote.business_date, roomsAvailable: remote.rooms_available, occ: remote.occupancy_pct, adr: remote.adr, savedAt: remote.updated_at, updatedBy: remote.updated_by, remote: true};
+  const saved = readMarketInputs()[h.key];
+  if (saved) return saved;
+  const latest = (h.daily_sales || [])[0] || {};
+  return {
+    date: latest.date || new Date().toISOString().slice(0, 10),
+    roomsAvailable: latest.rooms_available ?? h.rooms ?? "",
+    occ: latest.occupancy_pct ?? h.kpi?.occ ?? "",
+    adr: latest.adr ?? h.kpi?.adr ?? ""
+  };
+}
+function renderMarketOwnCalc() {
+  const rooms = Math.max(0, +$("#marketRoomsAvailable").value || 0);
+  const occ = Math.min(100, Math.max(0, +$("#marketOcc").value || 0));
+  const adr = Math.max(0, +$("#marketAdr").value || 0);
+  const sold = rooms * occ / 100;
+  const revenue = sold * adr;
+  const revpar = adr * occ / 100;
+  $("#marketOwnCalc").innerHTML = [
+    ["ห้องขายได้โดยประมาณ", sold.toFixed(1) + " ห้อง"],
+    ["รายได้ห้องโดยประมาณ", baht(revenue)],
+    ["RevPAR", baht(revpar)]
+  ].map(x => `<div>${x[0]}<b>${x[1]}</b></div>`).join("");
+}
+async function saveMarketInput() {
+  const h = hotelByKey(STATE.hotel); if (!h) return;
+  const roomsText = $("#marketRoomsAvailable").value, occText = $("#marketOcc").value, adrText = $("#marketAdr").value;
+  const rooms = +roomsText, occ = +occText, adr = +adrText;
+  if (!$("#marketBusinessDate").value || !roomsText || !occText || !adrText || rooms <= 0 || occ < 0 || occ > 100 || adr < 0) return toast("กรุณากรอกวันที่ ห้องพร้อมขาย Occ และ ADR ให้ครบ");
+  const button = $("#saveMarketInput"); button.disabled = true; button.textContent = "กำลังบันทึก...";
+  const {data, error} = await SB.rpc("save_market_share_input", {
+    p_token: SESSION.token, p_hotel_key: h.key, p_business_date: $("#marketBusinessDate").value,
+    p_rooms_available: rooms, p_occupancy_pct: occ, p_adr: adr
+  });
+  button.disabled = false; button.textContent = "บันทึก";
+  if (error || !data?.ok) return toast("❌ บันทึกส่วนกลางไม่สำเร็จ กรุณาตรวจการติดตั้งฐานข้อมูล");
+  const all = readMarketInputs(); delete all[h.key]; localStorage.setItem("plaai_market_inputs", JSON.stringify(all));
+  await loadAll(); renderMarket(); toast("✓ บันทึกข้อมูลส่วนกลางของ " + h.name + " แล้ว");
+}
+function renderMarket() {
+  const h = hotelByKey(STATE.hotel); if (!h) return;
+  const zone = marketZone(h);
+  $("#marketHotelName").textContent = h.name;
+  const own = currentMarketInput(h);
+  $("#marketBusinessDate").value = own.date || new Date().toISOString().slice(0, 10);
+  $("#marketRoomsAvailable").value = own.roomsAvailable ?? "";
+  $("#marketOcc").value = own.occ ?? "";
+  $("#marketAdr").value = own.adr ?? "";
+  renderMarketOwnCalc();
+  $("#saveMarketInput").title = own.remote ? `ข้อมูลส่วนกลาง · แก้ล่าสุดโดย ${own.updatedBy || "—"} · ${fmtTime(own.savedAt)}` : "ยังไม่มีข้อมูลส่วนกลางของโรงแรมนี้";
+  const inputStatus = $("#marketInputStatus");
+  inputStatus.className = "status-chip " + (own.remote ? "ok" : "wait");
+  inputStatus.textContent = own.remote ? `ส่วนกลาง · ${own.updatedBy || "ไม่ระบุผู้แก้"} · ${fmtTime(own.savedAt)}` : "ยังไม่มีข้อมูลส่วนกลาง";
+  const all = MARKET_PROPERTIES.filter(p => p.zone === zone).map(p => {
+    const canMeasure = p.lat != null && p.lng != null && h.lat != null && h.lng != null;
+    const distance = canMeasure ? distKm(+h.lat, +h.lng, p.lat, p.lng) : null;
+    return {...p, distance, verified: distance != null && distance <= 5};
+  });
+  const inRadius = all.filter(p => p.verified);
+  const pending = all.filter(p => !p.verified);
+  $("#marketKpis").innerHTML = [
+    ["ที่พักยืนยันใน 5 กม.", inRadius.length.toLocaleString("th-TH"), "มีพิกัดและผ่านเกณฑ์ระยะเส้นตรง"],
+    ["รายชื่อรอตรวจสอบ", pending.length.toLocaleString("th-TH"), "ยังไม่รวมใน Market Share"],
+    ["ห้องพร้อมขายของเรา", (+own.roomsAvailable || 0).toLocaleString("th-TH"), `ห้องจดทะเบียน ${(+h.rooms || 0).toLocaleString("th-TH")} ห้อง`],
+    ["Market Share", "รอยืนยัน", "ต้องมีจำนวนห้องคู่แข่งที่ยืนยันก่อน"]
+  ].map(x => `<div class="market-kpi"><div class="mk-label">${x[0]}</div><div class="mk-value">${x[1]}</div><div class="mk-note">${x[2]}</div></div>`).join("");
+  const visible = all.filter(p => STATE.marketFilter === "all" || p.type === STATE.marketFilter);
+  $("#marketTable").innerHTML = visible.map(p => {
+    const type = p.type === "primary" ? "โรงแรม / รีสอร์ต" : "ที่พักทางเลือก";
+    const status = p.verified ? `<span class="status-chip ok">ยืนยันใน 5 กม.</span>` : `<span class="status-chip wait">รอยืนยัน</span>`;
+    const distance = p.distance == null ? "—" : p.distance <= 5 ? `${p.distance.toFixed(2)} กม.` : `${p.distance.toFixed(2)} กม. · นอกวง`;
+    return `<tr><td><div class="market-name">${esc(p.name)}</div>${p.note ? `<div class="market-meta">${esc(p.note)}</div>` : ""}</td><td>${type}</td><td>${status}</td><td class="num">${distance}</td><td class="num">—</td><td><a href="${MARKET_SOURCES[p.source]}" target="_blank" rel="noopener">เปิดแหล่งข้อมูล ↗</a></td></tr>`;
+  }).join("") || `<tr><td colspan="6"><div class="empty-state"><b>ยังไม่มีรายการในตัวกรองนี้</b></div></td></tr>`;
+  $("#marketFootnote").innerHTML = `พบรายชื่อเบื้องต้น ${all.length} แห่ง · ยืนยันพิกัดในรัศมีแล้ว ${inRadius.length} แห่ง · ยังไม่มีจำนวนห้องคู่แข่งที่ผ่านการตรวจสอบ จึงยังไม่แสดงจำนวนห้องตลาดรวมและ Market Share`;
+  $("#salesOpportunityGrid").innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card"><div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p><div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
 }
 
 /* ================= HOTEL CARDS ================= */

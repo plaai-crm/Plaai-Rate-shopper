@@ -536,6 +536,13 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       <h2>ปฏิทิน Event ในพื้นที่</h2>
       <p class="desc">ใช้เฉพาะ Event ที่มีแหล่งออนไลน์และเวลาที่ดึงล่าสุด รายการกรอกเองจะเป็นเพียงบันทึกภายในและไม่นำไปสร้างคำแนะนำราคา</p>
       <div class="status-strip" id="eventDataStatus"></div>
+      <div class="alert info" style="margin-top:12px">
+        <span>🔎</span><span><b>ค้นงานจาก AllThaiEvent:</b>
+          <a href="https://www.allthaievent.com/search/%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87" target="_blank" rel="noopener">งานระยอง ↗</a>
+          · <a href="https://www.allthaievent.com/search/%E0%B8%9A%E0%B9%88%E0%B8%AD%E0%B8%A7%E0%B8%B4%E0%B8%99" target="_blank" rel="noopener">งานบ่อวิน ↗</a>
+          <br><span class="muted">ใช้ตรวจหาอีเวนต์ใหม่ก่อนบันทึกเข้าปฏิทิน โดยตรวจวันและสถานที่จากหน้ารายละเอียดอีกครั้ง</span>
+        </span>
+      </div>
 
       <div class="row" style="justify-content:space-between">
         <div class="row" style="align-items:flex-end">
@@ -758,39 +765,39 @@ const MARKET_SOURCES = {
   study: "https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222"
 };
 const MARKET_PROPERTIES = [
-  {name:"Holiday Inn & Suites Rayong City Centre",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"HOP INN Rayong",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Golden City Rayong Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Marquise Boutique Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"B2 Rayong Boutique & Budget Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Novotel Rayong Star Convention Centre",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Star Convention Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Kameo Grand Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Classic Kameo Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Tamarind Garden Hotel",zone:"rayong",type:"primary",source:"rayong"},
+  {name:"Holiday Inn & Suites Rayong City Centre",zone:"rayong",type:"primary",source:"rayong",rooms:288,roomSource:"https://www.ihg.com/holidayinn/hotels/us/en/rayong/bkkrt/hoteldetail/rooms",roomSourceLabel:"เว็บไซต์โรงแรม"},
+  {name:"HOP INN Rayong",zone:"rayong",type:"primary",source:"rayong",rooms:75,roomSource:"https://www.hopinnhotel.com/th/our-hotels/hop-inn-rayong",roomSourceLabel:"เว็บไซต์โรงแรม"},
+  {name:"Golden City Rayong Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:260,roomSource:"https://www.expedia.com/Rayong-Hotels-Golden-City-Rayong.h8976574.Hotel-Information",roomSourceLabel:"Expedia"},
+  {name:"Marquise Boutique Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:34,roomSource:"https://www.hotels.com/ho622338752/marquise-boutique-hotel-rayong-thailand/",roomSourceLabel:"Hotels.com"},
+  {name:"B2 Rayong Boutique & Budget Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:78,roomSource:"https://www.hotels.com/ho1567300768/b2-rayong-boutique-and-budget-hotel-rayong-thailand/",roomSourceLabel:"Hotels.com"},
+  {name:"Novotel Rayong Star Convention Centre",zone:"rayong",type:"primary",source:"rayong",rooms:234,roomSource:"https://www.novotelrayongstarconventioncentre.com/",roomSourceLabel:"เว็บไซต์โรงแรม"},
+  {name:"Star Convention Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:336,roomSource:"https://www.starconventionhotel.com/winter-resort-homepage/",roomSourceLabel:"เว็บไซต์โรงแรม"},
+  {name:"Kameo Grand Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong",rooms:137,roomSource:"https://www.capekantaryhotels.com/pdf/Factsheet/Kameo-Grand-Hotel-Rayong.pdf",roomSourceLabel:"Hotel Factsheet"},
+  {name:"Classic Kameo Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong",rooms:198,roomSource:"https://www.agoda.com/classic-kameo-hotel-serviced-apartments-rayong/hotel/rayong-th.html",roomSourceLabel:"Agoda"},
+  {name:"Tamarind Garden Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:90,roomSource:"https://www.tripadvisor.com/Hotel_Review-g297935-d4323087-Reviews-Tamarind_Garden_Hotel-Rayong_Rayong_Province.html",roomSourceLabel:"Tripadvisor"},
   {name:"Rayong City Hotel",zone:"rayong",type:"primary",source:"rayong"},
   {name:"Central Place Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Fortune Saeng Chan Beach Hotel Rayong",zone:"rayong",type:"primary",lat:12.6632963,lng:101.2458603,source:"rayong"},
-  {name:"Kantary Bay Hotel Rayong",zone:"rayong",type:"primary",lat:12.6655294,lng:101.2364596,source:"rayong"},
+  {name:"Fortune Saeng Chan Beach Hotel Rayong",zone:"rayong",type:"primary",lat:12.6632963,lng:101.2458603,source:"rayong",rooms:107,roomSource:"https://www.fortunehotelgroup.com/fortune-saengchan-beach-hotel/en/rooms/",roomSourceLabel:"เว็บไซต์โรงแรม"},
+  {name:"Kantary Bay Hotel Rayong",zone:"rayong",type:"primary",lat:12.6655294,lng:101.2364596,source:"rayong",rooms:194,roomSource:"https://www.hotels.com/ho355626/kantary-bay-hotel-rayong-rayong-thailand/",roomSourceLabel:"Hotels.com"},
   {name:"I Talay Lodge Boutique Hotel",zone:"rayong",type:"primary",lat:12.6619289,lng:101.2529459,source:"rayong"},
   {name:"Banchaitalay Room",zone:"rayong",type:"alternative",lat:12.6638355,lng:101.2435226,source:"rayong"},
-  {name:"Star 3 Residence",zone:"rayong",type:"alternative",source:"rayong"},
+  {name:"Star 3 Residence",zone:"rayong",type:"alternative",source:"rayong",rooms:397,roomSource:"https://www.tripadvisor.co.uk/Hotel_Review-g297935-d12284223-Reviews-Star_3_Residence-Rayong_Rayong_Province.html",roomSourceLabel:"Tripadvisor"},
   {name:"Charisma Residence",zone:"rayong",type:"alternative",source:"rayong"},
   {name:"Phavina Service Residence",zone:"rayong",type:"alternative",source:"rayong"},
   {name:"Banyan Residence",zone:"rayong",type:"alternative",source:"rayong"},
   {name:"Prew Lom Chom Nam Resort",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"ATOUR Rayong Hotel",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"ATOUR Rayong Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.expedia.com/Pattaya-Hotels-ATOUR-Rayong-Hotel.h126450757.Hotel-Information",roomSourceLabel:"Expedia"},
   {name:"Interpark Hotel & Residence Eastern Seaboard",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"HOP INN Chonburi Bowin",zone:"bowin",type:"primary",source:"bowin"},
+  {name:"HOP INN Chonburi Bowin",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.hopinnhotel.com/th/our-hotels/hop-inn-chonburi-bowin",roomSourceLabel:"เว็บไซต์โรงแรม"},
   {name:"OK Resort Borwin",zone:"bowin",type:"primary",source:"bowin"},
   {name:"Arcadia Resort",zone:"bowin",type:"primary",source:"bowin"},
   {name:"Sakura Boutique Hotel",zone:"bowin",type:"primary",source:"bowin"},
   {name:"I-Home Residence and Hotel",zone:"bowin",type:"primary",source:"bowin"},
   {name:"Platinum Hotel",zone:"bowin",type:"primary",source:"bowin"},
   {name:"Saitran Resort Bowin",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"GO Hotel Bowin",zone:"bowin",type:"primary",source:"bowin",note:"จุดอ้างอิงบ่อวินพบประมาณ 5.02 กม. ต้องยืนยันจากพิกัดโรงแรมของเรา"},
-  {name:"The Contrast i Hotel",zone:"bowin",type:"primary",source:"bowin",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
-  {name:"Eastpana Hotel",zone:"bowin",type:"primary",source:"bowin",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
+  {name:"GO Hotel Bowin",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.centralpattana.co.th/en/investor-relations/assets-under-central-pattana/hotel-properties",roomSourceLabel:"Central Pattana",note:"จุดอ้างอิงบ่อวินพบประมาณ 5.02 กม. ต้องยืนยันจากพิกัดโรงแรมของเรา"},
+  {name:"The Contrast i Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:200,roomSource:"https://www.agoda.com/the-contrast-i-hotel/hotel/rayong-th.html",roomSourceLabel:"Agoda",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
+  {name:"Eastpana Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:368,roomSource:"https://impt.io/green-hotels/thailand/si-racha/eastpana-hotel-sha-extra-plus/",roomSourceLabel:"IMPT Hotels",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
   {name:"Grand Esie Service Apartment",zone:"bowin",type:"alternative",source:"bowin"},
   {name:"I Am Daily Mansion",zone:"bowin",type:"alternative",source:"bowin"},
   {name:"ST Residence@Rayong",zone:"bowin",type:"alternative",source:"bowin"},
@@ -1107,20 +1114,26 @@ function renderMarket() {
   });
   const inRadius = all.filter(p => p.verified);
   const pending = all.filter(p => !p.verified);
+  const roomsFound = all.filter(p => Number.isFinite(p.rooms) && p.rooms > 0);
+  const knownRooms = roomsFound.reduce((sum, p) => sum + p.rooms, 0);
   $("#marketKpis").innerHTML = [
     ["ที่พักยืนยันใน 5 กม.", inRadius.length.toLocaleString("th-TH"), "มีพิกัดและผ่านเกณฑ์ระยะเส้นตรง"],
     ["รายชื่อรอตรวจสอบ", pending.length.toLocaleString("th-TH"), "ยังไม่รวมใน Market Share"],
     ["ห้องพร้อมขายของเรา", (+own.roomsAvailable || 0).toLocaleString("th-TH"), `ห้องจดทะเบียน ${(+h.rooms || 0).toLocaleString("th-TH")} ห้อง`],
-    ["Market Share", "รอยืนยัน", "ต้องมีจำนวนห้องคู่แข่งที่ยืนยันก่อน"]
+    ["ห้องที่พบหลักฐาน", knownRooms.toLocaleString("th-TH"), `${roomsFound.length} แห่ง · ยังไม่ใช่จำนวนห้องตลาดทั้งหมด`]
   ].map(x => `<div class="market-kpi"><div class="mk-label">${x[0]}</div><div class="mk-value">${x[1]}</div><div class="mk-note">${x[2]}</div></div>`).join("");
   const visible = all.filter(p => STATE.marketFilter === "all" || p.type === STATE.marketFilter);
   $("#marketTable").innerHTML = visible.map(p => {
     const type = p.type === "primary" ? "โรงแรม / รีสอร์ต" : "ที่พักทางเลือก";
     const status = p.verified ? `<span class="status-chip ok">ยืนยันใน 5 กม.</span>` : `<span class="status-chip wait">รอยืนยัน</span>`;
     const distance = p.distance == null ? "—" : p.distance <= 5 ? `${p.distance.toFixed(2)} กม.` : `${p.distance.toFixed(2)} กม. · นอกวง`;
-    return `<tr><td><div class="market-name">${esc(p.name)}</div>${p.note ? `<div class="market-meta">${esc(p.note)}</div>` : ""}</td><td>${type}</td><td>${status}</td><td class="num">${distance}</td><td class="num">—</td><td><a href="${MARKET_SOURCES[p.source]}" target="_blank" rel="noopener">เปิดแหล่งข้อมูล ↗</a></td></tr>`;
+    const rooms = p.rooms ? p.rooms.toLocaleString("th-TH") : "—";
+    const roomProof = p.rooms ? `<div class="market-meta">ยืนยันจำนวนห้องแล้ว</div>` : `<div class="market-meta">ยังไม่พบหลักฐานชัดเจน</div>`;
+    const sourceUrl = p.roomSource || MARKET_SOURCES[p.source];
+    const sourceLabel = p.roomSourceLabel || "รายชื่อพื้นที่";
+    return `<tr><td><div class="market-name">${esc(p.name)}</div>${roomProof}${p.note ? `<div class="market-meta">${esc(p.note)}</div>` : ""}</td><td>${type}</td><td>${status}</td><td class="num">${distance}</td><td class="num"><b>${rooms}</b></td><td><a href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(sourceLabel)} ↗</a></td></tr>`;
   }).join("") || `<tr><td colspan="6"><div class="empty-state"><b>ยังไม่มีรายการในตัวกรองนี้</b></div></td></tr>`;
-  $("#marketFootnote").innerHTML = `พบรายชื่อเบื้องต้น ${all.length} แห่ง · ยืนยันพิกัดในรัศมีแล้ว ${inRadius.length} แห่ง · ยังไม่มีจำนวนห้องคู่แข่งที่ผ่านการตรวจสอบ จึงยังไม่แสดงจำนวนห้องตลาดรวมและ Market Share`;
+  $("#marketFootnote").innerHTML = `พบรายชื่อเบื้องต้น ${all.length} แห่ง · พบจำนวนห้องพร้อมแหล่งอ้างอิง ${roomsFound.length} แห่ง รวม ${knownRooms.toLocaleString("th-TH")} ห้อง · ตัวเลขนี้ยังไม่ใช่จำนวนห้องตลาดทั้งหมด และยังไม่ใช้คำนวณ Market Share จนกว่าจะยืนยันจำนวนห้องและพิกัดครบตามรัศมี`;
   $("#salesOpportunityGrid").innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card"><div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p><div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
 }
 

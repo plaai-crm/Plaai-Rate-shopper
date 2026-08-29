@@ -398,6 +398,60 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 @media(max-width:800px){.market-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.market-input-grid{grid-template-columns:repeat(2,1fr)}.market-input-grid .btn{width:100%}}
 @media(max-width:520px){.market-kpis{grid-template-columns:1fr}}
+.pipe-hint{font-size:11px;color:#b9c7d5;line-height:1.65;margin:2px 0 6px;padding:9px 11px;border-radius:10px;background:rgba(35,199,184,.07);border:1px solid rgba(35,199,184,.2)}
+.pipe-hint b{color:#fff}
+.fc-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;min-width:520px}
+.fc-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;font-weight:800}
+.fc-table th.num,.fc-table td.num{text-align:right}
+.fc-table td{padding:8px;border-top:1px solid var(--line);color:#cfdae6}
+.fc-note{font-size:10.5px;color:var(--muted);margin-top:3px}
+#pipeTable td .fc-note{font-weight:400}
+.help-body{max-height:66vh;overflow:auto;margin:4px 0 6px;padding-right:6px}
+.help-body .card{background:transparent;border:0;box-shadow:none;padding:0 0 16px;margin:0}
+.help-body h2{font-size:16px;margin:0 0 10px}
+.help-body details{margin-bottom:7px}
+/* ---------- TARGET vs ACTUAL ---------- */
+.tg-controls{display:flex;gap:11px;align-items:end;flex-wrap:wrap}
+.tg-controls select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12.5px;background:#0d1926;color:var(--text);min-width:104px}
+.tg-modes{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#0d1926}
+.tg-modes button{padding:8px 14px;border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+.tg-modes button.active{background:var(--brand);color:#05201f;font-weight:800}
+.tg-note{font-size:11.5px;color:#b9c7d5;line-height:1.6;margin:2px 0 15px;padding:11px 13px;background:rgba(5,15,24,.45);border-radius:12px;border-left:3px solid var(--gold)}
+.tg-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.tg-sum{padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:linear-gradient(155deg,#14273a,#0e1d2c)}
+.tg-sum .t{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+.tg-sum .v{font-family:Georgia,"Times New Roman",serif;font-size:27px;color:#fff;margin:9px 0 3px}
+.tg-sum .d{font-size:10.5px;color:var(--muted);line-height:1.5}
+.tg-sum.up .v{color:#7de0a8} .tg-sum.down .v{color:#ff9b9b}
+.tg-hotel{padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:#0d1926;margin-bottom:12px}
+.tg-h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.tg-h-name{font-size:16px;font-weight:750;color:#fff}
+.tg-h-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.tg-flag{display:inline-block;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.tg-flag.ok{color:#7de0a8;background:rgba(55,201,138,.12);border:1px solid rgba(55,201,138,.3)}
+.tg-flag.warn{color:#f0cf7d;background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.28)}
+.tg-flag.bad{color:#ff9b9b;background:rgba(239,91,91,.1);border:1px solid rgba(239,91,91,.3)}
+.tg-flag.none{color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.tg-track{position:relative;height:24px;border-radius:9px;background:rgba(5,15,24,.6);border:1px solid var(--line);overflow:visible;margin:20px 0 7px}
+.tg-track i{display:block;height:100%;border-radius:8px}
+.tg-track i.ok{background:linear-gradient(90deg,#18a99d,#37c98a)}
+.tg-track i.warn{background:linear-gradient(90deg,#c79a2e,#dcb869)}
+.tg-track i.bad{background:linear-gradient(90deg,#a83b3b,#ef5b5b)}
+.tg-pace{position:absolute;top:-4px;bottom:-4px;width:2px;background:#f4f7fb;border-radius:2px}
+.tg-pace:after{content:attr(data-l);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:#f4f7fb;white-space:nowrap}
+.tg-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:14px}
+.tg-figs>div{padding:11px;border-radius:11px;background:rgba(5,15,24,.45);font-size:10.5px;color:var(--muted);font-weight:700}
+.tg-figs>div b{display:block;color:#fff;font-size:16px;margin-top:5px;font-weight:750}
+.tg-figs>div b.up{color:#7de0a8} .tg-figs>div b.down{color:#ff9b9b}
+.tg-break{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;overflow-x:auto}
+.tg-break table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:470px}
+.tg-break th{text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;font-weight:800}
+.tg-break th:first-child{text-align:left}
+.tg-break td{padding:7px 8px;text-align:right;border-top:1px solid var(--line);color:#cfdae6}
+.tg-break td:first-child{text-align:left;font-weight:700;color:#fff}
+.tg-break tr.sum td{font-weight:800;color:#fff;background:rgba(35,199,184,.06)}
+.tg-empty{padding:28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;border:1px dashed var(--line);border-radius:14px}
+@media(max-width:620px){.tg-controls{width:100%}.tg-controls select{min-width:0;flex:1}}
 </style>
 </head>
 <body>
@@ -430,6 +484,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       <span class="pill"><span class="who" id="whoName">—</span> <span class="role-badge" id="whoRole"></span></span>
       <span class="pill" id="modePill"><span class="dot" id="modeDot"></span><span id="modeText">Live</span></span>
       <span class="pill" id="idlePill">⏱️ <span id="idleLeft">30:00</span></span>
+      <button class="btn ghost sm" id="helpBtn" title="วิธีใช้">❓</button>
       <button class="btn ghost sm" id="logoutBtn">ออกจากระบบ</button>
     </div>
   </header>
@@ -440,21 +495,16 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
   </div>
 
   <nav class="tabs" id="tabs">
-    <button data-tab="dash" class="active">📊 หน้าแสดงผล</button>
-    <button data-tab="price">✍️ หน้ากรอกข้อมูล</button>
-    <button data-tab="connect">🔌 การเชื่อมต่อ</button>
-    <button data-tab="comp">💰 ราคาวันนี้</button>
-    <button data-tab="event">📅 Event ออนไลน์</button>
-    <button data-tab="market">🗺️ ตลาดและโอกาสขาย</button>
-    <button data-tab="invest">🏨 ทำเลน่าลงทุน</button>
-    <button data-tab="report">🗂️ บันทึกผู้บริหาร</button>
-    <button data-tab="review">💬 Social Listening</button>
-    <button data-tab="admin" id="tabAdmin">🔐 จัดการระบบ</button>
-    <button data-tab="help">❓ วิธีใช้</button>
+    <button data-tab="target" class="active">🎯 เป้าและผลงาน</button>
+    <button data-tab="customer">👥 ลูกค้าและ Pipeline</button>
+    <button data-tab="price">💰 ราคาและ Yield</button>
+    <button data-tab="market">📣 ตลาดและเสียงลูกค้า</button>
+    <button data-tab="input">✍️ กรอกข้อมูล</button>
+    <button data-tab="connect">🔐 ตั้งค่า</button>
   </nav>
 
-  <!-- DASHBOARD -->
-  <section class="view active" id="view-dash">
+  <section class="view active" id="view-target">
+
     <div class="exec-hero">
       <div class="exec-main">
         <div class="exec-eyebrow">Owner & Executive Briefing</div>
@@ -472,6 +522,50 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
         <div class="decision-list" id="decisionList"></div>
       </aside>
     </div>
+
+    <div class="card">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Commercial Scorecard · เป้ายอดขายรายเดือน</div>
+          <h2>เป้า vs ยอดจริง · ทุกโรงแรม</h2></div>
+        <div class="tg-controls">
+          <div><label class="fld">เดือน</label><select id="tgMonth"></select></div>
+          <div><label class="fld">ปี</label><select id="tgYear"></select></div>
+          <div class="tg-modewrap"><label class="fld">มุมมอง</label>
+            <div class="tg-modes" id="tgModes">
+              <button data-tg-mode="simple" class="active">ยอดรวม</button>
+              <button data-tg-mode="detail">แยก Target</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tg-note" id="tgCoverage"></div>
+      <div class="tg-summary" id="tgSummary"></div>
+    </div>
+
+    <div class="card">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Pacing รายโรงแรม</div><h2>ถึงวันนี้ตึกไหนตามเป้า</h2></div>
+        <div class="desc">“ควรได้ถึงวันนี้” = เป้าเดือน × (จำนวนวันที่มีข้อมูลจริง ÷ วันในเดือน)</div>
+      </div>
+      <div id="tgHotelList"></div>
+      <div class="src">ยอดจริงดึงอัตโนมัติจากรายงานขายรายวัน (ตาราง daily_sales) · ตัวเลข “แยก Target” เป็นค่าที่กรอกเอง เพราะระบบขายยังไม่ได้แยกประเภทให้</div>
+    </div>
+
+    <div class="card">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Forward Forecast · กรอกเอง แยกรายตึก</div>
+          <h2>คาดการณ์ล่วงหน้า · <span class="em" id="fcMonthLabel">—</span></h2></div>
+        <div class="tg-controls">
+          <div><label class="fld">ดูเดือน</label><select id="fcOffset">
+            <option value="1">เดือนถัดไป</option><option value="2">อีก 2 เดือน</option><option value="3">อีก 3 เดือน</option>
+          </select></div>
+          <button class="btn sm mgr-only" id="fcAddBtn">➕ เพิ่มรายการ</button>
+        </div>
+      </div>
+      <div class="tg-note">กรอกรายได้ที่<b>รู้ล่วงหน้าแล้ว</b>ทีละรายการ เช่น “บริษัท A พักประจำ ฿200,000/เดือน” หรือ “งานสัมมนา ฿200,000” · ติ๊ก “ประจำทุกเดือน” ให้ยกไปเดือนถัดไปเองไม่ต้องกรอกซ้ำ</div>
+      <div id="fcHotels"></div>
+    </div>
+
     <div class="card">
       <div class="exec-section-title">
         <div><div class="page-kicker">Performance Snapshot</div><h2>ตัวชี้วัดสำคัญวันนี้</h2></div>
@@ -493,31 +587,61 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
         </table>
       </div>
     </div>
-  </section>
 
-  <!-- INVESTMENT LOCATIONS -->
-  <section class="view" id="view-invest">
     <div class="card">
-      <div class="page-kicker">Hotel Investment Radar · ข้อมูลประกอบการคัดกรอง</div>
-      <h2>โซนโรงแรมที่น่าศึกษาต่อในประเทศไทย</h2>
-      <p class="desc">ไม่มีทำเลใด “เต็มตลอด” หน้านี้ใช้ข้อมูลอัตราเข้าพักจากกระทรวงการท่องเที่ยวฯ ร่วมกับตัวขับเคลื่อนดีมานด์และความเสี่ยง เพื่อเลือกพื้นที่ไปทำ Feasibility Study ต่อ</p>
-      <div class="market-alert"><b>ก่อนซื้อที่หรือเซ็นสัญญา:</b> ต้องตรวจ Occupancy, ADR, RevPAR, จำนวนห้องใหม่ใน Pipeline, ราคาที่ดิน และดีมานด์รายวันระดับอำเภออีกครั้ง คะแนนด้านล่างเป็นการคัดกรองเบื้องต้น ไม่ใช่คำแนะนำลงทุน</div>
-      <div class="invest-method">
-        <div><b>40%</b>ความแข็งแรงของอัตราเข้าพัก</div><div><b>25%</b>ความหลากหลายของดีมานด์</div><div><b>20%</b>ความสม่ำเสมอตลอดปี</div><div><b>15%</b>ความเสี่ยงด้าน Supply/ฤดูกาล</div>
+      <div class="page-kicker">บันทึกสำคัญสำหรับนำเสนอผู้บริหาร</div>
+      <h2>Daily Executive Record · <span class="em" id="reportHotelName">—</span></h2>
+      <p class="desc">เริ่มบันทึกอัตโนมัติเมื่อดึงยอดขายรายวันจาก PMS สำเร็จเท่านั้น</p>
+      <div class="report-controls">
+        <div><label class="fld">ช่วงที่ต้องการดู</label><select id="compareMode"><option value="mtd">เดือนนี้ · MTD</option><option value="ytd">สะสมตั้งแต่ต้นปี · YTD</option><option value="year">ทั้งปี · ข้อมูลที่มี</option></select></div>
+        <div><label class="fld">ปีหลัก</label><select id="yearA"></select></div>
+        <div><label class="fld">เทียบกับปี</label><select id="yearB"></select></div>
+        <button class="btn" id="applyCompare">แสดงผลเปรียบเทียบ</button>
       </div>
-      <div class="market-filter" id="investFilter">
-        <button data-invest-filter="all" class="active">ทั้งหมด</button>
-        <button data-invest-filter="mixed">ดีมานด์ผสม</button>
-        <button data-invest-filter="leisure">ท่องเที่ยว</button>
-        <button data-invest-filter="industrial">อุตสาหกรรม</button>
-      </div>
-      <div class="invest-grid" id="investmentGrid"></div>
-      <div class="src">Benchmark ล่าสุดที่ใช้: ครึ่งปีแรก 2568 — ภาคใต้ 76.50%, กรุงเทพฯ 75.11%, ภาคตะวันออก 75.10% · แหล่งข้อมูล: กองเศรษฐกิจการท่องเที่ยวและกีฬา</div>
+      <div class="hr"></div>
+      <div id="reportContent"></div>
     </div>
   </section>
 
-  <!-- PRICING -->
+  <section class="view" id="view-customer">
+    <div class="card">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Pipeline · รายได้ที่รู้ล่วงหน้าทั้งหมด</div><h2>ดีลและลูกค้าประจำในมือ</h2></div>
+        <button class="btn sm mgr-only" id="pipeAddBtn">➕ เพิ่มรายการ</button>
+      </div>
+      <div class="tg-note">รายการทั้งหมดที่กรอกไว้ · งาน Function ที่กำลังจะปิดใส่ที่นี่ได้ ผู้จัดการตึกจะได้เตรียมตัวทัน</div>
+      <div class="market-filter" id="pipeFilter" style="margin-bottom:14px">
+        <button data-pipe-filter="all" class="active">ทั้งหมด</button>
+        <button data-pipe-filter="corporate">Corporate</button>
+        <button data-pipe-filter="government">Government</button>
+        <button data-pipe-filter="group_room">Group · ห้องพัก</button>
+        <button data-pipe-filter="group_meeting">Group · สัมมนา</button>
+        <button data-pipe-filter="function">Function</button>
+        <button data-pipe-filter="banquet">Banquet</button>
+        <button data-pipe-filter="new">ลูกค้าใหม่</button>
+      </div>
+      <div style="overflow-x:auto"><table id="pipeTable">
+        <thead><tr><th>โรงแรม</th><th>ลูกค้า / งาน</th><th>ประเภท</th><th class="num">มูลค่า/เดือน</th><th>ความแน่นอน</th><th>ช่วงเวลา</th><th></th></tr></thead>
+        <tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="page-kicker">Sales Opportunity Map · รายชื่อบริษัทเป้าหมายสำหรับทีมขาย</div>
+      <h2>จังหวัดต้นทางของลูกค้าองค์กร</h2>
+      <p class="desc">ทุกรายการในหน้านี้คือบริษัทที่<b>ส่งคนมาพักที่ระยอง/บ่อวิน</b> ไม่ใช่การขยายสาขาไปจังหวัดอื่น — จัดลำดับตามเหตุผลการเดินทาง เพื่อให้ทีมขายเริ่มทำรายชื่อและวิ่งเข้าหาได้ทันที</p>
+      <div class="sales-grid" id="salesOpportunityGrid"></div>
+      <div class="src">ข้อเสนอส่วนนี้เป็นสมมติฐานเชิงพาณิชย์ ควรทดลองแคมเปญและวัดยอดจองจริงก่อนขยายงบ · <a href="https://www.eeco.or.th/rayong-th/" target="_blank" rel="noopener">ข้อมูลพื้นที่ EEC ↗</a> · <a href="https://www.eeco.or.th/development-and-promotion-of-tourism-within-eec-th/" target="_blank" rel="noopener">ท่องเที่ยว/MICE ใน EEC ↗</a> · <a href="https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222" target="_blank" rel="noopener">งานศึกษาผู้เข้าพักระยอง ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="page-kicker">ยังทำไม่ได้ · รอข้อมูลลูกค้า</div>
+      <h2>บัญชีเงียบ 60 วัน · Win-back · บัญชีใหม่</h2>
+      <p class="desc">สามอย่างนี้ต้องใช้ทะเบียนลูกค้ารายบริษัทที่ผูกกับยอดจอง ซึ่งยังไม่มีในฐานข้อมูลของแอป — ตอนนี้ระบบมีแค่ยอดขายรวมรายวัน ยังแยกไม่ได้ว่ามาจากบริษัทไหน</p>
+      <div class="market-alert"><b>สิ่งที่ต้องมีก่อน:</b> ให้ฟร้อนท์กรอกช่อง “บริษัท/หน่วยงาน” ในทะเบียนผู้เข้าพักทุกราย (EasyFlow / HotelTime มีช่องนี้อยู่แล้ว) แล้วนำเข้ายอดรายบริษัทเข้าแอป — จากนั้นหน้านี้จะคำนวณลูกค้าเงียบ 60 วัน · Revenue Retention · รายชื่อ Win-back ให้อัตโนมัติ</div>
+    </div>
+  </section>
+
   <section class="view" id="view-price">
+
     <div class="card">
       <div class="page-kicker">หน้ากรอกข้อมูล · สมมติฐานและสูตร</div>
       <h2>คิดราคาขายแนะนำ · <span class="em" id="priceHotelName">—</span></h2>
@@ -554,31 +678,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
         <button class="btn ghost sm" id="resetRules">คืนค่าเริ่มต้น</button>
       </div>
     </div>
-  </section>
 
-  <!-- INTEGRATIONS -->
-  <section class="view" id="view-connect">
-    <div class="card">
-      <div class="page-kicker">การเชื่อมต่อโปรแกรมภายนอก · แยกรายโรงแรม</div>
-      <h2>สถานะข้อมูล · <span class="em" id="connectHotelName">—</span></h2>
-      <p class="desc">แต่ละ ERP ส่งรายงานอัตโนมัติเข้าอีเมลเฉพาะโรงแรม ระบบอ่านไฟล์ CSV/XLSX และบันทึกเองโดยไม่เพิ่มงานคนหน้างาน</p>
-      <div class="integration-grid" id="integrationGrid"></div>
-    </div>
-    <div class="card">
-      <h2>ตั้งค่ารับรายงานทางอีเมล</h2>
-      <div class="form-grid">
-        <div><label class="fld">ประเภทระบบ</label><select id="connectorType"><option value="pms">PMS</option><option value="channel">Channel Manager</option><option value="rate">Online Rate Shopper</option><option value="event">Event Feed</option></select></div>
-        <div><label class="fld">ชื่อผู้ให้บริการ</label><input id="connectorVendor" type="text" placeholder="เช่น Cloudbeds, SiteMinder"></div>
-        <div><label class="fld">อีเมลผู้ส่งรายงาน</label><input id="connectorSender" type="text" placeholder="report@erp-provider.com"></div>
-        <div><label class="fld">อีเมลรับเฉพาะโรงแรมนี้</label><input id="connectorRecipient" type="text" placeholder="hotel-code@reports.yourdomain.com"></div>
-      </div>
-      <div class="alert info" style="margin-top:14px"><span>✉️</span><span>ให้ ERP ส่งไฟล์ CSV/XLSX ตามเวลาปกติ เมื่อรับและอ่านไฟล์สำเร็จครั้งแรก สถานะจะเปลี่ยนเป็น “เชื่อมต่อแล้ว” อัตโนมัติ</span></div>
-      <button class="btn" id="saveConnector">บันทึกช่องรับอีเมล</button>
-    </div>
-  </section>
-
-  <!-- COMPETITORS -->
-  <section class="view" id="view-comp">
     <div class="card">
       <div class="today-rate-head"><div><div class="page-kicker">Today's Rate Check · พักคืนนี้</div>
         <h2>ราคาวันนี้ · <span class="em" id="compHotelName">—</span></h2>
@@ -596,10 +696,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       <div class="src">เรียงจากราคาต่ำไปสูง · ไม่แสดงราคาในวันอื่นหรือข้อมูลที่ไม่มีหลักฐานต้นทาง</div>
       <details class="rate-settings"><summary>⚙️ ตั้งค่าคู่แข่งที่ต้องการติดตาม <span style="font-size:11px;color:var(--muted);font-weight:600">ไม่จำเป็นต้องเปิดทุกวัน</span></summary><div id="rateJobStatus"></div><div id="rateTargetPicker"></div></details>
     </div>
-  </section>
 
-  <!-- EVENTS -->
-  <section class="view" id="view-event">
     <div class="card">
       <h2>ปฏิทิน Event ในพื้นที่</h2>
       <p class="desc">ใช้เฉพาะ Event ที่มีแหล่งออนไลน์และเวลาที่ดึงล่าสุด รายการกรอกเองจะเป็นเพียงบันทึกภายในและไม่นำไปสร้างคำแนะนำราคา</p>
@@ -662,8 +759,42 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     </div>
   </section>
 
-  <!-- MARKET INTELLIGENCE -->
   <section class="view" id="view-market">
+
+    <div class="card">
+      <div class="voice-head">
+        <div><div class="page-kicker">Social Listening &amp; Guest Voice</div>
+          <h2>เสียงของผู้เข้าพัก · <span class="em" id="revHotelName">—</span></h2>
+          <p class="desc">สรุปทุก 7 วันจากรีวิวออนไลน์ พร้อมประเด็นเร่งด่วนและสถานะการแก้ไข</p></div>
+        <div class="voice-actions"><span class="data-badge" id="voiceDataBadge">WAITING FOR VERIFIED DATA</span>
+        <div class="toggle" id="revToggle">
+          <button data-yr="all" class="active">สัปดาห์นี้</button>
+          <button data-yr="cur">สะสมทั้งหมด</button>
+        </div>
+        </div>
+      </div>
+      <div class="voice-summary" id="voiceSummary"></div>
+      <div id="voiceInsightContent">
+      <div class="voice-kpis" id="voiceKpis"></div>
+      <div class="voice-grid">
+        <div class="voice-panel"><h3>แนวโน้มคะแนน 6 สัปดาห์</h3><div class="sub">คะแนนมาตรฐานเต็ม 5 · เทียบแบบสัปดาห์ต่อสัปดาห์</div><div id="voiceTrend"></div></div>
+        <div class="voice-panel"><h3>Sentiment Breakdown</h3><div class="sub">วิเคราะห์คำชม ความเห็นกลาง และคำติจากรีวิวใหม่</div><div id="voiceSentiment"></div></div>
+      </div>
+      <div class="topic-grid">
+        <div class="voice-panel"><h3>💚 สิ่งที่ลูกค้าชมมากที่สุด</h3><div class="sub">หัวข้อที่สร้างความประทับใจในสัปดาห์นี้</div><ul class="topic-list" id="voicePraises"></ul></div>
+        <div class="voice-panel"><h3>⚠️ สิ่งที่ลูกค้าติบ่อยที่สุด</h3><div class="sub">หัวข้อที่ควรส่งต่อให้ทีมปฏิบัติการ</div><ul class="topic-list" id="voiceComplaints"></ul></div>
+      </div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>📈 หัวข้อที่กำลังเพิ่มขึ้น</h3><div class="sub">จำนวนการพูดถึงเพิ่มจากสัปดาห์ก่อน</div><div class="rising-wrap" id="voiceRising"></div></div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>🚨 รีวิวเร่งด่วนที่ควรตอบ</h3><div class="sub">รีวิว 1–2 ดาว หรือประเด็นความปลอดภัย/ความสะอาดที่ต้องติดตามทันที</div><div id="voiceUrgent"></div></div>
+      <div class="voice-panel" style="margin-bottom:14px"><h3>Workflow การรับเรื่องและแก้ไข</h3><div class="sub">สถานะถูกบันทึกแยกรายโรงแรมในเครื่องนี้</div><div class="workflow-table"><table><thead><tr><th>ประเด็น</th><th>ผู้รับผิดชอบ</th><th>อัปเดตล่าสุด</th><th>สถานะ</th></tr></thead><tbody id="voiceWorkflow"></tbody></table></div></div>
+      </div>
+      <div id="voicePlatformContent">
+      <div class="platform-note"><div><b>คะแนนแยกตามแพลตฟอร์ม</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Google · Agoda · Booking.com · Tripadvisor · Facebook</div></div><div style="font-size:13px;color:var(--muted)">คะแนนรวมเฉลี่ย: <b id="revAvg" style="color:var(--gold);font-size:16px"></b></div></div>
+      <div class="rev-grid" id="revGrid"></div>
+      </div>
+      <div class="src" id="revSrc"></div>
+    </div>
+
     <div class="card">
       <div class="page-kicker">Market Intelligence · รายชื่อเบื้องต้น</div>
       <h2>ตลาดที่พักรอบ <span class="em" id="marketHotelName">—</span></h2>
@@ -706,97 +837,35 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       <div style="overflow-x:auto"><table><thead><tr><th>สัญญาณ</th><th>ค่าล่าสุด</th><th>ความหมายเชิงแข่งขัน</th><th>แหล่งข้อมูล</th></tr></thead><tbody id="goHotelSignals"></tbody></table></div>
       <div class="src" id="goHotelFootnote"></div>
     </div>
-    <div class="card">
-      <div class="page-kicker">Sales Opportunity Map · สมมติฐานสำหรับทดลองตลาด</div>
-      <h2>พื้นที่ขยายฐานลูกค้า</h2>
-      <p class="desc">จัดลำดับจังหวัดต้นทางและเหตุผลการเดินทาง เพื่อให้ฝ่ายขายเริ่มทำรายชื่อบริษัท เอเจนต์ และกลุ่มลูกค้าที่มีโอกาสเข้าพัก</p>
-      <div class="sales-grid" id="salesOpportunityGrid"></div>
-      <div class="src">ข้อเสนอส่วนนี้เป็นสมมติฐานเชิงพาณิชย์ ควรทดลองแคมเปญและวัดยอดจองจริงก่อนขยายงบ · <a href="https://www.eeco.or.th/rayong-th/" target="_blank" rel="noopener">ข้อมูลพื้นที่ EEC ↗</a> · <a href="https://www.eeco.or.th/development-and-promotion-of-tourism-within-eec-th/" target="_blank" rel="noopener">ท่องเที่ยว/MICE ใน EEC ↗</a> · <a href="https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222" target="_blank" rel="noopener">งานศึกษาผู้เข้าพักระยอง ↗</a></div>
-    </div>
   </section>
 
-  <!-- EXECUTIVE RECORDS -->
-  <section class="view" id="view-report">
+  <section class="view" id="view-input">
     <div class="card">
-      <div class="page-kicker">บันทึกสำคัญสำหรับนำเสนอผู้บริหาร</div>
-      <h2>Daily Executive Record · <span class="em" id="reportHotelName">—</span></h2>
-      <p class="desc">เริ่มบันทึกอัตโนมัติเมื่อดึงยอดขายรายวันจาก PMS สำเร็จเท่านั้น</p>
-      <div class="report-controls">
-        <div><label class="fld">ช่วงที่ต้องการดู</label><select id="compareMode"><option value="mtd">เดือนนี้ · MTD</option><option value="ytd">สะสมตั้งแต่ต้นปี · YTD</option><option value="year">ทั้งปี · ข้อมูลที่มี</option></select></div>
-        <div><label class="fld">ปีหลัก</label><select id="yearA"></select></div>
-        <div><label class="fld">เทียบกับปี</label><select id="yearB"></select></div>
-        <button class="btn" id="applyCompare">แสดงผลเปรียบเทียบ</button>
-      </div>
-      <div class="hr"></div>
-      <div id="reportContent"></div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="view" id="view-review">
-    <div class="card">
-      <div class="voice-head">
-        <div><div class="page-kicker">Social Listening &amp; Guest Voice</div>
-          <h2>เสียงของผู้เข้าพัก · <span class="em" id="revHotelName">—</span></h2>
-          <p class="desc">สรุปทุก 7 วันจากรีวิวออนไลน์ พร้อมประเด็นเร่งด่วนและสถานะการแก้ไข</p></div>
-        <div class="voice-actions"><span class="data-badge" id="voiceDataBadge">WAITING FOR VERIFIED DATA</span>
-        <div class="toggle" id="revToggle">
-          <button data-yr="all" class="active">สัปดาห์นี้</button>
-          <button data-yr="cur">สะสมทั้งหมด</button>
-        </div>
+      <div class="exec-section-title">
+        <div><div class="page-kicker">ตั้งเป้ารายเดือน · ทุกโรงแรมในหน้าเดียว</div><h2>เป้ายอดขาย</h2></div>
+        <div class="tg-controls">
+          <div><label class="fld">เดือน</label><select id="inMonth"></select></div>
+          <div><label class="fld">ปี</label><select id="inYear"></select></div>
         </div>
       </div>
-      <div class="voice-summary" id="voiceSummary"></div>
-      <div id="voiceInsightContent">
-      <div class="voice-kpis" id="voiceKpis"></div>
-      <div class="voice-grid">
-        <div class="voice-panel"><h3>แนวโน้มคะแนน 6 สัปดาห์</h3><div class="sub">คะแนนมาตรฐานเต็ม 5 · เทียบแบบสัปดาห์ต่อสัปดาห์</div><div id="voiceTrend"></div></div>
-        <div class="voice-panel"><h3>Sentiment Breakdown</h3><div class="sub">วิเคราะห์คำชม ความเห็นกลาง และคำติจากรีวิวใหม่</div><div id="voiceSentiment"></div></div>
-      </div>
-      <div class="topic-grid">
-        <div class="voice-panel"><h3>💚 สิ่งที่ลูกค้าชมมากที่สุด</h3><div class="sub">หัวข้อที่สร้างความประทับใจในสัปดาห์นี้</div><ul class="topic-list" id="voicePraises"></ul></div>
-        <div class="voice-panel"><h3>⚠️ สิ่งที่ลูกค้าติบ่อยที่สุด</h3><div class="sub">หัวข้อที่ควรส่งต่อให้ทีมปฏิบัติการ</div><ul class="topic-list" id="voiceComplaints"></ul></div>
-      </div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>📈 หัวข้อที่กำลังเพิ่มขึ้น</h3><div class="sub">จำนวนการพูดถึงเพิ่มจากสัปดาห์ก่อน</div><div class="rising-wrap" id="voiceRising"></div></div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>🚨 รีวิวเร่งด่วนที่ควรตอบ</h3><div class="sub">รีวิว 1–2 ดาว หรือประเด็นความปลอดภัย/ความสะอาดที่ต้องติดตามทันที</div><div id="voiceUrgent"></div></div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>Workflow การรับเรื่องและแก้ไข</h3><div class="sub">สถานะถูกบันทึกแยกรายโรงแรมในเครื่องนี้</div><div class="workflow-table"><table><thead><tr><th>ประเด็น</th><th>ผู้รับผิดชอบ</th><th>อัปเดตล่าสุด</th><th>สถานะ</th></tr></thead><tbody id="voiceWorkflow"></tbody></table></div></div>
-      </div>
-      <div id="voicePlatformContent">
-      <div class="platform-note"><div><b>คะแนนแยกตามแพลตฟอร์ม</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Google · Agoda · Booking.com · Tripadvisor · Facebook</div></div><div style="font-size:13px;color:var(--muted)">คะแนนรวมเฉลี่ย: <b id="revAvg" style="color:var(--gold);font-size:16px"></b></div></div>
-      <div class="rev-grid" id="revGrid"></div>
-      </div>
-      <div class="src" id="revSrc"></div>
+      <div class="tg-note">แก้ตัวเลขในช่องแล้วกด “บันทึกทั้งหมด” ครั้งเดียว · ถ้าอยากแยก 5 Target ให้ไปกดปุ่มตั้งเป้าที่หน้า “เป้าและผลงาน”</div>
+      <div id="inTargetRows"></div>
+      <button class="btn mgr-only" id="inSaveTargets" style="margin-top:14px">บันทึกทั้งหมด</button>
+    </div>
+    <div class="card">
+      <div class="page-kicker">สถานะการนำเข้ายอดขายจริง</div>
+      <h2>ข้อมูลที่ระบบได้รับแล้ว</h2>
+      <p class="desc">ยอดจริงเข้าระบบอัตโนมัติจากรายงานที่ ERP ส่งเข้าอีเมล — หน้านี้ใช้ตรวจว่าตึกไหนข้อมูลขาดวัน</p>
+      <div style="overflow-x:auto"><table id="inCoverageTable">
+        <thead><tr><th>โรงแรม</th><th class="num">วันที่มีข้อมูล</th><th>ล่าสุด</th><th>สถานะ</th></tr></thead>
+        <tbody></tbody></table></div>
+      <div class="src">ถ้าตึกไหนขาดวันหรือไม่อัปเดต ให้ไปตรวจที่แท็บ “ตั้งค่า” ว่าอีเมลรับรายงานยังทำงานอยู่</div>
     </div>
   </section>
 
-  <!-- ADMIN -->
-  <section class="view" id="view-admin">
-    <div class="card">
-      <h2>จัดการบัญชีผู้ใช้</h2>
-      <p class="desc">เพิ่ม/ลบผู้ใช้ · เปลี่ยนรหัสผ่าน · กำหนดสิทธิ์ (เฉพาะ Owner)</p>
-      <button class="btn sm" id="addUserBtn" style="margin-bottom:12px">➕ เพิ่มผู้ใช้</button>
-      <div style="overflow-x:auto">
-        <table id="userTable">
-          <thead><tr><th>ชื่อผู้ใช้</th><th>บทบาท</th><th>โรงแรมที่ดูแล</th><th>สถานะ</th><th></th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>จัดการโรงแรม</h2>
-      <p class="desc">เพิ่ม/ลบ/เปลี่ยนชื่อโรงแรม (เฉพาะ Owner)</p>
-      <button class="btn sm" id="addHotelBtn" style="margin-bottom:12px">➕ เพิ่มโรงแรม</button>
-      <div style="overflow-x:auto">
-        <table id="hotelAdminTable">
-          <thead><tr><th>รหัส (key)</th><th>ชื่อ</th><th>เมือง</th><th class="num">ห้อง</th><th></th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+  <section class="view" id="view-connect">
+    <div id="helpSource">
 
-  <!-- HELP -->
-  <section class="view" id="view-help">
     <div class="card">
       <h2>เข้าใจกลุ่มลูกค้า</h2>
       <details open><summary>🏢 Corporate / Contract — ราคาคงที่ (ทำ Yield ไม่ได้)</summary>
@@ -820,6 +889,50 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       </table>
       <div class="src">ระบบจะออกจากระบบอัตโนมัติเมื่อไม่มีการใช้งานเกิน 30 นาที เพื่อความปลอดภัย</div>
     </div>
+    </div>
+
+    <div class="card">
+      <div class="page-kicker">การเชื่อมต่อโปรแกรมภายนอก · แยกรายโรงแรม</div>
+      <h2>สถานะข้อมูล · <span class="em" id="connectHotelName">—</span></h2>
+      <p class="desc">แต่ละ ERP ส่งรายงานอัตโนมัติเข้าอีเมลเฉพาะโรงแรม ระบบอ่านไฟล์ CSV/XLSX และบันทึกเองโดยไม่เพิ่มงานคนหน้างาน</p>
+      <div class="integration-grid" id="integrationGrid"></div>
+    </div>
+    <div class="card">
+      <h2>ตั้งค่ารับรายงานทางอีเมล</h2>
+      <div class="form-grid">
+        <div><label class="fld">ประเภทระบบ</label><select id="connectorType"><option value="pms">PMS</option><option value="channel">Channel Manager</option><option value="rate">Online Rate Shopper</option><option value="event">Event Feed</option></select></div>
+        <div><label class="fld">ชื่อผู้ให้บริการ</label><input id="connectorVendor" type="text" placeholder="เช่น Cloudbeds, SiteMinder"></div>
+        <div><label class="fld">อีเมลผู้ส่งรายงาน</label><input id="connectorSender" type="text" placeholder="report@erp-provider.com"></div>
+        <div><label class="fld">อีเมลรับเฉพาะโรงแรมนี้</label><input id="connectorRecipient" type="text" placeholder="hotel-code@reports.yourdomain.com"></div>
+      </div>
+      <div class="alert info" style="margin-top:14px"><span>✉️</span><span>ให้ ERP ส่งไฟล์ CSV/XLSX ตามเวลาปกติ เมื่อรับและอ่านไฟล์สำเร็จครั้งแรก สถานะจะเปลี่ยนเป็น “เชื่อมต่อแล้ว” อัตโนมัติ</span></div>
+      <button class="btn" id="saveConnector">บันทึกช่องรับอีเมล</button>
+    </div>
+    <div id="adminBlocks">
+
+    <div class="card">
+      <h2>จัดการบัญชีผู้ใช้</h2>
+      <p class="desc">เพิ่ม/ลบผู้ใช้ · เปลี่ยนรหัสผ่าน · กำหนดสิทธิ์ (เฉพาะ Owner)</p>
+      <button class="btn sm" id="addUserBtn" style="margin-bottom:12px">➕ เพิ่มผู้ใช้</button>
+      <div style="overflow-x:auto">
+        <table id="userTable">
+          <thead><tr><th>ชื่อผู้ใช้</th><th>บทบาท</th><th>โรงแรมที่ดูแล</th><th>สถานะ</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>จัดการโรงแรม</h2>
+      <p class="desc">เพิ่ม/ลบ/เปลี่ยนชื่อโรงแรม (เฉพาะ Owner)</p>
+      <button class="btn sm" id="addHotelBtn" style="margin-bottom:12px">➕ เพิ่มโรงแรม</button>
+      <div style="overflow-x:auto">
+        <table id="hotelAdminTable">
+          <thead><tr><th>รหัส (key)</th><th>ชื่อ</th><th>เมือง</th><th class="num">ห้อง</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    </div>
   </section>
 
   <div class="footer">
@@ -827,6 +940,7 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
     ราคาที่แสดงเป็น “คำแนะนำ” — ผู้จัดการโรงแรมปรับตามหน้างานได้เสมอ
   </div>
 </div>
+
 
 <div id="modalRoot"></div>
 <div id="toast" class="toast"></div>
@@ -859,9 +973,11 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
+let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], salesTargets: [], pipeline: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
 let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
-              range: "month", showHidden: false, connectors: {}, marketFilter: "all", eventType: "all", investFilter: "all" };
+              range: "month", showHidden: false, connectors: {}, marketFilter: "all", eventType: "all",
+              tgYear: new Date().getFullYear(), tgMonth: new Date().getMonth() + 1, tgMode: "simple",
+              fcOffset: 1, pipeFilter: "all", inYear: new Date().getFullYear(), inMonth: new Date().getMonth() + 1 };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
 
 const MARKET_SOURCES = {
@@ -921,16 +1037,6 @@ const SALES_OPPORTUNITIES = [
   {priority:"B · ขยายต่อ",province:"ปทุมธานี",why:"คลังอะไหล่ ศูนย์ฝึก และโรงงานนวนครมีทีมเดินทาง/อบรม",target:"ระยอง + บ่อวิน",accounts:[{name:"Mitsubishi Parts Center",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"Mitsubishi Education Academy",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"NMB-Minebea · Navanakorn",url:"https://www.minebeamitsumi.com/english/corp/company/Business/Directory/1182809_6751.html"}]},
   {priority:"B · ขยายต่อ",province:"อยุธยา · ปราจีนบุรี",why:"ทีมซ่อมบำรุง ติดตั้งเครื่องจักร ซัพพลายเออร์ และโครงการข้ามนิคม",target:"ระยอง + บ่อวิน",accounts:[{name:"Honda · Ayutthaya",url:"https://www.honda.co.th/en/contact"},{name:"Honda · Prachin Buri",url:"https://www.honda.co.th/en/contact"},{name:"Western Digital Thailand",url:"https://www.wd.com/content/dam/western-digital/en-us/assets/company/certifications/wdt_iso-45001-2018.pdf"},{name:"NMB-Minebea · Bang Pa-in",url:"https://www.minebeamitsumi.com/english/corp/company/factories/thai/1182031_6758.html"}]},
   {priority:"ทดลอง",province:"กรุงเทพฯ · สำนักงานใหญ่",why:"ผู้จัดการโครงการ ผู้รับเหมา ฝ่ายขาย และทีมอบรมที่ส่งคนเข้าโรงงาน",target:"ระยอง + บ่อวิน",accounts:[{name:"Toyota Bangkok Office",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"Mitsubishi Motors HQ",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"}]}
-];
-
-const INVESTMENT_LOCATIONS = [
-  {rank:"กลุ่มนำ",name:"กรุงเทพฯ · แนวรถไฟฟ้า / MICE",type:"mixed",score:86,benchmark:"กรุงเทพฯ 75.11% · ครึ่งปีแรก 2568",drivers:"ธุรกิจ, ต่างชาติ, MICE, รักษาพยาบาล และเที่ยวพักผ่อน",format:"โรงแรม Select-service 80–150 ห้อง ใกล้รถไฟฟ้าหรือศูนย์ประชุม",risk:"ราคาที่ดินและ Supply สูง ต้องชนะด้วยทำเลระดับ Micro-location",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"กลุ่มนำ",name:"ภูเก็ต · สนามบิน / ป่าตอง / เมืองเก่า",type:"leisure",score:84,benchmark:"ภาคใต้ 76.50% · ครึ่งปีแรก 2568",drivers:"นักท่องเที่ยวต่างชาติ, เที่ยวบินตรง และ Leisure ระดับสากล",format:"เลือก Segment ชัด เช่น Airport, Lifestyle หรือ Extended Stay",risk:"ฤดูกาล, ค่าแรง/ที่ดิน, Supply ใหม่ และการพึ่งตลาดต่างชาติ",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"กลุ่มนำ",name:"ชลบุรี · พัทยา–ศรีราชา–EEC",type:"mixed",score:82,benchmark:"ภาคตะวันออก 75.10% · ครึ่งปีแรก 2568",drivers:"Leisure, MICE, ท่าเรือ, โรงงานญี่ปุ่น/จีน และทีมโครงการ",format:"แยกให้ชัด: พัทยา = Leisure/MICE, ศรีราชา = Corporate/Long Stay",risk:"Supply มากและตลาดย่อยต่างกันมาก ห้ามใช้ค่าเฉลี่ยจังหวัดตัดสิน",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"น่าศึกษาต่อ",name:"สมุย · เฉวง–บ่อผุด–สนามบิน",type:"leisure",score:80,benchmark:"ภาคใต้ 76.50% · ครึ่งปีแรก 2568",drivers:"รีสอร์ตต่างชาติ, Wedding, Wellness และเที่ยวบินเชื่อมกรุงเทพฯ",format:"Boutique/Upper-midscale ที่สร้าง ADR ได้ มากกว่าห้องราคาประหยัด",risk:"ฤดูกาล การเดินทางเข้าเกาะ ค่าก่อสร้าง และข้อจำกัดด้านสิ่งแวดล้อม",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"เหมาะกับกลุ่ม PLAAI",name:"ระยองเมือง–มาบตาพุด",type:"industrial",score:78,benchmark:"ภาคตะวันออก 75.10% · ครึ่งปีแรก 2568",drivers:"นิคมอุตสาหกรรม, ทีมซ่อมบำรุง, ราชการ, ชายหาด และ Event",format:"Midscale 60–120 ห้อง มีที่จอดรถ โต๊ะทำงาน และแพ็กเกจ Long Stay",risk:"Weekday/Weekend ต่างกัน ต้องวัด Pickup แยก Corporate กับ Leisure",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"เหมาะกับกลุ่ม PLAAI",name:"บ่อวิน–ปลวกแดง–นิคม Eastern Seaboard",type:"industrial",score:76,benchmark:"ใช้ Benchmark ภาคตะวันออก 75.10% · ต้องเก็บข้อมูลอำเภอเพิ่ม",drivers:"โรงงาน, ผู้รับเหมา, วิศวกรต่างชาติ, Training และ Long Stay",format:"Budget/Midscale เน้น Corporate Contract, รถตู้, ซักรีด และรายเดือน",risk:"ลูกค้าจีนอาจหายช่วงวันหยุดยาวจีน; ต้องกระจายฐานบริษัทและวัด Occupancy รายวัน",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"},
-  {rank:"เฝ้าดู",name:"เชียงใหม่ · นิมมาน–เมือง–สนามบิน",type:"leisure",score:72,benchmark:"ภาคเหนือ 66.33% · ครึ่งปีแรก 2568",drivers:"ท่องเที่ยว, Digital nomad, มหาวิทยาลัย, งานประชุม และสุขภาพ",format:"Lifestyle/Extended Stay ที่รับทั้งพักสั้นและรายเดือน",risk:"Low season และฝุ่นควันทำให้รายได้ผันผวน ต้องทดสอบ Break-even หลายกรณี",source:"https://www.mots.go.th/images/v2022_0fdb77e2-6431-46fe-a655-fda158abcff1.pdf"}
 ];
 
 /* ---------- helpers ---------- */
@@ -1061,7 +1167,7 @@ async function startApp() {
   $("#modeText").textContent = "Live";
   $("#modeDot").classList.add("live");
   // ซ่อนแท็บ/ปุ่มตามสิทธิ์
-  $("#tabAdmin").style.display = isOwner() ? "" : "none";
+  $("#adminBlocks").style.display = isOwner() ? "" : "none";
   $$(".mgr-only").forEach(el => el.style.display = isManager() ? "" : "none");
   await loadAll();
   initUI();
@@ -1069,7 +1175,7 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks] = await Promise.all([
+  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks, salesTargets, pipeline] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
@@ -1082,6 +1188,8 @@ async function loadAll() {
     SB.rpc("market_share_input_status", { p_token: SESSION.token }),
     SB.rpc("guest_voice_status", { p_token: SESSION.token }),
     SB.from("competitor_benchmark_snapshots").select("*").order("observed_at", { ascending: false }).limit(200),
+    SB.rpc("sales_target_status", { p_token: SESSION.token }),
+    SB.rpc("revenue_pipeline_status", { p_token: SESSION.token }),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -1095,6 +1203,8 @@ async function loadAll() {
   DATA.dailySales = sales.data || [];
   DATA.marketInputs = Array.isArray(marketInputs.data) ? marketInputs.data : [];
   DATA.competitorBenchmarks = competitorBenchmarks.data || [];
+  DATA.salesTargets = Array.isArray(salesTargets.data) ? salesTargets.data : [];
+  DATA.pipeline = Array.isArray(pipeline.data) ? pipeline.data : [];
   DATA.reviewWorkflow = (Array.isArray(reviewWorkflow.data) ? reviewWorkflow.data : []).reduce((out, row) => {
     out[`${row.hotel_key}:${row.issue_key}`] = { status: row.status, updatedAt: row.updated_at, owner: row.owner_team || "" };
     return out;
@@ -1159,12 +1269,30 @@ function initUI() {
     $$("#marketFilter button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); STATE.marketFilter = b.dataset.marketFilter; renderMarket();
   });
-  $$("#investFilter button").forEach(b => b.onclick = () => {
-    $$("#investFilter button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); STATE.investFilter = b.dataset.investFilter; renderInvestment();
-  });
   ["marketRoomsAvailable", "marketOcc", "marketAdr"].forEach(id => $("#" + id).oninput = renderMarketOwnCalc);
   $("#saveMarketInput").onclick = saveMarketInput;
+  // target vs actual
+  $("#tgMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.tgMonth ? "selected" : ""}>${m}</option>`).join("");
+  $("#tgYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.tgYear ? "selected" : ""}>${y + 543}</option>`).join("");
+  $("#tgMonth").onchange = e => { STATE.tgMonth = +e.target.value; renderTargets(); };
+  $("#tgYear").onchange = e => { STATE.tgYear = +e.target.value; renderTargets(); };
+  $$("#tgModes button").forEach(b => b.onclick = () => {
+    $$("#tgModes button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); STATE.tgMode = b.dataset.tgMode; renderTargets();
+  });
+  $("#fcOffset").onchange = e => { STATE.fcOffset = +e.target.value; renderForecast(); };
+  $("#fcAddBtn").onclick = () => openPipelineModal(null);
+  $("#pipeAddBtn").onclick = () => openPipelineModal(null);
+  $$("#pipeFilter button").forEach(b => b.onclick = () => {
+    $$("#pipeFilter button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); STATE.pipeFilter = b.dataset.pipeFilter; renderPipeline();
+  });
+  $("#inMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.inMonth ? "selected" : ""}>${m}</option>`).join("");
+  $("#inYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.inYear ? "selected" : ""}>${y + 543}</option>`).join("");
+  $("#inMonth").onchange = e => { STATE.inMonth = +e.target.value; renderInputView(); };
+  $("#inYear").onchange = e => { STATE.inYear = +e.target.value; renderInputView(); };
+  $("#inSaveTargets").onclick = saveAllTargets;
+  $("#helpBtn").onclick = openHelp;
   // admin
   $("#addUserBtn").onclick = () => openUserModal(null);
   $("#addHotelBtn").onclick = () => openHotelModal(null);
@@ -1172,9 +1300,431 @@ function initUI() {
 }
 
 function syncAll() {
+  renderTargets(); renderForecast(); renderPipeline(); renderInputView();
   renderHotelCards(); renderDash(); renderPricing(); renderRules();
-  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderInvestment(); renderReviews(); renderReport();
+  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderReviews(); renderReport();
   if (isOwner()) { renderUsers(); renderHotelAdmin(); }
+}
+
+/* ================= TARGET vs ACTUAL ================= */
+const TG_MONTH_ABBR = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const TG_MONTH_TH = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+/* โครง 5 Target · Function/Banquet ใช้เฉพาะตึกที่มีห้องประชุมและรับงานจัดเลี้ยง */
+const TG_NUM = ["①","②","③","④","⑤","⑥"];
+const TG_LINES = [
+  { label: "Corporate Room Revenue",  t: "t_corporate",   a: "a_corporate",   hint: "บริษัทเอกชน" },
+  { label: "Government Room Revenue", t: "t_government",  a: "a_government",  hint: "ราชการ / รัฐวิสาหกิจ" },
+  { label: "Group Room Revenue",      t: "t_group",       a: "a_group",       hint: "Project / Training / Shutdown" },
+  { label: "Function Revenue",        t: "t_function",    a: "a_function",    hint: "ค่าเช่าห้องประชุม", fnOnly: true },
+  { label: "Banquet Revenue",         t: "t_banquet",     a: "a_banquet",     hint: "อาหาร / เบรก / จัดเลี้ยง", fnOnly: true },
+  { label: "New Account Revenue",     t: "t_new_account", a: "a_new_account", hint: "บัญชีที่เพิ่งเปิดได้" },
+];
+const TG_FUNCTION_HOTELS = ["prime", "saroj"];
+const tgLines = h => TG_LINES.filter(l => !l.fnOnly || TG_FUNCTION_HOTELS.includes(h.key));
+const tgRow = key => DATA.salesTargets.find(r => r.hotel_key === key && +r.year === STATE.tgYear && +r.month === STATE.tgMonth);
+const tgNum = v => Math.max(0, +v || 0);
+
+function tgActual(h) {
+  const pre = `${STATE.tgYear}-${String(STATE.tgMonth).padStart(2, "0")}`;
+  const rows = (h.daily_sales || []).filter(r => (r.date || "").startsWith(pre));
+  const days = new Set(rows.map(r => r.date));
+  return {
+    revenue: rows.reduce((s, r) => s + (+r.revenue || 0), 0),
+    roomRevenue: rows.reduce((s, r) => s + (+r.room_revenue || 0), 0),
+    days: days.size,
+    lastDate: rows.map(r => r.date).sort().pop() || null
+  };
+}
+
+function tgCompute(h) {
+  const row = tgRow(h.key) || {};
+  const act = tgActual(h);
+  const daysInMonth = new Date(STATE.tgYear, STATE.tgMonth, 0).getDate();
+  const target = tgNum(row.target_total);
+  const paceRatio = act.days / daysInMonth;
+  const paceTarget = target * paceRatio;
+  const forecast = act.days ? act.revenue / act.days * daysInMonth : 0;
+  const pctTarget = target ? act.revenue / target * 100 : null;
+  const pctPace = paceTarget ? act.revenue / paceTarget * 100 : null;
+  let flag = "none";
+  if (target && act.days) flag = pctPace >= 100 ? "ok" : pctPace >= 95 ? "warn" : "bad";
+  return { row, act, daysInMonth, target, paceRatio, paceTarget, forecast, pctTarget, pctPace, flag };
+}
+
+function renderTargets() {
+  const list = $("#tgHotelList"); if (!list) return;
+  const monthLabel = `${TG_MONTH_TH[STATE.tgMonth - 1]} ${STATE.tgYear + 543}`;
+  const stats = DATA.hotels.map(h => ({ h, c: tgCompute(h) }));
+  const withData = stats.filter(s => s.c.act.days > 0);
+  const noTarget = stats.filter(s => !s.c.target).map(s => s.h.name);
+
+  /* --- แถบบอกความครบถ้วนของข้อมูล --- */
+  const daysInMonth = new Date(STATE.tgYear, STATE.tgMonth, 0).getDate();
+  const maxDays = Math.max(0, ...stats.map(s => s.c.act.days));
+  const lastDate = stats.map(s => s.c.act.lastDate).filter(Boolean).sort().pop();
+  const parts = [];
+  if (maxDays === 0) parts.push(`<b>ยังไม่มียอดขายจริงของ${monthLabel}</b> ในระบบ`);
+  else parts.push(`<b>${monthLabel}</b> · มียอดขายจริงแล้ว <b>${maxDays} จาก ${daysInMonth} วัน</b>${lastDate ? ` (ถึง ${lastDate})` : ""} — ตัวเลขทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น`);
+  if (noTarget.length) parts.push(`ยังไม่ได้ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> — <b>ไม่นับรวมในสรุปทั้งกลุ่ม</b> เพื่อไม่ให้ % เพี้ยน`);
+  $("#tgCoverage").innerHTML = parts.join(" · ");
+
+  /* --- สรุปทั้งกลุ่ม: นับเฉพาะตึกที่ตั้งเป้าแล้ว เพื่อให้เป้ากับยอดจริงเทียบกันได้จริง --- */
+  const scoped = stats.filter(x => x.c.target > 0);
+  const gTarget = scoped.reduce((s, x) => s + x.c.target, 0);
+  const gActual = scoped.reduce((s, x) => s + x.c.act.revenue, 0);
+  const gPace = scoped.reduce((s, x) => s + x.c.paceTarget, 0);
+  const gForecast = scoped.reduce((s, x) => s + x.c.forecast, 0);
+  const gapPace = gActual - gPace;
+  const gapEnd = gForecast - gTarget;
+  const pctTarget = gTarget ? gActual / gTarget * 100 : null;
+  const sums = [
+    { t: "เป้าทั้งกลุ่ม", v: money(gTarget), d: gTarget ? `นับ ${scoped.length} จาก ${stats.length} ตึกที่ตั้งเป้าแล้ว` : "ยังไม่ได้ตั้งเป้าเดือนนี้" },
+    { t: "ทำได้แล้ว", v: money(gActual), d: pctTarget == null ? "รอตั้งเป้าก่อน" : `${pctTarget.toFixed(1)}% ของเป้าทั้งเดือน` },
+    { t: "ควรได้ถึงวันนี้", v: money(gPace), d: `เป้า × ${maxDays}/${daysInMonth} วัน` },
+    { t: "เทียบ Pace", v: (gapPace >= 0 ? "+" : "−") + money(Math.abs(gapPace)), d: gapPace >= 0 ? "เร็วกว่าที่ควรเป็น" : "ช้ากว่าที่ควรเป็น", cls: gTarget ? (gapPace >= 0 ? "up" : "down") : "" },
+    { t: "คาดการณ์สิ้นเดือน", v: money(gForecast), d: !gTarget ? "ยอดเฉลี่ยต่อวันคงเดิม" : (gapEnd >= 0 ? "เกินเป้า " : "ต่ำกว่าเป้า ") + money(Math.abs(gapEnd)), cls: gTarget ? (gapEnd >= 0 ? "up" : "down") : "" },
+  ];
+  $("#tgSummary").innerHTML = sums.map(s => `<div class="tg-sum ${s.cls || ""}"><div class="t">${s.t}</div><div class="v">${s.v}</div><div class="d">${s.d}</div></div>`).join("");
+
+  /* --- รายโรงแรม --- */
+  if (!DATA.hotels.length) { list.innerHTML = `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`; return; }
+  list.innerHTML = stats.map(({ h, c }) => {
+    const flagText = { ok: "🟢 ตามเป้า", warn: "🟡 ต่ำกว่าเป้าเล็กน้อย", bad: "🔴 ต่ำกว่าเป้า", none: "⚪ ยังไม่ตั้งเป้า" }[c.flag];
+    const barPct = c.target ? Math.min(100, c.act.revenue / c.target * 100) : 0;
+    const pacePct = Math.min(100, c.paceRatio * 100);
+    const gap = c.act.revenue - c.paceTarget;
+    const endGap = c.forecast - c.target;
+    const editable = isManager();
+    const body = c.target === 0 && c.act.days === 0
+      ? `<div class="tg-empty" style="margin-top:12px">ยังไม่มีทั้งเป้าและยอดจริงของเดือนนี้</div>`
+      : `
+      <div class="tg-track">
+        <i class="${c.flag === "none" ? "warn" : c.flag}" style="width:${barPct.toFixed(1)}%"></i>
+        ${c.target ? `<span class="tg-pace" style="left:${pacePct.toFixed(1)}%" data-l="ควรได้ถึงวันนี้"></span>` : ""}
+      </div>
+      <div class="tg-figs">
+        <div>เป้าเดือนนี้<b>${c.target ? money(c.target) : "—"}</b></div>
+        <div>ทำได้แล้ว<b>${money(c.act.revenue)}</b></div>
+        <div>% ของเป้า<b>${c.pctTarget == null ? "—" : c.pctTarget.toFixed(1) + "%"}</b></div>
+        <div>ควรได้ถึงวันนี้<b>${c.target ? money(c.paceTarget) : "—"}</b></div>
+        <div>เทียบ Pace<b class="${!c.target ? "" : gap >= 0 ? "up" : "down"}">${c.target ? (gap >= 0 ? "+" : "−") + money(Math.abs(gap)) : "—"}</b></div>
+        <div>คาดการณ์สิ้นเดือน<b class="${!c.target ? "" : endGap >= 0 ? "up" : "down"}">${c.act.days ? money(c.forecast) : "—"}</b></div>
+      </div>
+      ${STATE.tgMode === "detail" ? tgBreakdownHtml(h, c) : ""}`;
+    return `<div class="tg-hotel">
+      <div class="tg-h-top">
+        <div>
+          <div class="tg-h-name">${esc(h.name)}</div>
+          <div class="tg-h-sub">${esc(h.tier || "")} · ยอดจริง ${c.act.days}/${c.daysInMonth} วัน${c.row.updated_by ? ` · เป้าตั้งโดย ${esc(c.row.updated_by)}` : ""}</div>
+        </div>
+        <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+          <span class="tg-flag ${c.flag}">${flagText}</span>
+          ${editable ? `<button class="btn ghost sm" data-tg-edit="${esc(h.key)}">${c.target ? "แก้เป้า" : "ตั้งเป้า"}</button>` : ""}
+        </div>
+      </div>
+      ${body}
+    </div>`;
+  }).join("");
+
+  list.querySelectorAll("[data-tg-edit]").forEach(b => b.onclick = () => openTargetModal(b.dataset.tgEdit));
+}
+
+function tgBreakdownHtml(h, c) {
+  const lines = tgLines(h);
+  const rows = lines.map((l, i) => {
+    const t = tgNum(c.row[l.t]), a = tgNum(c.row[l.a]);
+    const pct = t ? (a / t * 100).toFixed(1) + "%" : "—";
+    const diff = a - t;
+    return `<tr>
+      <td>${TG_NUM[i]} ${l.label}${l.hint ? ` <span style="font-weight:400;color:var(--muted);font-size:11px">· ${l.hint}</span>` : ""}</td>
+      <td>${t ? money(t) : "—"}</td><td>${a ? money(a) : "—"}</td><td>${pct}</td>
+      <td style="color:${!t ? "var(--muted)" : diff >= 0 ? "#7de0a8" : "#ff9b9b"}">${t ? (diff >= 0 ? "+" : "−") + money(Math.abs(diff)) : "—"}</td>
+    </tr>`;
+  }).join("");
+  const sumT = lines.reduce((s, l) => s + tgNum(c.row[l.t]), 0);
+  const sumA = lines.reduce((s, l) => s + tgNum(c.row[l.a]), 0);
+  return `<div class="tg-break">
+    <table>
+      <thead><tr><th>Target</th><th>เป้า</th><th>ทำได้</th><th>%</th><th>ส่วนต่าง</th></tr></thead>
+      <tbody>${rows}
+        <tr class="sum"><td>รวม ${lines.length} Target</td><td>${money(sumT)}</td><td>${money(sumA)}</td>
+          <td>${sumT ? (sumA / sumT * 100).toFixed(1) + "%" : "—"}</td>
+          <td>${sumT ? ((sumA - sumT) >= 0 ? "+" : "−") + money(Math.abs(sumA - sumT)) : "—"}</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6">
+      ${TG_FUNCTION_HOTELS.includes(h.key) ? `ตึกนี้ใช้ ${lines.length} Target (มีห้องประชุมและรับงานจัดเลี้ยง)` : `ตึกนี้ใช้ ${lines.length} Target — ไม่มีห้องประชุมและไม่รับงานจัดเลี้ยง จึงไม่มี Function/Banquet`}
+      · New Account Revenue นับเป็นเลขแยก ไม่ได้หักออกจากยอดห้อง
+      · ตัวเลขชุดนี้กรอกเอง ไม่ได้ดึงจาก PMS
+    </div>
+  </div>`;
+}
+
+function openTargetModal(key) {
+  const h = hotelByKey(key); if (!h || !isManager()) return;
+  const c = tgCompute(h), r = c.row || {};
+  const lines = tgLines(h);
+  const fld = (id, val, label) => `<div><label class="fld">${label}</label><input type="number" min="0" step="1000" id="${id}" value="${val || ""}" placeholder="0"></div>`;
+  const breakRows = lines.map((l, i) => `<div class="row2" style="margin-top:8px">
+      ${fld("tg_t" + i, tgNum(r[l.t]) || "", `เป้า · ${TG_NUM[i]} ${l.label}`)}
+      ${fld("tg_a" + i, tgNum(r[l.a]) || "", `ทำได้ · ${TG_NUM[i]} ${l.label}`)}
+    </div>`).join("");
+  showModal(`ตั้งเป้า ${esc(h.name)} · ${TG_MONTH_TH[STATE.tgMonth - 1]} ${STATE.tgYear + 543}`, `
+    <div class="full">${fld("tg_total", tgNum(r.target_total) || "", "เป้ายอดขายรวมทั้งเดือน (บาท)")}</div>
+    <div class="full" style="font-size:11.5px;color:var(--muted);margin:8px 0 4px;line-height:1.6">
+      ช่องด้านล่างกรอกเฉพาะเมื่ออยากดูแยก Target · ปล่อยว่างไว้ได้ ไม่กระทบเป้ารวม<br>
+      <span id="tg_sumhint"></span>
+    </div>
+    ${breakRows}
+    <div class="full" style="margin-top:10px"><label class="fld">หมายเหตุ</label><input type="text" id="tg_note" value="${esc(r.note || "")}" placeholder="เช่น เดือนนี้มี shutdown มาบตาพุด"></div>
+  `, async () => {
+    const total = tgNum($("#tg_total").value);
+    const vals = {};
+    lines.forEach((l, i) => { vals[l.t] = tgNum($("#tg_t" + i).value); vals[l.a] = tgNum($("#tg_a" + i).value); });
+    const { data, error } = await SB.rpc("save_sales_target", {
+      p_token: SESSION.token, p_hotel_key: h.key, p_year: STATE.tgYear, p_month: STATE.tgMonth,
+      p_target_total: total,
+      p_t_corporate: vals.t_corporate || 0, p_t_government: vals.t_government || 0, p_t_group: vals.t_group || 0,
+      p_t_function: vals.t_function || 0, p_t_banquet: vals.t_banquet || 0, p_t_new_account: vals.t_new_account || 0,
+      p_a_corporate: vals.a_corporate || 0, p_a_government: vals.a_government || 0, p_a_group: vals.a_group || 0,
+      p_a_function: vals.a_function || 0, p_a_banquet: vals.a_banquet || 0, p_a_new_account: vals.a_new_account || 0,
+      p_note: $("#tg_note").value || ""
+    });
+    if (error || !data?.ok) { toast("❌ บันทึกเป้าไม่สำเร็จ"); return false; }
+    await loadAll(); renderTargets(); toast("✓ บันทึกเป้าของ " + h.name + " แล้ว");
+  });
+  const hint = () => {
+    let s = 0; lines.forEach((l, i) => s += tgNum($("#tg_t" + i).value));
+    $("#tg_sumhint").innerHTML = s ? `รวมเป้าย่อยที่กรอก: <b style="color:var(--text)">${money(s)}</b>` : "";
+  };
+  lines.forEach((l, i) => { $("#tg_t" + i).oninput = hint; });
+  hint();
+}
+
+/* ================= FORECAST & PIPELINE ================= */
+/* Market segment ตามมาตรฐาน USALI + Booking type (ห้องพักอย่างเดียว vs มีสัมมนา)
+   short = ใช้ในตาราง · long = ใช้ในช่องเลือก · target = ไปลงที่ Target ตัวไหนใน 5 Target */
+const PIPE_CATS = {
+  corporate:     { short: "Corporate",      long: "Corporate · ห้องพักองค์กร",            target: "Corporate Room" },
+  government:    { short: "Government",     long: "Government · ราชการ/รัฐวิสาหกิจ",      target: "Government Room" },
+  group_room:    { short: "Group · ห้องพัก", long: "Group · ห้องพักอย่างเดียว",            target: "Group Room" },
+  group_meeting: { short: "Group · สัมมนา",  long: "Group · มีสัมมนา (ส่วนค่าห้องพัก)",     target: "Group Room" },
+  function:      { short: "Function",       long: "Function · ค่าเช่าห้องประชุม",          target: "Function" },
+  banquet:       { short: "Banquet",        long: "Banquet · อาหาร/เบรก/จัดเลี้ยง",        target: "Banquet" },
+  new:           { short: "ลูกค้าใหม่",      long: "ลูกค้าใหม่ · บัญชีที่เพิ่งเปิดได้",       target: "New Account" },
+  other:         { short: "อื่น ๆ",          long: "อื่น ๆ",                              target: "—" },
+};
+const catShort = k => PIPE_CATS[k]?.short || k;
+const PIPE_CONF = { confirmed: { label: "ยืนยันแล้ว", w: 1, cls: "ok" }, likely: { label: "น่าจะได้", w: 0.7, cls: "warn" }, possible: { label: "ยังไม่แน่", w: 0.4, cls: "none" } };
+const mIndex = (y, m) => y * 12 + (m - 1);
+
+function fcPeriod() {
+  const base = new Date(); base.setDate(1);
+  base.setMonth(base.getMonth() + STATE.fcOffset);
+  return { year: base.getFullYear(), month: base.getMonth() + 1 };
+}
+/* รายการนี้มีผลกับเดือนที่เลือกหรือไม่ */
+function pipeAppliesTo(p, year, month) {
+  const at = mIndex(year, month), start = mIndex(+p.start_year, +p.start_month);
+  if (!p.recurring) return at === start;
+  if (at < start) return false;
+  if (p.end_year && p.end_month) return at <= mIndex(+p.end_year, +p.end_month);
+  return true;
+}
+function pipeRangeText(p) {
+  const st = `${TG_MONTH_ABBR[+p.start_month - 1]} ${(+p.start_year + 543) % 100}`;
+  if (!p.recurring) return st;
+  const en = p.end_year && p.end_month ? `${TG_MONTH_ABBR[+p.end_month - 1]} ${(+p.end_year + 543) % 100}` : "ต่อเนื่อง";
+  return `${st} → ${en}`;
+}
+
+function renderForecast() {
+  const wrap = $("#fcHotels"); if (!wrap) return;
+  const { year, month } = fcPeriod();
+  $("#fcMonthLabel").textContent = `${TG_MONTH_TH[month - 1]} ${year + 543}`;
+  wrap.innerHTML = DATA.hotels.map(h => {
+    const rows = DATA.pipeline.filter(p => p.hotel_key === h.key && pipeAppliesTo(p, year, month));
+    const total = rows.reduce((s, p) => s + (+p.amount || 0), 0);
+    const weighted = rows.reduce((s, p) => s + (+p.amount || 0) * (PIPE_CONF[p.confidence]?.w ?? 1), 0);
+    const tRow = DATA.salesTargets.find(r => r.hotel_key === h.key && +r.year === year && +r.month === month);
+    const target = tgNum(tRow?.target_total);
+    const need = target - total;
+    const list = rows.length
+      ? `<div style="overflow-x:auto"><table class="fc-table">
+          <thead><tr><th>ลูกค้า / งาน</th><th>ประเภท</th><th class="num">มูลค่า</th><th>ความแน่นอน</th><th>ช่วง</th></tr></thead>
+          <tbody>${rows.sort((a, b) => b.amount - a.amount).map(p => `<tr>
+            <td>${esc(p.source_name)}${p.note ? `<div class="fc-note">${esc(p.note)}</div>` : ""}</td>
+            <td>${catShort(p.category)}</td>
+            <td class="num">${money(+p.amount)}</td>
+            <td><span class="tg-flag ${PIPE_CONF[p.confidence]?.cls || "none"}">${PIPE_CONF[p.confidence]?.label || p.confidence}</span></td>
+            <td>${p.recurring ? "🔁 " : ""}${pipeRangeText(p)}</td></tr>`).join("")}</tbody></table></div>`
+      : `<div class="tg-empty" style="margin-top:10px">ยังไม่ได้กรอกรายการล่วงหน้าของตึกนี้</div>`;
+    return `<div class="tg-hotel">
+      <div class="tg-h-top">
+        <div><div class="tg-h-name">${esc(h.name)}</div>
+          <div class="tg-h-sub">${rows.length} รายการที่รู้ล่วงหน้า</div></div>
+        ${isManager() ? `<button class="btn ghost sm" data-fc-add="${esc(h.key)}">➕ เพิ่มของตึกนี้</button>` : ""}
+      </div>
+      <div class="tg-figs">
+        <div>รวมที่รู้แล้ว<b>${money(total)}</b></div>
+        <div>ถ่วงน้ำหนักความแน่นอน<b>${money(weighted)}</b></div>
+        <div>เป้าเดือนนั้น<b>${target ? money(target) : "—"}</b></div>
+        <div>ยังต้องหาเพิ่ม<b class="${!target ? "" : need > 0 ? "down" : "up"}">${target ? (need > 0 ? money(need) : "ครบแล้ว") : "—"}</b></div>
+      </div>
+      ${list}
+    </div>`;
+  }).join("") || `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`;
+  wrap.querySelectorAll("[data-fc-add]").forEach(b => b.onclick = () => openPipelineModal(null, b.dataset.fcAdd));
+}
+
+function renderPipeline() {
+  const tb = $("#pipeTable tbody"); if (!tb) return;
+  const rows = DATA.pipeline.filter(p => STATE.pipeFilter === "all" || p.category === STATE.pipeFilter);
+  if (!rows.length) {
+    tb.innerHTML = `<tr><td colspan="7"><div class="tg-empty">ยังไม่มีรายการในหมวดนี้ — กด “เพิ่มรายการ” เพื่อบันทึกลูกค้าประจำหรืองานที่กำลังจะปิด</div></td></tr>`;
+    return;
+  }
+  tb.innerHTML = rows.map(p => {
+    const h = hotelByKey(p.hotel_key);
+    return `<tr>
+      <td>${esc(h?.name || p.hotel_key)}</td>
+      <td><b>${esc(p.source_name)}</b>${p.note ? `<div class="fc-note">${esc(p.note)}</div>` : ""}</td>
+      <td>${catShort(p.category)}</td>
+      <td class="num">${money(+p.amount)}</td>
+      <td><span class="tg-flag ${PIPE_CONF[p.confidence]?.cls || "none"}">${PIPE_CONF[p.confidence]?.label || p.confidence}</span></td>
+      <td>${p.recurring ? "🔁 " : ""}${pipeRangeText(p)}</td>
+      <td class="num">${isManager() ? `<button class="btn ghost sm" data-pipe-edit="${p.id}">แก้</button> <button class="btn ghost sm" data-pipe-del="${p.id}">ลบ</button>` : ""}</td>
+    </tr>`;
+  }).join("");
+  tb.querySelectorAll("[data-pipe-edit]").forEach(b => b.onclick = () => openPipelineModal(+b.dataset.pipeEdit));
+  tb.querySelectorAll("[data-pipe-del]").forEach(b => b.onclick = () => deletePipeline(+b.dataset.pipeDel));
+}
+
+function openPipelineModal(id, presetHotel) {
+  if (!isManager()) return;
+  const p = DATA.pipeline.find(x => +x.id === id) || {};
+  const now = fcPeriod();
+  const hotelOpts = DATA.hotels.map(h => `<option value="${esc(h.key)}" ${(p.hotel_key || presetHotel || DATA.hotels[0]?.key) === h.key ? "selected" : ""}>${esc(h.name)}</option>`).join("");
+  const monthOpts = (sel) => TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === sel ? "selected" : ""}>${m}</option>`).join("");
+  const yearOpts = (sel) => Array.from({ length: 4 }, (_, i) => CURRENT_YEAR + i).map(y => `<option value="${y}" ${y === sel ? "selected" : ""}>${y + 543}</option>`).join("");
+  showModal(id ? "แก้รายการล่วงหน้า" : "เพิ่มรายการล่วงหน้า", `
+    <div class="full"><label class="fld">โรงแรม</label><select id="pp_hotel">${hotelOpts}</select></div>
+    <div class="full"><label class="fld">ลูกค้า / ชื่องาน</label><input type="text" id="pp_name" value="${esc(p.source_name || "")}" placeholder="เช่น บริษัท A พักประจำ / งานสัมมนา PTT"></div>
+    <div class="full pipe-hint" id="pp_hint"></div>
+    <div class="row2">
+      <div><label class="fld">มูลค่าต่อเดือน (บาท)</label><input type="number" id="pp_amount" min="0" step="1000" value="${p.amount ? Math.round(+p.amount) : ""}" placeholder="200000"></div>
+      <div><label class="fld">ประเภท</label><select id="pp_cat">${Object.entries(PIPE_CATS).map(([k, v]) => `<option value="${k}" ${(p.category || "corporate") === k ? "selected" : ""}>${v.long}</option>`).join("")}</select></div>
+    </div>
+    <div class="row2">
+      <div><label class="fld">ความแน่นอน</label><select id="pp_conf">${Object.entries(PIPE_CONF).map(([k, v]) => `<option value="${k}" ${(p.confidence || "confirmed") === k ? "selected" : ""}>${v.label} (${Math.round(v.w * 100)}%)</option>`).join("")}</select></div>
+      <div><label class="fld">ประจำทุกเดือน?</label><select id="pp_rec">
+        <option value="1" ${p.recurring ? "selected" : ""}>ใช่ · ยกไปเดือนถัดไปเอง</option>
+        <option value="0" ${p.recurring ? "" : "selected"}>ไม่ · ครั้งเดียว</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label class="fld">เริ่มเดือน</label><select id="pp_sm">${monthOpts(+p.start_month || now.month)}</select></div>
+      <div><label class="fld">ปี</label><select id="pp_sy">${yearOpts(+p.start_year || now.year)}</select></div>
+    </div>
+    <div class="row2" id="pp_endwrap">
+      <div><label class="fld">ถึงเดือน (เว้นว่าง = ต่อเนื่อง)</label><select id="pp_em"><option value="">—</option>${monthOpts(+p.end_month || 0)}</select></div>
+      <div><label class="fld">ปี</label><select id="pp_ey"><option value="">—</option>${yearOpts(+p.end_year || 0)}</select></div>
+    </div>
+    <div class="full" style="margin-top:8px"><label class="fld">หมายเหตุ</label><input type="text" id="pp_note" value="${esc(p.note || "")}" placeholder="เช่น สัญญาถึงสิ้นปี"></div>
+  `, async () => {
+    const name = $("#pp_name").value.trim();
+    if (!name) { toast("กรุณาใส่ชื่อลูกค้าหรือชื่องาน"); return false; }
+    const rec = $("#pp_rec").value === "1";
+    const { data, error } = await SB.rpc("save_revenue_pipeline", {
+      p_token: SESSION.token, p_id: id || null, p_hotel_key: $("#pp_hotel").value,
+      p_source_name: name, p_category: $("#pp_cat").value,
+      p_amount: Math.max(0, +$("#pp_amount").value || 0), p_confidence: $("#pp_conf").value,
+      p_recurring: rec, p_start_year: +$("#pp_sy").value, p_start_month: +$("#pp_sm").value,
+      p_end_year: rec && $("#pp_ey").value ? +$("#pp_ey").value : null,
+      p_end_month: rec && $("#pp_em").value ? +$("#pp_em").value : null,
+      p_note: $("#pp_note").value || ""
+    });
+    if (error || !data?.ok) { toast("❌ บันทึกไม่สำเร็จ"); return false; }
+    await loadAll(); renderForecast(); renderPipeline(); toast("✓ บันทึกรายการแล้ว");
+  });
+  const toggleEnd = () => { $("#pp_endwrap").style.display = $("#pp_rec").value === "1" ? "" : "none"; };
+  $("#pp_rec").onchange = toggleEnd; toggleEnd();
+  const catHint = () => {
+    const k = $("#pp_cat").value;
+    const t = PIPE_CATS[k]?.target;
+    let extra = "";
+    if (k === "group_meeting") extra = `<br><b>งานสัมมนา 1 งาน = กรอก 3 บรรทัด</b> — บรรทัดนี้ใส่เฉพาะ<b>ค่าห้องพัก</b> แล้วเพิ่มอีก 2 บรรทัดเป็น Function (ค่าเช่าห้องประชุม) และ Banquet (อาหาร/เบรก) เหมือนที่โรงแรมลงบัญชีแยก 3 ก้อน`;
+    if (k === "function" || k === "banquet") extra = `<br>ถ้างานนี้มีคนค้างคืนด้วย อย่าลืมเพิ่มอีกบรรทัดเป็น “Group · มีสัมมนา” สำหรับค่าห้องพัก`;
+    $("#pp_hint").innerHTML = `ลงที่ Target: <b>${t}</b>${extra}`;
+  };
+  $("#pp_cat").onchange = catHint; catHint();
+}
+
+async function deletePipeline(id) {
+  const p = DATA.pipeline.find(x => +x.id === id);
+  if (!p || !confirm(`ลบรายการ "${p.source_name}" ?`)) return;
+  const { data, error } = await SB.rpc("delete_revenue_pipeline", { p_token: SESSION.token, p_id: id });
+  if (error || !data?.ok) return toast("❌ ลบไม่สำเร็จ");
+  await loadAll(); renderForecast(); renderPipeline(); toast("✓ ลบแล้ว");
+}
+
+/* ================= หน้ากรอกข้อมูล ================= */
+function renderInputView() {
+  const wrap = $("#inTargetRows"); if (!wrap) return;
+  const editable = isManager();
+  wrap.innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>โรงแรม</th><th class="num">เป้าเดือนที่เลือก (บาท)</th><th class="num">ยอดจริงที่ทำได้แล้ว</th><th>อัปเดตล่าสุด</th></tr></thead>
+    <tbody>${DATA.hotels.map(h => {
+      const r = DATA.salesTargets.find(x => x.hotel_key === h.key && +x.year === STATE.inYear && +x.month === STATE.inMonth);
+      const pre = `${STATE.inYear}-${String(STATE.inMonth).padStart(2, "0")}`;
+      const act = (h.daily_sales || []).filter(d => (d.date || "").startsWith(pre)).reduce((s, d) => s + (+d.revenue || 0), 0);
+      return `<tr>
+        <td><b>${esc(h.name)}</b></td>
+        <td class="num"><input type="number" min="0" step="1000" class="num-input" data-in-target="${esc(h.key)}"
+          value="${r ? Math.round(+r.target_total) : ""}" placeholder="0" ${editable ? "" : "disabled"} style="max-width:170px"></td>
+        <td class="num">${act ? money(act) : "—"}</td>
+        <td>${r?.updated_by ? `${esc(r.updated_by)} · ${fmtTime(r.updated_at)}` : "ยังไม่เคยตั้ง"}</td>
+      </tr>`;
+    }).join("")}</tbody></table></div>`;
+
+  const cov = $("#inCoverageTable tbody"); if (!cov) return;
+  const dim = new Date(STATE.inYear, STATE.inMonth, 0).getDate();
+  cov.innerHTML = DATA.hotels.map(h => {
+    const pre = `${STATE.inYear}-${String(STATE.inMonth).padStart(2, "0")}`;
+    const ds = (h.daily_sales || []).filter(d => (d.date || "").startsWith(pre));
+    const days = new Set(ds.map(d => d.date)).size;
+    const last = ds.map(d => d.date).sort().pop();
+    const ok = days >= dim - 2;
+    return `<tr><td><b>${esc(h.name)}</b></td><td class="num">${days} / ${dim} วัน</td><td>${last || "—"}</td>
+      <td><span class="tag ${days === 0 ? "gray" : ok ? "g" : "y"}">${days === 0 ? "ยังไม่มีข้อมูล" : ok ? "ครบ" : "ขาดบางวัน"}</span></td></tr>`;
+  }).join("");
+}
+
+async function saveAllTargets() {
+  if (!isManager()) return;
+  const inputs = [...document.querySelectorAll("[data-in-target]")];
+  const btn = $("#inSaveTargets"); btn.disabled = true; btn.textContent = "กำลังบันทึก...";
+  let saved = 0, failed = 0;
+  for (const el of inputs) {
+    const key = el.dataset.inTarget;
+    const val = Math.max(0, +el.value || 0);
+    const cur = DATA.salesTargets.find(x => x.hotel_key === key && +x.year === STATE.inYear && +x.month === STATE.inMonth);
+    if (!val && !cur) continue;                       // ไม่มีทั้งค่าเดิมและค่าใหม่ ข้ามไป
+    if (cur && Math.round(+cur.target_total) === val) continue;   // ไม่เปลี่ยน ข้ามไป
+    const { data, error } = await SB.rpc("save_sales_target", {
+      p_token: SESSION.token, p_hotel_key: key, p_year: STATE.inYear, p_month: STATE.inMonth,
+      p_target_total: val,
+      p_t_corporate: tgNum(cur?.t_corporate), p_t_government: tgNum(cur?.t_government), p_t_group: tgNum(cur?.t_group),
+      p_t_function: tgNum(cur?.t_function), p_t_banquet: tgNum(cur?.t_banquet), p_t_new_account: tgNum(cur?.t_new_account),
+      p_a_corporate: tgNum(cur?.a_corporate), p_a_government: tgNum(cur?.a_government), p_a_group: tgNum(cur?.a_group),
+      p_a_function: tgNum(cur?.a_function), p_a_banquet: tgNum(cur?.a_banquet), p_a_new_account: tgNum(cur?.a_new_account),
+      p_note: cur?.note || ""
+    });
+    if (error || !data?.ok) failed++; else saved++;
+  }
+  btn.disabled = false; btn.textContent = "บันทึกทั้งหมด";
+  if (!saved && !failed) return toast("ไม่มีอะไรเปลี่ยนแปลง");
+  await loadAll(); syncAll();
+  toast(failed ? `บันทึก ${saved} ตึก · ไม่สำเร็จ ${failed} ตึก` : `✓ บันทึกเป้า ${saved} ตึกแล้ว`);
 }
 
 /* ================= MARKET INTELLIGENCE ================= */
@@ -1296,10 +1846,6 @@ function renderGoHotelWatch(h) {
   $("#goHotelFootnote").textContent = "GO! Hotel Bowin ถูกตั้งเป็นคู่เทียบหลักของบ่อวิน ระบบจะให้ความสำคัญกับ Rate Snapshot ของโรงแรมนี้ก่อนคู่แข่งทั่วไป";
 }
 
-function renderInvestment() {
-  const list = INVESTMENT_LOCATIONS.filter(x => STATE.investFilter === "all" || x.type === STATE.investFilter);
-  $("#investmentGrid").innerHTML = list.map(x => `<article class="invest-card"><div class="invest-head"><div><div class="invest-rank">${esc(x.rank)}</div><h3>${esc(x.name)}</h3></div><div class="invest-score">${x.score}</div></div><div class="invest-benchmark"><b>ข้อมูลอ้างอิง:</b> ${esc(x.benchmark)}</div><div class="invest-row"><b>ตัวขับเคลื่อน:</b> ${esc(x.drivers)}</div><div class="invest-row"><b>รูปแบบที่ควรศึกษา:</b> ${esc(x.format)}</div><div class="invest-risk"><b>ความเสี่ยง:</b> ${esc(x.risk)}</div><div class="invest-source"><a href="${esc(x.source)}" target="_blank" rel="noopener">เปิดรายงานกระทรวงฯ ↗</a></div></article>`).join("");
-}
 
 /* ================= HOTEL CARDS ================= */
 function renderHotelCards() {
@@ -1992,6 +2538,19 @@ async function deleteHotel(key, name) {
   const { data, error } = await SB.rpc("admin_delete_hotel", { p_token: SESSION.token, p_key: key });
   if (error || !data?.ok) return toast("❌ ลบไม่สำเร็จ");
   await loadAll(); syncAll(); toast("ลบโรงแรมแล้ว");
+}
+
+/* ================= HELP ================= */
+function openHelp() {
+  const root = $("#modalRoot");
+  root.innerHTML = `<div class="modal-bg"><div class="modal" style="max-width:680px">
+    <h3>วิธีใช้ระบบ</h3>
+    <div class="help-body">${$("#helpSource").innerHTML}</div>
+    <div class="modal-actions"><button class="btn" id="mClose">ปิด</button></div>
+  </div></div>`;
+  const close = () => root.innerHTML = "";
+  $("#mClose").onclick = close;
+  root.querySelector(".modal-bg").onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
 }
 
 /* ================= MODAL ================= */

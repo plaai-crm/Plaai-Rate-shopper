@@ -410,6 +410,140 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 .help-body .card{background:transparent;border:0;box-shadow:none;padding:0 0 16px;margin:0}
 .help-body h2{font-size:16px;margin:0 0 10px}
 .help-body details{margin-bottom:7px}
+/* ================= EXECUTIVE VIEW ================= */
+/* จานสีกราฟ — ผ่านเครื่องตรวจ CVD บนพื้น #0d1926 แล้ว */
+:root{
+  --viz-otb:#3987e5;        /* จองแล้วในระบบ */
+  --viz-pipe:#d95926;       /* รู้ล่วงหน้า ยังไม่จอง */
+  --viz-gap:#2c3f52;        /* ช่องว่างที่ยังต้องหา */
+  --st-good:#0ca30c; --st-warn:#fab219; --st-bad:#d03b3b;
+  --ink-1:#f4f7fb; --ink-2:#c3d0dd; --ink-3:#8ea3b8;
+}
+.exec-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  padding:14px 18px;margin-bottom:16px;border-radius:15px;background:rgba(13,26,41,.88);
+  border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+.exec-bar-l,.exec-bar-r{display:flex;gap:11px;align-items:flex-end;flex-wrap:wrap}
+.exec-bar .ctl select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;
+  font-size:12.5px;background:#0d1926;color:var(--text);min-width:112px}
+body.present .edit-only,body.present .exec-appendix,body.present .tg-note{display:none!important}
+body.present .tg-sum .v{font-size:34px}
+body.present .tg-h-name{font-size:19px}
+body.present nav.tabs,body.present .hotelbar{display:none!important}
+
+.exec-lead{padding:22px 24px}
+
+/* แถบเทียบเป้า (bullet) */
+.bul{position:relative;height:30px;border-radius:9px;background:rgba(5,15,24,.65);
+  border:1px solid var(--line);margin:16px 0 8px}
+.bul>i{display:block;height:100%;border-radius:8px}
+.bul>i.ok{background:var(--st-good)} .bul>i.warn{background:var(--st-warn)} .bul>i.bad{background:var(--st-bad)}
+.bul .ref{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink-1);border-radius:2px;
+  box-shadow:0 0 0 2px #0d1926}
+.bul .ref b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:9.5px;
+  font-weight:800;color:var(--ink-1);white-space:nowrap}
+.bul .inbar{position:absolute;top:0;height:100%;display:flex;align-items:center;padding:0 10px;
+  font-size:12px;font-weight:800;color:#08131f}
+
+/* แถบส่วนประกอบเดือนหน้า (stacked) */
+.stk{display:flex;height:26px;border-radius:9px;overflow:hidden;background:rgba(5,15,24,.65);
+  border:1px solid var(--line);margin:14px 0 9px;gap:2px;padding:2px}
+.stk span{display:block;height:100%;border-radius:6px;min-width:2px}
+.viz-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-bottom:14px}
+.viz-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.occ-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.occ-sec:first-of-type{border-top:0;padding-top:4px}
+.occ-sec-t{font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:4px;letter-spacing:.02em}
+.occ-hint{font-size:11px;color:var(--ink-3);line-height:1.6;margin-top:9px}
+.occ-tbl .mut{color:var(--ink-3)}
+.occ-tbl.yoy{min-width:720px}
+.occ-tbl.narrow{min-width:0;max-width:560px}
+.occ-tbl.yoy thead tr:first-child th{border-bottom:1px solid var(--line);padding-bottom:4px}
+.occ-tbl.yoy th[colspan]{text-align:center;color:var(--brand)}
+.occ-wrap{--lab:37px}
+.occ-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px;margin-top:14px}
+.occ-tbl th{text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding:7px 9px;font-weight:800}
+.occ-tbl th:first-child,.occ-tbl td:first-child{text-align:left}
+.occ-tbl th span{display:block;font-size:9px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-3);opacity:.8}
+.occ-tbl td{padding:9px;border-top:1px solid var(--line);color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.occ-tbl td:first-child{font-weight:700;color:#fff}
+.occ-tbl td:last-child{text-align:left}
+.occ-tbl b{color:#fff} .occ-tbl b.up{color:#7de0a8} .occ-tbl b.down{color:#ff9b9b}
+.occ-wrap .btrack{--trk:88px}
+.blab2{font-size:9.5px;line-height:13px;height:13px;color:var(--ink-3);white-space:nowrap}
+.paste-box{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1926;
+  color:var(--text);font:12px ui-monospace,Menlo,Consolas,monospace;line-height:1.6;resize:vertical}
+.paste-preview{font-size:11.5px;color:var(--ink-2);margin-top:9px;line-height:1.6}
+.paste-preview b{color:#fff}
+.pp-rows{margin-top:6px;padding:9px 11px;border-radius:9px;background:rgba(5,15,24,.5);
+  font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-3);line-height:1.7}
+/* กราฟแท่งรายได้รายวัน */
+.spark-wrap{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.spark-cap{font-size:10.5px;color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:10px}
+.bchart-wrap{position:relative;--trk:96px;--lab:19px}
+.bchart{display:flex;align-items:flex-end;gap:8px;min-width:340px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.bval{position:absolute;left:-2px;right:-2px;text-align:center;font-size:11px;font-weight:800;
+  color:var(--ink-1);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.bval.under{color:#ff9b9b}
+.btrack{position:relative;width:100%;height:var(--trk);display:flex;align-items:flex-end}
+.bfill{width:100%;background:#3987e5;border-radius:4px 4px 0 0}
+.bfill.under{background:#2d5f96}
+.blab{font-size:10px;line-height:14px;height:14px;color:var(--ink-3);white-space:nowrap}
+.bchart-wrap{padding-top:16px}
+.bref{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(244,247,251,.62);pointer-events:none}
+.spark-cap b{color:var(--ink-1)}
+.refkey{display:inline-block;width:16px;border-top:1px dashed rgba(244,247,251,.62);vertical-align:4px;margin:0 2px}
+@media(max-width:640px){.bval{font-size:9.5px}.bchart{gap:5px}.bchart-wrap{--trk:76px}}
+
+.exec-appendix{padding:0}
+.exec-appendix>summary{cursor:pointer;padding:18px 22px;font-size:14px;font-weight:700;color:var(--ink-2);list-style:none}
+.exec-appendix>summary::-webkit-details-marker{display:none}
+.exec-appendix>summary:before{content:"▸ ";color:var(--brand)}
+.exec-appendix[open]>summary:before{content:"▾ "}
+.exec-appendix .sm-note{font-weight:400;color:var(--ink-3);font-size:12px}
+.exec-appendix-body{padding:0 22px 22px}
+.exec-appendix-body>.card{background:transparent;border:0;box-shadow:none;padding:0;margin-bottom:26px}
+
+.tg-figs>div .fig-sub{display:block;font-size:10px;color:var(--ink-3);font-weight:600;margin-top:3px}
+.issue{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.6;
+  background:rgba(255,255,255,.035);border-left:3px solid var(--line);color:var(--ink-2)}
+.issue.bad{border-left-color:var(--st-bad)} .issue.warn{border-left-color:var(--st-warn)}
+.issue.ok{border-left-color:var(--st-good)}
+.issue b{color:#fff}
+@media(max-width:700px){.exec-bar{flex-direction:column;align-items:stretch}}
+
+/* ---------- แถบเลือกโรงแรม + หน้ารวม ---------- */
+.scopebar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.scopebar button{padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(13,26,41,.85);
+  color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.scopebar button:hover{border-color:var(--brand)}
+.scopebar button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
+.scopebar button .dotf{width:9px;height:9px;border-radius:50%;display:inline-block}
+.scopebar button .dotf.ok{background:var(--st-good)} .scopebar button .dotf.warn{background:var(--st-warn)}
+.scopebar button .dotf.bad{background:var(--st-bad)} .scopebar button .dotf.none{background:#5b6b7c}
+.grp-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+.grp-tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding:7px 10px;font-weight:800;text-align:left}
+.grp-tbl th.num{text-align:right}
+.grp-tbl th.grp-sec{text-align:center;color:var(--brand);border-bottom:1px solid var(--line);padding-bottom:5px}
+.grp-tbl thead tr:last-child th{border-bottom:1px solid var(--line)}
+.grp-tbl td{padding:13px 10px;border-bottom:1px solid var(--line);color:var(--ink-2);
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp-tbl td:first-child{text-align:left;white-space:normal}
+.grp-tbl tbody tr{cursor:pointer}
+.grp-tbl tbody tr:hover{background:rgba(35,199,184,.06)}
+.grp-name{font-weight:750;color:#fff;font-size:14px}
+.grp-sub{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.grp-mini{height:6px;border-radius:4px;background:rgba(5,15,24,.6);margin-top:7px;max-width:190px;overflow:hidden}
+.grp-mini i{display:block;height:100%;border-radius:4px}
+.grp-mini i.ok{background:var(--st-good)} .grp-mini i.warn{background:var(--st-warn)}
+.grp-mini i.bad{background:var(--st-bad)} .grp-mini i.none{background:#5b6b7c}
+.grp-tbl td b{color:#fff;font-weight:750}
+.grp-tbl td .sub{display:block;font-size:10px;color:var(--ink-3);font-weight:600;margin-top:2px}
+.grp-tbl td b.up{color:#7de0a8} .grp-tbl td b.down{color:#ff9b9b}
+.grp-occ{color:#fff;font-weight:700}
+.grp-occ.low{color:#ff9b9b}
+@media(max-width:640px){.scopebar button{flex:1;justify-content:center;padding:10px 12px;font-size:12.5px}}
 /* ---------- TARGET vs ACTUAL ---------- */
 .tg-controls{display:flex;gap:11px;align-items:end;flex-wrap:wrap}
 .tg-controls select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12.5px;background:#0d1926;color:var(--text);min-width:104px}
@@ -505,67 +639,103 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 
   <section class="view active" id="view-target">
 
-    <div class="exec-hero">
-      <div class="exec-main">
-        <div class="exec-eyebrow">Owner & Executive Briefing</div>
-        <h1>ภาพรวมผลประกอบการ<br><span id="dashHotelName">—</span></h1>
-        <p class="lead">สรุปข้อมูลที่จำเป็นต่อการตัดสินใจด้านรายได้ ราคา และความต้องการตลาด โดยแสดงเฉพาะข้อมูลที่ตรวจสอบแหล่งที่มาและเวลาอัปเดตได้</p>
-        <div class="exec-meta">
-          <span class="pill" id="execDate">—</span>
-          <span class="pill">รอบรายงานประจำวัน</span>
-          <span class="pill" id="execDataLabel">กำลังตรวจสอบข้อมูล</span>
-        </div>
+    <!-- แถบควบคุมมุมมอง -->
+    <div class="exec-bar">
+      <div class="exec-bar-l">
+        <div class="ctl"><label class="fld">เดือน</label><select id="tgMonth"></select></div>
+        <div class="ctl"><label class="fld">ปี</label><select id="tgYear"></select></div>
       </div>
-      <aside class="exec-side">
-        <div class="exec-eyebrow">Management Attention</div>
-        <h3>ประเด็นที่ควรพิจารณา</h3>
-        <div class="decision-list" id="decisionList"></div>
-      </aside>
+      <div class="exec-bar-r">
+        <div class="tg-modes scope-only" id="tgModes">
+          <button data-tg-mode="simple" class="active">ยอดรวม</button>
+          <button data-tg-mode="detail">แยก Target</button>
+        </div>
+        <button class="btn ghost sm" id="presentBtn" title="ซ่อนปุ่มแก้ไข ขยายตัวเลข สำหรับฉายในที่ประชุม">🖥 โหมดนำเสนอ</button>
+      </div>
     </div>
 
-    <div class="card">
+    <!-- เลือกดูทั้งกลุ่ม หรือเจาะรายตึก -->
+    <div class="scopebar" id="scopeBar"></div>
+
+    <!-- หน้ารวมทั้งกลุ่ม -->
+    <div class="card" id="groupOverview">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Commercial Scorecard · เป้ายอดขายรายเดือน</div>
-          <h2>เป้า vs ยอดจริง · ทุกโรงแรม</h2></div>
-        <div class="tg-controls">
-          <div><label class="fld">เดือน</label><select id="tgMonth"></select></div>
-          <div><label class="fld">ปี</label><select id="tgYear"></select></div>
-          <div class="tg-modewrap"><label class="fld">มุมมอง</label>
-            <div class="tg-modes" id="tgModes">
-              <button data-tg-mode="simple" class="active">ยอดรวม</button>
-              <button data-tg-mode="detail">แยก Target</button>
-            </div>
-          </div>
-        </div>
+        <div><div class="page-kicker">Group Overview</div><h2>ภาพรวมทั้งกลุ่ม · <span class="em" id="grpMonth">—</span></h2></div>
+        <div class="desc">แตะชื่อโรงแรมในตารางเพื่อดูรายละเอียดของตึกนั้น</div>
       </div>
-      <div class="tg-note" id="tgCoverage"></div>
+      <div class="tg-summary" id="grpTiles"></div>
+      <div style="overflow-x:auto;margin-top:18px"><table class="grp-tbl" id="grpTable">
+        <thead>
+          <tr><th rowspan="2">โรงแรม</th><th colspan="4" class="num grp-sec">ยอดขายเดือนนี้</th>
+              <th colspan="3" class="num grp-sec">Occupancy ล่วงหน้า</th><th rowspan="2">สถานะ</th></tr>
+          <tr><th class="num">เป้า</th><th class="num">ทำได้</th><th class="num">เทียบแผน</th><th class="num">คาดสิ้นเดือน</th>
+              <th class="num">พรุ่งนี้</th><th class="num">7 วัน</th><th class="num">30 วัน</th></tr>
+        </thead><tbody></tbody></table></div>
+      <div class="tg-note" id="grpNote" style="margin-top:16px"></div>
+    </div>
+
+    <!-- แนวโน้มล่วงหน้า · ตัวเลขที่ใช้ตัดสินใจปล่อยโปร -->
+    <div class="card scope-only" id="cardOcc">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Forward Occupancy · ตัวเลขล่วงหน้าจากรายงาน PMS</div>
+          <h2>ห้องล่วงหน้า &amp; สัญญาณโปรโมชั่น</h2></div>
+        <button class="btn sm mgr-only edit-only" id="occPasteBtn">📋 วางข้อมูลจากรายงาน</button>
+      </div>
+      <div class="tg-note" id="occNote"></div>
+      <div id="occBoard"></div>
+    </div>
+
+    <!-- ตัวเลขหลักของเดือน -->
+    <div class="card exec-lead group-only">
       <div class="tg-summary" id="tgSummary"></div>
+      <div class="tg-note" id="tgCoverage"></div>
     </div>
 
-    <div class="card">
+    <!-- รายตึก -->
+    <div class="card scope-only">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Pacing รายโรงแรม</div><h2>ถึงวันนี้ตึกไหนตามเป้า</h2></div>
-        <div class="desc">“ควรได้ถึงวันนี้” = เป้าเดือน × (จำนวนวันที่มีข้อมูลจริง ÷ วันในเดือน)</div>
+        <div><div class="page-kicker">Performance</div><h2 id="execListTitle">ผลงานรายโรงแรม</h2></div>
+        <div class="desc" id="execListDesc"></div>
       </div>
       <div id="tgHotelList"></div>
-      <div class="src">ยอดจริงดึงอัตโนมัติจากรายงานขายรายวัน (ตาราง daily_sales) · ตัวเลข “แยก Target” เป็นค่าที่กรอกเอง เพราะระบบขายยังไม่ได้แยกประเภทให้</div>
     </div>
 
-    <div class="card">
+    <!-- เดือนหน้า -->
+    <div class="card scope-only">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Forward Forecast · กรอกเอง แยกรายตึก</div>
-          <h2>คาดการณ์ล่วงหน้า · <span class="em" id="fcMonthLabel">—</span></h2></div>
-        <div class="tg-controls">
-          <div><label class="fld">ดูเดือน</label><select id="fcOffset">
-            <option value="1">เดือนถัดไป</option><option value="2">อีก 2 เดือน</option><option value="3">อีก 3 เดือน</option>
+        <div><div class="page-kicker">Forward Look</div>
+          <h2>เดือนหน้ามีอะไรอยู่ในมือแล้ว · <span class="em" id="fcMonthLabel">—</span></h2></div>
+        <div class="exec-bar-r">
+          <div class="ctl"><label class="fld">มองไปข้างหน้า</label><select id="fcOffset">
+            <option value="1">1 เดือน</option><option value="2">2 เดือน</option><option value="3">3 เดือน</option>
           </select></div>
-          <button class="btn sm mgr-only" id="fcAddBtn">➕ เพิ่มรายการ</button>
+          <button class="btn sm mgr-only edit-only" id="fcAddBtn">➕ เพิ่มรายการ</button>
         </div>
       </div>
-      <div class="tg-note">กรอกรายได้ที่<b>รู้ล่วงหน้าแล้ว</b>ทีละรายการ เช่น “บริษัท A พักประจำ ฿200,000/เดือน” หรือ “งานสัมมนา ฿200,000” · ติ๊ก “ประจำทุกเดือน” ให้ยกไปเดือนถัดไปเองไม่ต้องกรอกซ้ำ</div>
+      <div class="viz-legend" id="fcLegend"></div>
       <div id="fcHotels"></div>
     </div>
 
+    <!-- ภาคผนวก -->
+    <details class="card exec-appendix">
+      <summary>📎 ตัวเลขละเอียดและบันทึกประจำวัน <span class="sm-note">(เปิดเมื่อต้องเจาะลึก)</span></summary>
+      <div class="exec-appendix-body">
+        <div class="exec-hero">
+          <div class="exec-main">
+            <div class="exec-eyebrow">Owner &amp; Executive Briefing</div>
+            <h1>ภาพรวมผลประกอบการ<br><span id="dashHotelName">—</span></h1>
+            <div class="exec-meta">
+              <span class="pill" id="execDate">—</span>
+              <span class="pill">รอบรายงานประจำวัน</span>
+              <span class="pill" id="execDataLabel">กำลังตรวจสอบข้อมูล</span>
+            </div>
+          </div>
+          <aside class="exec-side">
+            <div class="exec-eyebrow">Management Attention</div>
+            <h3>ประเด็นที่ควรพิจารณา</h3>
+            <div class="decision-list" id="decisionList"></div>
+          </aside>
+        </div>
     <div class="card">
       <div class="exec-section-title">
         <div><div class="page-kicker">Performance Snapshot</div><h2>ตัวชี้วัดสำคัญวันนี้</h2></div>
@@ -601,6 +771,8 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
       <div class="hr"></div>
       <div id="reportContent"></div>
     </div>
+      </div>
+    </details>
   </section>
 
   <section class="view" id="view-customer">
@@ -973,11 +1145,11 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], salesTargets: [], pipeline: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
+let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], salesTargets: [], pipeline: [], otb: [], occFc: [], occOut: [], pmsStats: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
 let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
               range: "month", showHidden: false, connectors: {}, marketFilter: "all", eventType: "all",
               tgYear: new Date().getFullYear(), tgMonth: new Date().getMonth() + 1, tgMode: "simple",
-              fcOffset: 1, pipeFilter: "all", inYear: new Date().getFullYear(), inMonth: new Date().getMonth() + 1 };
+              fcOffset: 1, pipeFilter: "all", execScope: "all", present: false, inYear: new Date().getFullYear(), inMonth: new Date().getMonth() + 1 };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
 
 const MARKET_SOURCES = {
@@ -1175,7 +1347,7 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks, salesTargets, pipeline] = await Promise.all([
+  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks, salesTargets, pipeline, otb, occFc, occOut, pmsStats] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
@@ -1190,6 +1362,10 @@ async function loadAll() {
     SB.from("competitor_benchmark_snapshots").select("*").order("observed_at", { ascending: false }).limit(200),
     SB.rpc("sales_target_status", { p_token: SESSION.token }),
     SB.rpc("revenue_pipeline_status", { p_token: SESSION.token }),
+    SB.rpc("otb_status", { p_token: SESSION.token }),
+    SB.rpc("occ_forecast_status", { p_token: SESSION.token }),
+    SB.rpc("occ_outlook_status", { p_token: SESSION.token }),
+    SB.rpc("pms_period_status", { p_token: SESSION.token }),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -1205,6 +1381,10 @@ async function loadAll() {
   DATA.competitorBenchmarks = competitorBenchmarks.data || [];
   DATA.salesTargets = Array.isArray(salesTargets.data) ? salesTargets.data : [];
   DATA.pipeline = Array.isArray(pipeline.data) ? pipeline.data : [];
+  DATA.otb = Array.isArray(otb.data) ? otb.data : [];
+  DATA.occFc = Array.isArray(occFc.data) ? occFc.data : [];
+  DATA.occOut = Array.isArray(occOut.data) ? occOut.data : [];
+  DATA.pmsStats = Array.isArray(pmsStats.data) ? pmsStats.data : [];
   DATA.reviewWorkflow = (Array.isArray(reviewWorkflow.data) ? reviewWorkflow.data : []).reduce((out, row) => {
     out[`${row.hotel_key}:${row.issue_key}`] = { status: row.status, updatedAt: row.updated_at, owner: row.owner_team || "" };
     return out;
@@ -1236,7 +1416,9 @@ function initUI() {
     b.classList.add("active");
     $$(".view").forEach(v => v.classList.remove("active"));
     $("#view-" + b.dataset.tab).classList.add("active");
+    syncHotelBar(b.dataset.tab);
   });
+  syncHotelBar("target");
   $("#occSlider").oninput = e => { STATE.occ = +e.target.value; renderPricing(); };
   $("#refreshComp").onclick = async () => { await loadAll(); renderComp(); toast("อัปเดตราคาวันนี้แล้ว"); };
   $("#saveConnector").onclick = saveConnectorRequest;
@@ -1280,6 +1462,12 @@ function initUI() {
     $$("#tgModes button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); STATE.tgMode = b.dataset.tgMode; renderTargets();
   });
+  $("#presentBtn").onclick = () => {
+    STATE.present = !STATE.present;
+    document.body.classList.toggle("present", STATE.present);
+    $("#presentBtn").textContent = STATE.present ? "✕ ออกจากโหมดนำเสนอ" : "🖥 โหมดนำเสนอ";
+    if (STATE.present) toast("โหมดนำเสนอ · กดปุ่มเดิมเพื่อออก");
+  };
   $("#fcOffset").onchange = e => { STATE.fcOffset = +e.target.value; renderForecast(); };
   $("#fcAddBtn").onclick = () => openPipelineModal(null);
   $("#pipeAddBtn").onclick = () => openPipelineModal(null);
@@ -1292,6 +1480,7 @@ function initUI() {
   $("#inMonth").onchange = e => { STATE.inMonth = +e.target.value; renderInputView(); };
   $("#inYear").onchange = e => { STATE.inYear = +e.target.value; renderInputView(); };
   $("#inSaveTargets").onclick = saveAllTargets;
+  $("#occPasteBtn").onclick = () => openOccPasteModal();
   $("#helpBtn").onclick = openHelp;
   // admin
   $("#addUserBtn").onclick = () => openUserModal(null);
@@ -1299,8 +1488,15 @@ function initUI() {
   syncAll();
 }
 
+/* หน้าแรกใช้ช่อง "ดูข้อมูลของ" เลือกตึกเอง จึงไม่ต้องมีแถบการ์ดโรงแรมซ้ำ */
+function syncHotelBar(tab) {
+  const bar = document.querySelector(".hotelbar");
+  if (bar) bar.style.display = (tab === "target" || tab === "customer" || tab === "input") ? "none" : "";
+}
+
 function syncAll() {
-  renderTargets(); renderForecast(); renderPipeline(); renderInputView();
+  renderScopeBar(); renderGroupOverview(); renderOccBoard(); renderTargets(); renderForecast(); renderPipeline(); renderInputView();
+  setScope(STATE.execScope);
   renderHotelCards(); renderDash(); renderPricing(); renderRules();
   renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderReviews(); renderReport();
   if (isOwner()) { renderUsers(); renderHotelAdmin(); }
@@ -1351,114 +1547,133 @@ function tgCompute(h) {
   return { row, act, daysInMonth, target, paceRatio, paceTarget, forecast, pctTarget, pctPace, flag };
 }
 
+/* ---------- ตัวช่วยกราฟ (จานสีผ่านเครื่องตรวจ CVD แล้ว) ---------- */
+const VIZ = { otb: "#3987e5", pipe: "#d95926", gap: "#2c3f52" };
+const execHotels = () => STATE.execScope === "all" ? DATA.hotels : DATA.hotels.filter(h => h.key === STATE.execScope);
+
+/* เส้นแนวโน้มรายได้รายวัน · ซีรีส์เดียว จึงไม่ต้องมี legend */
+/* กราฟแท่งรายได้รายวัน · ซีรีส์เดียวจึงไม่ต้องมี legend · ตัวเลขติดบนแท่งทุกแท่ง
+   เส้นประ = เป้าเฉลี่ยต่อวัน ทำให้เห็นทันทีว่าวันไหนต่ำกว่าที่ควรได้ */
+function sparkline(h, c, days = 7) {
+  const rows = (h.daily_sales || []).slice().sort((a, b) => a.date < b.date ? -1 : 1).slice(-days);
+  if (rows.length < 2) return "";
+  const vals = rows.map(r => +r.revenue || 0);
+  const perDay = c && c.target ? c.target / c.daysInMonth : 0;
+  const mx = Math.max(...vals, perDay) || 1;          /* แกนเริ่มที่ 0 เสมอ ไม่ตัดฐาน */
+  const dow = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+  const bars = rows.map((r, i) => {
+    const d = new Date(r.date + "T00:00:00");
+    const hPct = Math.max(3, vals[i] / mx * 100);
+    const under = perDay && vals[i] < perDay;
+    return `<div class="bcol" title="${r.date} · ${money(vals[i])}${perDay ? ` · เป้าวันละ ${money(perDay)}` : ""}">
+      <div class="btrack"><div class="bfill${under ? " under" : ""}" style="height:${hPct.toFixed(1)}%"></div>
+        <span class="bval${under ? " under" : ""}" style="bottom:calc(${hPct.toFixed(1)}% + 4px)">${money(vals[i])}</span></div>
+      <div class="blab">${dow[d.getDay()]} ${d.getDate()}</div>
+    </div>`;
+  }).join("");
+  const refPct = perDay ? Math.min(100, perDay / mx * 100) : 0;
+  const ref = perDay
+    ? `<div class="bref" style="bottom:calc(var(--lab) + var(--trk) * ${(refPct / 100).toFixed(4)})"></div>` : "";
+  return `<div class="spark-wrap">
+    <div class="spark-cap"><span>รายได้รายวัน ${rows.length} วันล่าสุด${perDay ? ` · <i class="refkey"></i> เส้นประ = เป้าเฉลี่ยวันละ <b>${money(perDay)}</b>` : ""}</span><span>สูงสุด ${money(Math.max(...vals))}</span></div>
+    <div class="bchart-wrap"><div class="bchart" role="img"
+      aria-label="รายได้รายวัน ${rows.length} วันล่าสุดของ ${esc(h.name)}${perDay ? ` เทียบเป้าเฉลี่ยวันละ ${money(perDay)}` : ""}">${bars}</div>${ref}</div>
+  </div>`;
+}
+
 function renderTargets() {
   const list = $("#tgHotelList"); if (!list) return;
   const monthLabel = `${TG_MONTH_TH[STATE.tgMonth - 1]} ${STATE.tgYear + 543}`;
-  const stats = DATA.hotels.map(h => ({ h, c: tgCompute(h) }));
-  const withData = stats.filter(s => s.c.act.days > 0);
+  const hotels = execHotels();
+  const stats = hotels.map(h => ({ h, c: tgCompute(h) }));
   const noTarget = stats.filter(s => !s.c.target).map(s => s.h.name);
-
-  /* --- แถบบอกความครบถ้วนของข้อมูล --- */
   const daysInMonth = new Date(STATE.tgYear, STATE.tgMonth, 0).getDate();
   const maxDays = Math.max(0, ...stats.map(s => s.c.act.days));
   const lastDate = stats.map(s => s.c.act.lastDate).filter(Boolean).sort().pop();
-  const parts = [];
-  if (maxDays === 0) parts.push(`<b>ยังไม่มียอดขายจริงของ${monthLabel}</b> ในระบบ`);
-  else parts.push(`<b>${monthLabel}</b> · มียอดขายจริงแล้ว <b>${maxDays} จาก ${daysInMonth} วัน</b>${lastDate ? ` (ถึง ${lastDate})` : ""} — ตัวเลขทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น`);
-  if (noTarget.length) parts.push(`ยังไม่ได้ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> — <b>ไม่นับรวมในสรุปทั้งกลุ่ม</b> เพื่อไม่ให้ % เพี้ยน`);
-  $("#tgCoverage").innerHTML = parts.join(" · ");
 
-  /* --- สรุปทั้งกลุ่ม: นับเฉพาะตึกที่ตั้งเป้าแล้ว เพื่อให้เป้ากับยอดจริงเทียบกันได้จริง --- */
+  /* ---- สรุปรวมเฉพาะตึกที่ตั้งเป้าแล้ว ---- */
   const scoped = stats.filter(x => x.c.target > 0);
   const gTarget = scoped.reduce((s, x) => s + x.c.target, 0);
   const gActual = scoped.reduce((s, x) => s + x.c.act.revenue, 0);
   const gPace = scoped.reduce((s, x) => s + x.c.paceTarget, 0);
   const gForecast = scoped.reduce((s, x) => s + x.c.forecast, 0);
-  const gapPace = gActual - gPace;
-  const gapEnd = gForecast - gTarget;
+  const gapPace = gActual - gPace, gapEnd = gForecast - gTarget;
   const pctTarget = gTarget ? gActual / gTarget * 100 : null;
-  const sums = [
-    { t: "เป้าทั้งกลุ่ม", v: money(gTarget), d: gTarget ? `นับ ${scoped.length} จาก ${stats.length} ตึกที่ตั้งเป้าแล้ว` : "ยังไม่ได้ตั้งเป้าเดือนนี้" },
-    { t: "ทำได้แล้ว", v: money(gActual), d: pctTarget == null ? "รอตั้งเป้าก่อน" : `${pctTarget.toFixed(1)}% ของเป้าทั้งเดือน` },
-    { t: "ควรได้ถึงวันนี้", v: money(gPace), d: `เป้า × ${maxDays}/${daysInMonth} วัน` },
-    { t: "เทียบ Pace", v: (gapPace >= 0 ? "+" : "−") + money(Math.abs(gapPace)), d: gapPace >= 0 ? "เร็วกว่าที่ควรเป็น" : "ช้ากว่าที่ควรเป็น", cls: gTarget ? (gapPace >= 0 ? "up" : "down") : "" },
-    { t: "คาดการณ์สิ้นเดือน", v: money(gForecast), d: !gTarget ? "ยอดเฉลี่ยต่อวันคงเดิม" : (gapEnd >= 0 ? "เกินเป้า " : "ต่ำกว่าเป้า ") + money(Math.abs(gapEnd)), cls: gTarget ? (gapEnd >= 0 ? "up" : "down") : "" },
-  ];
-  $("#tgSummary").innerHTML = sums.map(s => `<div class="tg-sum ${s.cls || ""}"><div class="t">${s.t}</div><div class="v">${s.v}</div><div class="d">${s.d}</div></div>`).join("");
 
-  /* --- รายโรงแรม --- */
-  if (!DATA.hotels.length) { list.innerHTML = `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`; return; }
-  list.innerHTML = stats.map(({ h, c }) => {
+  const scopeName = STATE.execScope === "all" ? "ทั้งกลุ่ม" : (hotelByKey(STATE.execScope)?.name || "");
+
+  /* ---- แถบบอกความครบถ้วนของข้อมูล ---- */
+  const parts = [];
+  if (!maxDays) parts.push(`<b>ยังไม่มียอดขายจริงของ${monthLabel}</b>ในระบบ`);
+  else parts.push(`ยอดจริงถึง <b>${lastDate}</b> (${maxDays}/${daysInMonth} วัน) — ทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น ไม่ใช่วันปฏิทิน`);
+  if (noTarget.length) parts.push(`ยังไม่ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> — ไม่นับรวมในสรุป เพื่อไม่ให้ % เพี้ยน`);
+  $("#tgCoverage").innerHTML = parts.join(" · ");
+
+  /* ---- 4 ตัวเลขหลัก ---- */
+  const sums = [
+    { t: "เป้า" + (STATE.execScope === "all" ? "ทั้งกลุ่ม" : ""), v: money(gTarget), d: gTarget ? `นับ ${scoped.length} จาก ${stats.length} ตึกที่ตั้งเป้าแล้ว` : "ยังไม่ได้ตั้งเป้า" },
+    { t: "ทำได้แล้ว", v: money(gActual), d: pctTarget == null ? "รอตั้งเป้าก่อน" : `${pctTarget.toFixed(1)}% ของเป้าทั้งเดือน` },
+    { t: "เทียบแผน ณ วันนี้", v: (gTarget ? (gapPace >= 0 ? "+" : "−") + money(Math.abs(gapPace)) : "—"), d: !gTarget ? "" : gapPace >= 0 ? "🟢 เร็วกว่าแผน" : "🔴 ช้ากว่าแผน", cls: gTarget ? (gapPace >= 0 ? "up" : "down") : "" },
+    { t: "คาดการณ์สิ้นเดือน", v: money(gForecast), d: !gTarget ? "ยอดเฉลี่ยต่อวันคงเดิม" : (gapEnd >= 0 ? "🟢 เกินเป้า " : "🔴 ต่ำกว่าเป้า ") + money(Math.abs(gapEnd)), cls: gTarget ? (gapEnd >= 0 ? "up" : "down") : "" },
+  ];
+  $("#tgSummary").innerHTML = sums.map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
+
+  /* ---- รายตึก · เรียงตึกที่ห่างเป้ามากสุดขึ้นก่อน ---- */
+  $("#execListTitle").textContent = STATE.execScope === "all" ? "ผลงานรายโรงแรม" : `ยอดขายเดือนนี้ · ${scopeName}`;
+  const dsc = $("#execListDesc");
+  if (dsc) dsc.textContent = STATE.execScope === "all" ? "เรียงจากตึกที่ห่างเป้ามากที่สุดขึ้นก่อน" : "";
+  if (!hotels.length) { list.innerHTML = `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`; return; }
+  const ordered = stats.slice().sort((a, b) => (a.c.pctPace ?? 1e9) - (b.c.pctPace ?? 1e9));
+  list.innerHTML = ordered.map(({ h, c }) => {
     const flagText = { ok: "🟢 ตามเป้า", warn: "🟡 ต่ำกว่าเป้าเล็กน้อย", bad: "🔴 ต่ำกว่าเป้า", none: "⚪ ยังไม่ตั้งเป้า" }[c.flag];
     const barPct = c.target ? Math.min(100, c.act.revenue / c.target * 100) : 0;
     const pacePct = Math.min(100, c.paceRatio * 100);
-    const gap = c.act.revenue - c.paceTarget;
-    const endGap = c.forecast - c.target;
-    const editable = isManager();
-    const body = c.target === 0 && c.act.days === 0
+    const gap = c.act.revenue - c.paceTarget, endGap = c.forecast - c.target;
+    const body = (c.target === 0 && c.act.days === 0)
       ? `<div class="tg-empty" style="margin-top:12px">ยังไม่มีทั้งเป้าและยอดจริงของเดือนนี้</div>`
       : `
-      <div class="tg-track">
+      <div class="bul" title="ทำได้ ${money(c.act.revenue)} จากเป้า ${c.target ? money(c.target) : "—"}">
         <i class="${c.flag === "none" ? "warn" : c.flag}" style="width:${barPct.toFixed(1)}%"></i>
-        ${c.target ? `<span class="tg-pace" style="left:${pacePct.toFixed(1)}%" data-l="ควรได้ถึงวันนี้"></span>` : ""}
+        ${c.target ? `<span class="ref" style="left:${pacePct.toFixed(1)}%"><b>ควรได้ถึงวันนี้</b></span>` : ""}
+        ${c.target && barPct > 22 ? `<span class="inbar">${c.pctTarget.toFixed(0)}% ของเป้าเดือน</span>` : ""}
       </div>
       <div class="tg-figs">
         <div>เป้าเดือนนี้<b>${c.target ? money(c.target) : "—"}</b></div>
-        <div>ทำได้แล้ว<b>${money(c.act.revenue)}</b></div>
-        <div>% ของเป้า<b>${c.pctTarget == null ? "—" : c.pctTarget.toFixed(1) + "%"}</b></div>
+        <div>ทำได้แล้ว<b>${money(c.act.revenue)}</b><span class="fig-sub">${c.act.days} วัน</span></div>
         <div>ควรได้ถึงวันนี้<b>${c.target ? money(c.paceTarget) : "—"}</b></div>
-        <div>เทียบ Pace<b class="${!c.target ? "" : gap >= 0 ? "up" : "down"}">${c.target ? (gap >= 0 ? "+" : "−") + money(Math.abs(gap)) : "—"}</b></div>
-        <div>คาดการณ์สิ้นเดือน<b class="${!c.target ? "" : endGap >= 0 ? "up" : "down"}">${c.act.days ? money(c.forecast) : "—"}</b></div>
+        <div>เทียบแผน<b class="${!c.target ? "" : gap >= 0 ? "up" : "down"}">${c.target ? (gap >= 0 ? "+" : "−") + money(Math.abs(gap)) : "—"}</b></div>
+        <div>คาดการณ์สิ้นเดือน<b class="${!c.target ? "" : endGap >= 0 ? "up" : "down"}">${c.act.days ? money(c.forecast) : "—"}</b>${c.target ? `<span class="fig-sub">${endGap >= 0 ? "เกินเป้า" : "ขาด"} ${money(Math.abs(endGap))}</span>` : ""}</div>
       </div>
+      ${tgIssue(h, c)}
+      ${sparkline(h, c)}
       ${STATE.tgMode === "detail" ? tgBreakdownHtml(h, c) : ""}`;
     return `<div class="tg-hotel">
       <div class="tg-h-top">
-        <div>
-          <div class="tg-h-name">${esc(h.name)}</div>
-          <div class="tg-h-sub">${esc(h.tier || "")} · ยอดจริง ${c.act.days}/${c.daysInMonth} วัน${c.row.updated_by ? ` · เป้าตั้งโดย ${esc(c.row.updated_by)}` : ""}</div>
-        </div>
+        <div>${STATE.execScope === "all" ? `<div class="tg-h-name">${esc(h.name)}</div>` : ""}
+          <div class="tg-h-sub">${esc(h.tier || "")}${c.row.updated_by ? ` · เป้าตั้งโดย ${esc(c.row.updated_by)}` : ""}</div></div>
         <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
           <span class="tg-flag ${c.flag}">${flagText}</span>
-          ${editable ? `<button class="btn ghost sm" data-tg-edit="${esc(h.key)}">${c.target ? "แก้เป้า" : "ตั้งเป้า"}</button>` : ""}
+          ${isManager() ? `<button class="btn ghost sm edit-only" data-tg-edit="${esc(h.key)}">${c.target ? "แก้เป้า" : "ตั้งเป้า"}</button>` : ""}
         </div>
       </div>
       ${body}
     </div>`;
   }).join("");
-
   list.querySelectorAll("[data-tg-edit]").forEach(b => b.onclick = () => openTargetModal(b.dataset.tgEdit));
 }
 
-function tgBreakdownHtml(h, c) {
-  const lines = tgLines(h);
-  const rows = lines.map((l, i) => {
-    const t = tgNum(c.row[l.t]), a = tgNum(c.row[l.a]);
-    const pct = t ? (a / t * 100).toFixed(1) + "%" : "—";
-    const diff = a - t;
-    return `<tr>
-      <td>${TG_NUM[i]} ${l.label}${l.hint ? ` <span style="font-weight:400;color:var(--muted);font-size:11px">· ${l.hint}</span>` : ""}</td>
-      <td>${t ? money(t) : "—"}</td><td>${a ? money(a) : "—"}</td><td>${pct}</td>
-      <td style="color:${!t ? "var(--muted)" : diff >= 0 ? "#7de0a8" : "#ff9b9b"}">${t ? (diff >= 0 ? "+" : "−") + money(Math.abs(diff)) : "—"}</td>
-    </tr>`;
-  }).join("");
-  const sumT = lines.reduce((s, l) => s + tgNum(c.row[l.t]), 0);
-  const sumA = lines.reduce((s, l) => s + tgNum(c.row[l.a]), 0);
-  return `<div class="tg-break">
-    <table>
-      <thead><tr><th>Target</th><th>เป้า</th><th>ทำได้</th><th>%</th><th>ส่วนต่าง</th></tr></thead>
-      <tbody>${rows}
-        <tr class="sum"><td>รวม ${lines.length} Target</td><td>${money(sumT)}</td><td>${money(sumA)}</td>
-          <td>${sumT ? (sumA / sumT * 100).toFixed(1) + "%" : "—"}</td>
-          <td>${sumT ? ((sumA - sumT) >= 0 ? "+" : "−") + money(Math.abs(sumA - sumT)) : "—"}</td></tr>
-      </tbody>
-    </table>
-    <div style="font-size:11px;color:var(--muted);margin-top:9px;line-height:1.6">
-      ${TG_FUNCTION_HOTELS.includes(h.key) ? `ตึกนี้ใช้ ${lines.length} Target (มีห้องประชุมและรับงานจัดเลี้ยง)` : `ตึกนี้ใช้ ${lines.length} Target — ไม่มีห้องประชุมและไม่รับงานจัดเลี้ยง จึงไม่มี Function/Banquet`}
-      · New Account Revenue นับเป็นเลขแยก ไม่ได้หักออกจากยอดห้อง
-      · ตัวเลขชุดนี้กรอกเอง ไม่ได้ดึงจาก PMS
-    </div>
-  </div>`;
+/* ประเด็นหนึ่งบรรทัดสำหรับคุยในที่ประชุม — พูดจากตัวเลขเท่านั้น ไม่เดาสาเหตุ */
+function tgIssue(h, c) {
+  if (!c.target) return `<div class="issue">ยังไม่ได้ตั้งเป้าเดือนนี้ จึงยังประเมินผลงานไม่ได้ — <b>ตั้งเป้าก่อน</b></div>`;
+  if (!c.act.days) return `<div class="issue warn">ยังไม่มียอดขายจริงเข้าระบบ — ตรวจการรับรายงานอีเมลที่แท็บตั้งค่า</div>`;
+  const gap = c.act.revenue - c.paceTarget;
+  const perDayNeed = (c.target - c.act.revenue) / Math.max(1, c.daysInMonth - c.act.days);
+  const perDayNow = c.act.revenue / c.act.days;
+  if (gap >= 0) return `<div class="issue ok">เร็วกว่าแผน <b>${money(gap)}</b> · ที่เหลืออีก ${c.daysInMonth - c.act.days} วัน ต้องทำวันละ <b>${money(Math.max(0, perDayNeed))}</b> จึงจะถึงเป้า (ตอนนี้ทำได้เฉลี่ยวันละ ${money(perDayNow)})</div>`;
+  const needUp = perDayNow ? (perDayNeed / perDayNow - 1) * 100 : 0;
+  return `<div class="issue ${c.flag}">ช้ากว่าแผน <b>${money(-gap)}</b> · เหลืออีก ${c.daysInMonth - c.act.days} วัน ต้องทำวันละ <b>${money(Math.max(0, perDayNeed))}</b> — สูงกว่าที่ทำได้เฉลี่ยตอนนี้ <b>${needUp > 0 ? needUp.toFixed(0) + "%" : "—"}</b></div>`;
 }
+
 
 function openTargetModal(key) {
   const h = hotelByKey(key); if (!h || !isManager()) return;
@@ -1501,6 +1716,487 @@ function openTargetModal(key) {
   hint();
 }
 
+
+
+/* ================= หน้ารวมทั้งกลุ่ม + แถบเลือกตึก ================= */
+function renderScopeBar() {
+  const bar = $("#scopeBar"); if (!bar) return;
+  const items = [{ key: "all", label: "🏢 ทั้งกลุ่ม", flag: null }]
+    .concat(DATA.hotels.map(h => ({ key: h.key, label: h.name.replace(/^Plaai\s*/i, ""), flag: tgCompute(h).flag })));
+  bar.innerHTML = items.map(it => `<button data-scope="${esc(it.key)}" class="${STATE.execScope === it.key ? "active" : ""}">
+    ${it.flag ? `<span class="dotf ${it.flag}"></span>` : ""}${esc(it.label)}</button>`).join("");
+  bar.querySelectorAll("[data-scope]").forEach(b => b.onclick = () => setScope(b.dataset.scope));
+}
+
+function setScope(key) {
+  STATE.execScope = key;
+  if (key !== "all" && hotelByKey(key)) { STATE.hotel = key; renderHotelCards(); }
+  const group = key === "all";
+  $("#groupOverview").style.display = group ? "" : "none";
+  $$(".scope-only").forEach(el => el.style.display = group ? "none" : "");
+  $$(".group-only").forEach(el => el.style.display = "none");   /* ไทล์รวมอยู่ในหน้ารวมอยู่แล้ว */
+  renderScopeBar();
+  if (group) renderGroupOverview(); else { renderOccBoard(); renderTargets(); renderForecast(); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderGroupOverview() {
+  const tb = $("#grpTable tbody"); if (!tb) return;
+  $("#grpMonth").textContent = `${TG_MONTH_TH[STATE.tgMonth - 1]} ${STATE.tgYear + 543}`;
+
+  const stats = DATA.hotels.map(h => ({ h, c: tgCompute(h) }));
+  const scoped = stats.filter(x => x.c.target > 0);
+  const gT = scoped.reduce((s, x) => s + x.c.target, 0);
+  const gA = scoped.reduce((s, x) => s + x.c.act.revenue, 0);
+  const gP = scoped.reduce((s, x) => s + x.c.paceTarget, 0);
+  const gF = scoped.reduce((s, x) => s + x.c.forecast, 0);
+  const gapP = gA - gP, gapE = gF - gT;
+  const maxDays = Math.max(0, ...stats.map(s => s.c.act.days));
+  const dim = new Date(STATE.tgYear, STATE.tgMonth, 0).getDate();
+
+  $("#grpTiles").innerHTML = [
+    { t: "เป้าทั้งกลุ่ม", v: money(gT), d: `${scoped.length} จาก ${stats.length} ตึกที่ตั้งเป้า` },
+    { t: "ทำได้แล้ว", v: money(gA), d: gT ? `${(gA / gT * 100).toFixed(1)}% ของเป้า · ${maxDays}/${dim} วัน` : "—" },
+    { t: "เทียบแผน ณ วันนี้", v: gT ? (gapP >= 0 ? "+" : "−") + money(Math.abs(gapP)) : "—", d: !gT ? "" : gapP >= 0 ? "🟢 เร็วกว่าแผน" : "🔴 ช้ากว่าแผน", cls: gT ? (gapP >= 0 ? "up" : "down") : "" },
+    { t: "คาดการณ์สิ้นเดือน", v: money(gF), d: !gT ? "" : (gapE >= 0 ? "🟢 เกินเป้า " : "🔴 ต่ำกว่าเป้า ") + money(Math.abs(gapE)), cls: gT ? (gapE >= 0 ? "up" : "down") : "" },
+  ].map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
+
+  const occCell = (h, hzKey) => {
+    const o = outRow(h.key, hzKey);
+    if (!o || o.occ_now == null) return `<td><span class="mut">—</span></td>`;
+    const now = +o.occ_now, ly = o.occ_last_year == null ? null : +o.occ_last_year;
+    const gap = ly == null ? null : now - ly;
+    return `<td><span class="grp-occ ${gap != null && gap <= OCC_GAP_BAD ? "low" : ""}">${now.toFixed(1)}%</span>
+      ${ly != null ? `<span class="sub">ปีก่อน ${ly.toFixed(1)}% · ${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(0)} จุด</span>` : ""}</td>`;
+  };
+
+  tb.innerHTML = stats.sort((a, b) => (a.c.pctPace ?? 1e9) - (b.c.pctPace ?? 1e9)).map(({ h, c }) => {
+    const flagText = { ok: "🟢 ตามเป้า", warn: "🟡 ต่ำกว่าเล็กน้อย", bad: "🔴 ต่ำกว่าเป้า", none: "⚪ ยังไม่ตั้งเป้า" }[c.flag];
+    const gap = c.act.revenue - c.paceTarget, endGap = c.forecast - c.target;
+    const barPct = c.target ? Math.min(100, c.act.revenue / c.target * 100) : 0;
+    return `<tr data-go="${esc(h.key)}">
+      <td><div class="grp-name">${esc(h.name)}</div><div class="grp-sub">${esc(h.tier || "")}</div>
+        <div class="grp-mini"><i class="${c.flag}" style="width:${barPct.toFixed(1)}%"></i></div></td>
+      <td>${c.target ? money(c.target) : "—"}</td>
+      <td><b>${money(c.act.revenue)}</b>${c.pctTarget != null ? `<span class="sub">${c.pctTarget.toFixed(0)}% ของเป้า</span>` : ""}</td>
+      <td><b class="${!c.target ? "" : gap >= 0 ? "up" : "down"}">${c.target ? (gap >= 0 ? "+" : "−") + money(Math.abs(gap)) : "—"}</b></td>
+      <td><b>${c.act.days ? money(c.forecast) : "—"}</b>${c.target ? `<span class="sub">${endGap >= 0 ? "เกินเป้า" : "ขาด"} ${money(Math.abs(endGap))}</span>` : ""}</td>
+      ${occCell(h, "tomorrow")}${occCell(h, "next7")}${occCell(h, "next30")}
+      <td style="text-align:left"><span class="tg-flag ${c.flag}">${flagText}</span></td>
+    </tr>`;
+  }).join("");
+  tb.querySelectorAll("[data-go]").forEach(tr => tr.onclick = () => setScope(tr.dataset.go));
+
+  const noTarget = stats.filter(s => !s.c.target).map(s => s.h.name);
+  const lastDate = stats.map(s => s.c.act.lastDate).filter(Boolean).sort().pop();
+  const snap = DATA.occOut.map(o => o.snapshot_date).filter(Boolean).sort().pop();
+  $("#grpNote").innerHTML =
+    `ยอดขายจริงถึง <b>${lastDate || "—"}</b> · ตัวเลขห้องล่วงหน้าจากรายงาน PMS ณ <b>${snap || "—"}</b> · ทุกช่องคิดจากวันที่มีข้อมูลจริง ไม่ใช่วันปฏิทิน`
+    + (noTarget.length ? ` · ยังไม่ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> ไม่นับรวมในสรุป` : "");
+}
+
+/* ================= FORWARD OCCUPANCY & PROMOTION SIGNAL ================= */
+/* เกณฑ์สัญญาณ: เทียบ Occupancy ล่วงหน้ากับ "จุดเดียวกันของปีก่อน" ซึ่งเป็นวิธีมาตรฐาน
+   เพราะ Occ ล่วงหน้า 30 วันย่อมต่ำโดยธรรมชาติ เทียบกับเป้ารายเดือนตรง ๆ ไม่ได้ */
+const OCC_GAP_WARN = -2, OCC_GAP_BAD = -5;      /* หน่วย: จุด% */
+const HZ = [
+  { key: "tomorrow", label: "พรุ่งนี้",        days: 1 },
+  { key: "next7",    label: "7 วันข้างหน้า",   days: 7 },
+  { key: "next30",   label: "30 วันข้างหน้า",  days: 30 },
+];
+const occSignal = gap => gap == null ? { cls: "none", txt: "—" }
+  : gap >= 0 ? { cls: "ok", txt: "🟢 ดีกว่าปีก่อน" }
+  : gap > OCC_GAP_BAD ? { cls: "warn", txt: "🟡 ใกล้เคียงปีก่อน" }
+  : { cls: "bad", txt: "🔴 ตามหลังปีก่อน · ควรพิจารณาโปร" };
+
+const fcRows = key => DATA.occFc.filter(r => r.hotel_key === key)
+  .slice().sort((a, b) => a.stay_date < b.stay_date ? -1 : 1);
+const outRow = (key, hz) => DATA.occOut.find(o => o.hotel_key === key && o.horizon === hz);
+
+const perStat = (key, period) => DATA.pmsStats.find(x => x.hotel_key === key && x.period === period);
+const pctTxt = v => v == null ? "—" : (+v).toFixed(2) + "%";
+const gapTxt = (a, b, unit) => {
+  if (a == null || b == null) return `<span class="mut">—</span>`;
+  const d = a - b, up = d >= 0;
+  const val = unit === "%" ? `${Math.abs(d).toFixed(1)} จุด` : money(Math.abs(d));
+  return `<b class="${up ? "up" : "down"}">${up ? "+" : "−"}${val}</b>`;
+};
+
+function renderOccBoard() {
+  const wrap = $("#occBoard"); if (!wrap) return;
+  const hotels = execHotels();
+  const any = DATA.occFc.length || DATA.occOut.length || DATA.pmsStats.length;
+  $("#occNote").innerHTML = any
+    ? `ตัวเลขเข้าอัตโนมัติทุกวันจากรายงาน PMS · <b>สัญญาณโปร</b> = Occupancy ล่วงหน้าต่ำกว่าปีก่อนตั้งแต่ ${-OCC_GAP_BAD} จุดขึ้นไป`
+    : `<b>ยังไม่มีตัวเลขเข้ามา</b> — ตัวอ่านรายงานอัตโนมัติติดตั้งแล้ว รอเมล์รอบถัดไปของแต่ละตึก `
+      + `ถ้าอยากได้ตอนนี้เลย กด <b>“วางข้อมูลจากรายงาน”</b> แล้วคัดลอกตารางมาวางได้`;
+
+  wrap.innerHTML = hotels.map(h => {
+    const rows = fcRows(h.key);
+    const hasOut = HZ.some(z => outRow(h.key, z.key));
+    const mtd = perStat(h.key, "mtd"), ytd = perStat(h.key, "ytd");
+    if (!rows.length && !hasOut && !mtd) {
+      return `<div class="tg-hotel"><div class="tg-h-top">
+        <div><div class="tg-h-name">${esc(h.name)}</div><div class="tg-h-sub">ยังไม่มีตัวเลขจากรายงาน PMS</div></div>
+        ${canEditHotel(h.key) ? `<button class="btn ghost sm edit-only" data-occ-paste="${esc(h.key)}">📋 วางข้อมูล</button>` : ""}
+      </div></div>`;
+    }
+
+    /* ---- A. ยอดล่วงหน้า ---- */
+    let fwd = "";
+    if (hasOut) {
+      const first = HZ.map(z => outRow(h.key, z.key)).find(Boolean);
+      const rooms = h.rooms || null;
+      const hasLY = HZ.some(z => outRow(h.key, z.key)?.occ_last_year != null);
+      fwd = `<div class="occ-sec"><div class="occ-sec-t">🔭 ยอดจองล่วงหน้า${hasLY ? " · เทียบปีก่อน" : ""}</div>
+      <div style="overflow-x:auto"><table class="occ-tbl${hasLY ? "" : " narrow"}">
+        <thead><tr><th>ช่วง</th><th class="num">Occupancy ตอนนี้</th><th class="num">ห้องที่ยังว่าง</th>
+          ${hasLY ? `<th class="num">เดือนก่อน${first?.ref_prev_month ? `<span>${first.ref_prev_month}</span>` : ""}</th>
+          <th class="num">ปีก่อน${first?.ref_last_year ? `<span>${first.ref_last_year}</span>` : ""}</th>
+          <th class="num">ต่างจากปีก่อน</th><th>สัญญาณ</th>` : ""}</tr></thead>
+        <tbody>${HZ.map(z => {
+          const o = outRow(h.key, z.key); if (!o) return "";
+          const now = o.occ_now == null ? null : +o.occ_now;
+          const ly = o.occ_last_year == null ? null : +o.occ_last_year;
+          const gap = (now != null && ly != null) ? now - ly : null;
+          const sg = occSignal(gap);
+          const span = o.days_span || z.days;
+          const emptyRooms = (rooms && now != null) ? Math.round(rooms * span * (1 - now / 100)) : null;
+          return `<tr>
+            <td>${span === 1 ? "พรุ่งนี้" : `${span} วันข้างหน้า`}</td>
+            <td class="num"><b>${pctTxt(now)}</b></td>
+            <td class="num">${emptyRooms == null ? "—" : `${emptyRooms.toLocaleString("en-US")} ห้อง-คืน`}</td>
+            ${hasLY ? `<td class="num">${pctTxt(o.occ_prev_month)}</td><td class="num">${pctTxt(ly)}</td>
+            <td class="num">${gapTxt(now, ly, "%")}</td>
+            <td><span class="tg-flag ${sg.cls}">${sg.txt}</span></td>` : ""}</tr>`;
+        }).join("")}</tbody></table></div>
+        ${!hasLY ? `<div class="occ-hint">รายงานของตึกนี้ไม่มีคอลัมน์ปีก่อนสำหรับยอดล่วงหน้า จึงยังไม่มีสัญญาณเทียบปีก่อน — ใช้ตารางเทียบปีก่อนด้านล่าง (MTD/YTD) ประกอบแทน</div>` : ""}
+      </div>`;
+    }
+
+    /* ---- B. กราฟ Occ% รายวัน ---- */
+    let chart = "";
+    if (rows.length) {
+      const use = rows.slice(0, 10);
+      const dow = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+      const bars = use.map(r => {
+        const occ = r.occ_pct == null ? 0 : +r.occ_pct;
+        const d = new Date(r.stay_date + "T00:00:00");
+        const low = occ < 80;
+        return `<div class="bcol" title="${r.stay_date} · Occ ${occ.toFixed(2)}% · ว่าง ${r.rooms_avail ?? "—"} ห้อง">
+          <div class="btrack"><div class="bfill${low ? " under" : ""}" style="height:${Math.max(3, Math.min(100, occ)).toFixed(1)}%"></div>
+            <span class="bval${low ? " under" : ""}" style="bottom:calc(${Math.max(3, Math.min(100, occ)).toFixed(1)}% + 4px)">${occ.toFixed(0)}%</span></div>
+          <div class="blab">${dow[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}</div>
+          <div class="blab2">ว่าง ${r.rooms_avail ?? "—"}</div></div>`;
+      }).join("");
+      const emptyRooms = use.reduce((s, r) => s + (r.rooms_avail || 0), 0);
+      const lowDays = use.filter(r => (+r.occ_pct || 0) < 80).length;
+      chart = `<div class="occ-sec"><div class="occ-sec-t">📅 รายวัน ${use.length} วันข้างหน้า</div>
+        <div class="spark-cap"><span><i class="refkey"></i> เส้นประ = 80% (เกณฑ์ Occ เฉลี่ยขั้นต่ำของกลุ่ม)</span>
+          <span>ห้องว่างรวม <b>${emptyRooms} ห้อง-คืน</b> · ต่ำกว่า 80% <b>${lowDays} วัน</b></span></div>
+        <div class="bchart-wrap occ-wrap"><div class="bchart">${bars}</div>
+          <div class="bref" style="bottom:calc(var(--lab) + var(--trk) * 0.80)"></div></div></div>`;
+    }
+
+    /* ---- C. ผลจริงเทียบปีก่อน ---- */
+    let yoy = "";
+    if (mtd || ytd) {
+      /* คอลัมน์ปีก่อนของรายงานมีบางช่องเพี้ยน (เคยเจอ ADR ปีก่อน = ฿17)
+         จึงคำนวณ ADR เองจาก รายได้ห้อง ÷ ห้องที่ขายได้ และตัดค่าที่ขัดแย้งกันเองออก */
+      const adrOf = (r, ly) => {
+        if (!r) return null;
+        const rev = ly ? r.ly_room_revenue : r.room_revenue, occ = ly ? r.ly_rooms_occ : r.rooms_occ;
+        if (rev != null && occ) return +rev / +occ;
+        const raw = ly ? r.ly_adr : r.adr;
+        return (raw != null && +raw >= 100) ? +raw : null;      /* ADR ต่ำกว่า ฿100 = ตัวเลขเสีย */
+      };
+      const totalOf = (r, ly) => {
+        if (!r) return null;
+        const t = ly ? r.ly_total_revenue : r.total_revenue;
+        const rm = ly ? r.ly_room_revenue : r.room_revenue;
+        if (t == null) return null;
+        if (rm != null && +t < +rm) return null;                 /* รายได้รวม < รายได้ห้อง = ตัวเลขเสีย */
+        return +t;
+      };
+      let flagged = false;
+      const pick = (r, f, ly) => {
+        if (f === "adr") { const v = adrOf(r, ly); if (v == null && r && (ly ? r.ly_adr : r.adr) != null) flagged = true; return v; }
+        if (f === "total_revenue") { const v = totalOf(r, ly); if (v == null && r && (ly ? r.ly_total_revenue : r.total_revenue) != null) flagged = true; return v; }
+        return r ? (ly ? r["ly_" + f] : r[f]) : null;
+      };
+      const line = (label, f, unit) => {
+        const m = pick(mtd, f, false), mly = pick(mtd, f, true);
+        const y = pick(ytd, f, false), yly = pick(ytd, f, true);
+        const fmt = v => v == null ? "—" : unit === "%" ? pctTxt(v) : unit === "฿" ? money(v) : (+v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+        return `<tr><td>${label}</td>
+          <td class="num"><b>${fmt(m)}</b></td><td class="num">${fmt(mly)}</td><td class="num">${gapTxt(m == null ? null : +m, mly == null ? null : +mly, unit)}</td>
+          <td class="num"><b>${fmt(y)}</b></td><td class="num">${fmt(yly)}</td><td class="num">${gapTxt(y == null ? null : +y, yly == null ? null : +yly, unit)}</td></tr>`;
+      };
+      yoy = `<div class="occ-sec"><div class="occ-sec-t">📊 ผลจริงเทียบปีก่อน · จากรายงาน S030</div>
+      <div style="overflow-x:auto"><table class="occ-tbl yoy">
+        <thead><tr><th></th><th class="num" colspan="3">เดือนนี้ (MTD)</th><th class="num" colspan="3">ทั้งปี (YTD)</th></tr>
+          <tr><th></th><th class="num">ปีนี้</th><th class="num">ปีก่อน</th><th class="num">ต่าง</th>
+              <th class="num">ปีนี้</th><th class="num">ปีก่อน</th><th class="num">ต่าง</th></tr></thead>
+        <tbody>
+          ${line("Occupancy", "occ_pct", "%")}
+          ${line("รายได้ห้องพัก", "room_revenue", "฿")}
+          ${line("อาหาร &amp; เครื่องดื่ม", "fb_revenue", "฿")}
+          ${line("รายได้รวม", "total_revenue", "฿")}
+          ${line("ADR (รายได้ห้อง ÷ ห้องที่ขายได้)", "adr", "฿")}
+        </tbody></table></div>
+        ${flagged ? `<div class="occ-hint">⚠ บางช่องของคอลัมน์ปีก่อนในรายงานให้ค่าที่ขัดแย้งกันเอง (เช่น ADR ปีก่อนต่ำผิดปกติ หรือรายได้รวมน้อยกว่ารายได้ห้อง) — ช่องเหล่านั้นแสดงเป็น “—” แทนการโชว์เลขที่เชื่อไม่ได้ ส่วน Occupancy · รายได้ห้องพัก · อาหารและเครื่องดื่ม ตรวจแล้วสอดคล้องกัน ใช้ได้</div>` : ""}
+      </div>`;
+    }
+
+    const snap = mtd?.snapshot_date || rows[0]?.snapshot_date || HZ.map(z => outRow(h.key, z.key)).find(Boolean)?.snapshot_date;
+    return `<div class="tg-hotel">
+      <div class="tg-h-top">
+        <div>${STATE.execScope === "all" ? `<div class="tg-h-name">${esc(h.name)}</div>` : ""}
+          <div class="tg-h-sub">${snap ? `ข้อมูล ณ ${snap}` : "ยังไม่ทราบวันที่ข้อมูล"}</div></div>
+        ${canEditHotel(h.key) ? `<button class="btn ghost sm edit-only" data-occ-paste="${esc(h.key)}">📋 อัปเดต</button>` : ""}
+      </div>
+      ${fwd}${chart}${yoy}
+    </div>`;
+  }).join("") || `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`;
+
+  wrap.querySelectorAll("[data-occ-paste]").forEach(b => b.onclick = () => openOccPasteModal(b.dataset.occPaste));
+}
+
+/* ---------- อ่านตารางที่ copy มาจากรายงาน ---------- */
+/* รองรับ 3 แบบ: EasyFlow S010 (7 DAYS FORECAST), EasyFlow S030 (Manager Report),
+   HotelTime (ตาราง Occupancy ที่มีคอลัมน์ปีก่อน) — วางรวมกันได้ ระบบแยกเอง */
+const numsIn = t => (t.match(/\(?-?[\d,]+(?:\.\d+)?\)?/g) || [])
+  .map(x => { const neg = x.startsWith("("); const v = parseFloat(x.replace(/[(),]/g, "")); return isNaN(v) ? null : (neg ? -v : v); })
+  .filter(v => v !== null);
+
+/* ตัวอ่านชุดเดียวกับที่ใช้ในตัวรับอีเมลอัตโนมัติ — รองรับ EasyFlow S010/S030 และ HotelTime
+   (หน้านี้เป็นทางสำรอง ปกติข้อมูลเข้าเองจากอีเมลทุกวัน) */
+const S030_FIELDS = [
+  { re: /^Total\s+Rooms?\s+Avai\w*\s+for\s+Sale/i, f: "rooms_avail" },
+  { re: /^Rooms?\s+Occupied/i, f: "rooms_occ" },
+  { re: /^%\s*Rms?\s+Occupied/i, f: "occ_pct" },
+  { re: /^ROOM(\s+CHARGE)?\s+(?=[\d(])/i, f: "room_revenue" },
+  { re: /^(F\s*&\s*B|FOOD\s*&?\s*BEVERAGE)\b/i, f: "fb_revenue" },
+  { re: /^Tot[ae]l\s+Hotel\s+Revenue/i, f: "total_revenue" },
+  { re: /^Avg\.?\s*Rate\s*\/\s*Room/i, f: "adr" },
+  { re: /^Avg\.?\s*Length\s+of\s+Stay/i, f: "alos" },
+];
+
+
+
+function parseReport(text) {
+  const daily = [];
+  const per = { today: {}, mtd: {}, ytd: {} };
+  let gotPeriod = false;
+
+  // HotelTime แยกเป็น 3 ชุด: provisional (ยังไม่ยืนยัน) · confirmed · total — ใช้ total เป็นหลัก
+  const sec = { total: {}, confirmed: {}, provisional: {} };
+  let section = "total";
+  let refDates = [];
+  const refs = {};
+  let pending = null;
+  const put = (s, hz, span, v) => {
+    sec[s][hz] = {
+      horizon: hz, days_span: span, occ_now: v[0],
+      occ_prev_month: v[1] ?? null, occ_last_year: v[2] ?? null,
+    };
+    if (refDates.length === 3) refs[hz] = [...refDates];
+  };
+  const flushPending = () => {
+    if (pending && pending.vals.length) put(pending.section, pending.hz, pending.span, pending.vals);
+    pending = null;
+  };
+
+  for (const raw of text.split(/\r?\n/)) {
+    const t = raw.trim();
+    if (!t) continue;
+
+    // (1) แถวพยากรณ์รายวัน · วันที่อาจอยู่กลางบรรทัด เพราะรายงานพิมพ์ 2 ตารางเรียงกัน
+    const dm = t.match(/(\d{2})[\/-](\d{2})[\/-](\d{4})/);
+    if (dm) {
+      const n = numsIn(t.slice(dm.index + dm[0].length));
+      // Occ% = ตัวเลขทศนิยมตัวแรก · ห้องทั้งหมด = ตัวถัดจากที่ Occ% ซ้ำรอบสอง
+      // (บางแถวคอลัมน์ Occ เว้นว่าง ทำให้นับตามตำแหน่งตรง ๆ ไม่ได้)
+      const pi = n.findIndex((v) => !Number.isInteger(v) && v >= 0 && v <= 100);
+      if (pi >= 2) {
+        const occPct = n[pi];
+        const pj = n.indexOf(occPct, pi + 1);
+        const total = pj >= 0 && pj + 1 < n.length ? n[pj + 1] : null;
+        const occ = total != null ? Math.round(total * occPct / 100)
+          : (Number.isInteger(n[pi - 1]) ? n[pi - 1] : null);
+        const last = n[n.length - 1];
+        daily.push({
+          stay_date: `${dm[3]}-${dm[2]}-${dm[1]}`,
+          arrivals: Math.round(n[0]), departures: Math.round(n[1]),
+          rooms_occ: occ, occ_pct: occPct,
+          rooms_total: total != null ? Math.round(total) : null,
+          rooms_avail: Number.isInteger(last) ? last : null,
+        });
+      }
+      continue;
+    }
+
+    // (2) Occupancy ล่วงหน้า — S030 (ค่าอยู่บรรทัดเดียวกัน) และ HotelTime (ค่าอยู่บรรทัดถัดไป)
+    const sm = t.match(/occupancy\s*[-–—]\s*(provisional|confirmed|total)/i);
+    if (sm) { flushPending(); section = sm[1].toLowerCase(); refDates = []; continue; }
+    // หัวคอลัมน์ของ HotelTime เป็นวันที่ล้วน 3 บรรทัด: ตอนนี้ / เดือนก่อน / ปีก่อน
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) { if (refDates.length < 3) refDates.push(t); continue; }
+
+    let hz = null;
+    let span = null;
+    let after = "";
+    const tm = t.match(/(^|\s)(occupancy\s+)?tomorrow|พรุ่งนี้/i);
+    if (tm && !/^(arr|dep)/i.test(t)) {
+      hz = "tomorrow"; span = 1; after = t.slice(tm.index + tm[0].length);
+    } else {
+      const m = t.match(/next\s*(\d{1,2})\s*days?|(\d{1,2})\s*วัน/i);
+      if (m) {
+        const d = Number(m[1] || m[2]);
+        if (d <= 10) { hz = "next7"; span = d; } else { hz = "next30"; span = d; }
+        after = t.slice(m.index + m[0].length);
+      }
+    }
+    if (hz) {
+      flushPending();
+      const pcts = (t.match(/\d+(?:\.\d+)?\s*%/g) || []).map(parseFloat);
+      const src = pcts.length ? pcts : numsIn(after).slice(-1);
+      if (src.length) put(section, hz, span, src);
+      else pending = { hz, span, section, vals: [] };   // HotelTime: ตัวเลขอยู่บรรทัดถัดไป
+      continue;
+    }
+    if (pending) {
+      const p = t.match(/^(\d+(?:\.\d+)?)\s*%$/);
+      if (p) {
+        pending.vals.push(parseFloat(p[1]));
+        if (pending.vals.length >= 3) flushPending();
+        continue;
+      }
+      flushPending();
+    }
+
+    // (3) S030 — ผลประกอบการเทียบปีก่อน
+    for (const fd of S030_FIELDS) {
+      if (!fd.re.test(t)) continue;
+      const n = numsIn(t.replace(fd.re, ""));
+      if (n.length >= 6) {
+        per.today[fd.f] = n[0]; per.mtd[fd.f] = n[1]; per.ytd[fd.f] = n[2];
+        per.today["ly_" + fd.f] = n[3]; per.mtd["ly_" + fd.f] = n[4]; per.ytd["ly_" + fd.f] = n[5];
+        gotPeriod = true;
+      } else if (n.length >= 3) {
+        per.today[fd.f] = n[0]; per.mtd[fd.f] = n[1]; per.ytd[fd.f] = n[2];
+        gotPeriod = true;
+      }
+      break;
+    }
+  }
+
+  flushPending();
+  // ใช้ total ก่อน ถ้าไม่มีค่อยใช้ confirmed แล้วจึง provisional · เติม conf_* จากชุด confirmed
+  const outMap = {};
+  for (const hz of ["tomorrow", "next7", "next30"]) {
+    const row = sec.total[hz] ?? sec.confirmed[hz] ?? sec.provisional[hz];
+    if (!row) continue;
+    const c = sec.confirmed[hz];
+    const base = c
+      ? { ...row, conf_now: c.occ_now, conf_prev_month: c.occ_prev_month, conf_last_year: c.occ_last_year }
+      : row;
+    const rf = refs[hz];
+    outMap[hz] = rf ? { ...base, ref_prev_month: rf[1], ref_last_year: rf[2] } : base;
+  }
+
+  const periods = gotPeriod
+    ? ["today", "mtd", "ytd"]
+      .filter((k) => Object.keys(per[k]).length)
+      .map((k) => ({ period: k, ...per[k] }))
+    : [];
+  return { daily, outlook: Object.values(outMap), periods };
+}
+
+function reportDate(text) {
+  const m = text.match(/Report\s*Date\s*:?\s*(\d{2})[\/-](\d{2})[\/-](\d{2,4})/i)
+    || text.match(/Statistic\s*For\s*:?\s*(\d{2})[\/-](\d{2})[\/-](\d{2,4})/i)
+    || text.match(/^(\d{4})-(\d{2})-(\d{2})$/m);
+  if (!m) return null;
+  if (m[1].length === 4) return `${m[1]}-${m[2]}-${m[3]}`;
+  const yy = m[3].length === 2 ? `20${m[3]}` : m[3];
+  return `${yy}-${m[2]}-${m[1]}`;
+}
+
+// รายงาน HotelTime มาเป็นอีเมล HTML — แปลงเป็นข้อความโดยให้แต่ละช่องตารางขึ้นบรรทัดใหม่
+function htmlToText(html) {
+  return html
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(tr|table|div|p|h[1-6]|li|td|th)\s*>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"')
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .split(/\n/).map((l) => l.replace(/[ \t ]+/g, " ").trim()).filter(Boolean).join("\n");
+}
+
+function parseOccPaste(text) {
+  const t = /<\w+[^>]*>/.test(text) ? htmlToText(text) : text;   /* วางมาเป็น HTML ก็อ่านได้ */
+  return parseReport(t);
+}
+
+function openOccPasteModal(presetKey) {
+  const today = new Date().toISOString().slice(0, 10);
+  const hotelOpts = DATA.hotels.filter(h => canEditHotel(h.key))
+    .map(h => `<option value="${esc(h.key)}" ${(presetKey || STATE.hotel) === h.key ? "selected" : ""}>${esc(h.name)}</option>`).join("");
+  showModal("วางข้อมูลล่วงหน้าจากรายงาน PMS", `
+    <div class="full pipe-hint"><b>ปกติไม่ต้องใช้หน้านี้</b> — ระบบอ่านรายงานจากอีเมลให้อัตโนมัติทุกวันแล้ว หน้านี้ไว้ใช้กรอกย้อนหลังหรือกรณีอีเมลไม่เข้า<br>
+      เปิดรายงาน แล้ว<b>ลากคลุมตารางแล้วคัดลอกมาวาง</b>ในช่องด้านล่าง ระบบแยกให้เองว่าเป็นแบบไหน<br>
+      • EASYFO — บล็อก <b>7 DAYS FORECAST AND AVAILABILITY</b> (บรรทัดขึ้นต้นด้วยวันที่ 31/08/2026)<br>
+      • HotelTime — ตาราง <b>Occupancy</b> (บรรทัด Tomorrow / Next 7 days / Next 30 days)<br>
+      วางพร้อมกันทั้งสองแบบก็ได้</div>
+    <div class="full"><label class="fld">โรงแรม</label><select id="op_hotel">${hotelOpts}</select></div>
+    <div class="row2">
+      <div><label class="fld">รายงาน ณ วันที่</label><input type="date" id="op_snap" value="${today}"></div>
+      <div><label class="fld">คอลัมน์ "เดือนก่อน" คือวันที่</label><input type="date" id="op_pm"></div>
+    </div>
+    <div class="full" style="margin-top:8px"><label class="fld">คอลัมน์ "ปีก่อน" คือวันที่</label><input type="date" id="op_ly"></div>
+    <div class="full" style="margin-top:10px"><label class="fld">วางข้อมูลที่นี่</label>
+      <textarea id="op_text" rows="9" class="paste-box" placeholder="31/08/2026    35   20   55  67.90        55  67.90   81   26              26&#10;01/09/2026     4   35   24  29.63        24  29.63   81   57              57&#10;&#10;Tomorrow      43.90 %   59.76 %   81.71 %&#10;Next 7 days   33.23 %   52.29 %   86.74 %"></textarea></div>
+    <div class="full paste-preview" id="op_prev"></div>
+  `, async () => {
+    const { daily, outlook, periods } = parseOccPaste($("#op_text").value || "");
+    if (!daily.length && !outlook.length && !periods.length) { toast("อ่านข้อมูลไม่ออก — ลองคัดลอกทั้งตารางมาวางอีกครั้ง"); return false; }
+    const key = $("#op_hotel").value, snap = $("#op_snap").value || today;
+    let okAll = true;
+    if (daily.length) {
+      const { data, error } = await SB.rpc("save_occ_forecast", { p_token: SESSION.token, p_hotel_key: key, p_snapshot_date: snap, p_rows: daily });
+      if (error || !data?.ok) okAll = false;
+    }
+    if (outlook.length) {
+      const { data, error } = await SB.rpc("save_occ_outlook", {
+        p_token: SESSION.token, p_hotel_key: key, p_snapshot_date: snap,
+        p_ref_prev_month: $("#op_pm").value || null, p_ref_last_year: $("#op_ly").value || null, p_rows: outlook });
+      if (error || !data?.ok) okAll = false;
+    }
+    if (periods.length) {
+      const { data, error } = await SB.rpc("save_pms_period", { p_token: SESSION.token, p_hotel_key: key, p_snapshot_date: snap, p_rows: periods });
+      if (error || !data?.ok) okAll = false;
+    }
+    if (!okAll) { toast("❌ บันทึกไม่สำเร็จบางส่วน"); return false; }
+    await loadAll(); renderOccBoard(); renderTargets();
+    toast(`✓ บันทึกแล้ว · ล่วงหน้ารายวัน ${daily.length} แถว · ช่วงล่วงหน้า ${outlook.length} · เทียบปีก่อน ${periods.length} ช่วง`);
+  });
+  const prev = () => {
+    const { daily, outlook, periods } = parseOccPaste($("#op_text").value || "");
+    if (!daily.length && !outlook.length && !periods.length) { $("#op_prev").innerHTML = ""; return; }
+    const bits = [];
+    if (daily.length) bits.push(`แนวโน้มรายวัน <b>${daily.length}</b> แถว (${daily[0].stay_date} → ${daily[daily.length - 1].stay_date})`);
+    if (outlook.length) bits.push(`ช่วงล่วงหน้า <b>${outlook.length}</b> (${outlook.map(o => (o.days_span || "") + " วัน").join(", ")})`);
+    if (periods.length) bits.push(`ผลเทียบปีก่อน <b>${periods.length}</b> ช่วง (${periods.map(p => ({today:"วันนี้",mtd:"เดือนนี้",ytd:"ทั้งปี"}[p.period])).join(", ")})`);
+    const mtd = periods.find(p => p.period === "mtd");
+    $("#op_prev").innerHTML = `<b>อ่านได้:</b> ` + bits.join(" · ")
+      + (daily.length ? `<div class="pp-rows">${daily.slice(0, 3).map(d => `${d.stay_date} · Occ ${d.occ_pct}% · ว่าง ${d.rooms_avail ?? "—"} ห้อง`).join("<br>")}${daily.length > 3 ? "<br>…" : ""}</div>` : "")
+      + (mtd ? `<div class="pp-rows">MTD · Occ ${mtd.occ_pct ?? "—"}% (ปีก่อน ${mtd.ly_occ_pct ?? "—"}%) · ห้องพัก ${mtd.room_revenue != null ? money(mtd.room_revenue) : "—"} (ปีก่อน ${mtd.ly_room_revenue != null ? money(mtd.ly_room_revenue) : "—"})</div>` : "");
+  };
+  $("#op_text").oninput = prev;
+}
+
 /* ================= FORECAST & PIPELINE ================= */
 /* Market segment ตามมาตรฐาน USALI + Booking type (ห้องพักอย่างเดียว vs มีสัมมนา)
    short = ใช้ในตาราง · long = ใช้ในช่องเลือก · target = ไปลงที่ Target ตัวไหนใน 5 Target */
@@ -1538,44 +2234,110 @@ function pipeRangeText(p) {
   return `${st} → ${en}`;
 }
 
+const otbRow = (key, y, m) => DATA.otb.find(o => o.hotel_key === key && +o.for_year === y && +o.for_month === m);
+
 function renderForecast() {
   const wrap = $("#fcHotels"); if (!wrap) return;
   const { year, month } = fcPeriod();
   $("#fcMonthLabel").textContent = `${TG_MONTH_TH[month - 1]} ${year + 543}`;
-  wrap.innerHTML = DATA.hotels.map(h => {
+  $("#fcLegend").innerHTML =
+    `<span><i style="background:${VIZ.otb}"></i>จองเข้าระบบแล้ว (On the books)</span>` +
+    `<span><i style="background:${VIZ.pipe}"></i>รู้ล่วงหน้า ยังไม่จอง</span>` +
+    `<span><i style="background:${VIZ.gap}"></i>ช่องว่างที่ยังต้องหา</span>`;
+
+  const hotels = execHotels();
+  wrap.innerHTML = hotels.map(h => {
+    const o = otbRow(h.key, year, month);
+    const otb = o ? (+o.room_revenue || 0) + (+o.other_revenue || 0) : 0;
+    /* กันนับซ้ำ: รายการที่ติ๊กว่าจองเข้าระบบแล้วอยู่ในยอด OTB อยู่แล้ว */
     const rows = DATA.pipeline.filter(p => p.hotel_key === h.key && pipeAppliesTo(p, year, month));
-    const total = rows.reduce((s, p) => s + (+p.amount || 0), 0);
-    const weighted = rows.reduce((s, p) => s + (+p.amount || 0) * (PIPE_CONF[p.confidence]?.w ?? 1), 0);
+    const extra = rows.filter(p => !p.in_otb);
+    const pipeSum = extra.reduce((s, p) => s + (+p.amount || 0), 0);
+    const weighted = extra.reduce((s, p) => s + (+p.amount || 0) * (PIPE_CONF[p.confidence]?.w ?? 1), 0);
+    const known = otb + pipeSum;
     const tRow = DATA.salesTargets.find(r => r.hotel_key === h.key && +r.year === year && +r.month === month);
     const target = tgNum(tRow?.target_total);
-    const need = target - total;
-    const list = rows.length
+    const gap = Math.max(0, target - known);
+    const denom = Math.max(target, known) || 1;
+    const pc = v => (v / denom * 100).toFixed(2) + "%";
+
+    const bar = `<div class="stk" role="img" aria-label="ส่วนประกอบรายได้ที่รู้ล่วงหน้าของ ${esc(h.name)}">
+      ${otb ? `<span style="width:${pc(otb)};background:${VIZ.otb}" title="จองเข้าระบบแล้ว ${money(otb)}"></span>` : ""}
+      ${pipeSum ? `<span style="width:${pc(pipeSum)};background:${VIZ.pipe}" title="รู้ล่วงหน้า ยังไม่จอง ${money(pipeSum)}"></span>` : ""}
+      ${gap ? `<span style="width:${pc(gap)};background:${VIZ.gap}" title="ยังต้องหาเพิ่ม ${money(gap)}"></span>` : ""}
+    </div>`;
+
+    const otbLine = o
+      ? `<span class="fig-sub">อัปเดต ${o.snapshot_date}${o.rooms_otb ? ` · ${o.rooms_otb} ห้อง` : ""}</span>`
+      : `<span class="fig-sub">ยังไม่ได้กรอก</span>`;
+
+    const list = extra.length
       ? `<div style="overflow-x:auto"><table class="fc-table">
           <thead><tr><th>ลูกค้า / งาน</th><th>ประเภท</th><th class="num">มูลค่า</th><th>ความแน่นอน</th><th>ช่วง</th></tr></thead>
-          <tbody>${rows.sort((a, b) => b.amount - a.amount).map(p => `<tr>
+          <tbody>${extra.slice().sort((a, b) => b.amount - a.amount).map(p => `<tr>
             <td>${esc(p.source_name)}${p.note ? `<div class="fc-note">${esc(p.note)}</div>` : ""}</td>
-            <td>${catShort(p.category)}</td>
-            <td class="num">${money(+p.amount)}</td>
+            <td>${catShort(p.category)}</td><td class="num">${money(+p.amount)}</td>
             <td><span class="tg-flag ${PIPE_CONF[p.confidence]?.cls || "none"}">${PIPE_CONF[p.confidence]?.label || p.confidence}</span></td>
             <td>${p.recurring ? "🔁 " : ""}${pipeRangeText(p)}</td></tr>`).join("")}</tbody></table></div>`
-      : `<div class="tg-empty" style="margin-top:10px">ยังไม่ได้กรอกรายการล่วงหน้าของตึกนี้</div>`;
+      : "";
+
     return `<div class="tg-hotel">
       <div class="tg-h-top">
-        <div><div class="tg-h-name">${esc(h.name)}</div>
-          <div class="tg-h-sub">${rows.length} รายการที่รู้ล่วงหน้า</div></div>
-        ${isManager() ? `<button class="btn ghost sm" data-fc-add="${esc(h.key)}">➕ เพิ่มของตึกนี้</button>` : ""}
+        <div>${STATE.execScope === "all" ? `<div class="tg-h-name">${esc(h.name)}</div>` : ""}
+          <div class="tg-h-sub">${target ? `ครอบคลุมแล้ว ${(known / target * 100).toFixed(0)}% ของเป้าเดือนนั้น` : "ยังไม่ได้ตั้งเป้าเดือนนั้น"}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${canEditHotel(h.key) ? `<button class="btn ghost sm edit-only" data-otb-edit="${esc(h.key)}">${o ? "แก้ยอดจอง" : "กรอกยอดจอง"}</button>` : ""}
+          ${isManager() ? `<button class="btn ghost sm edit-only" data-fc-add="${esc(h.key)}">➕ เพิ่มรายการ</button>` : ""}
+        </div>
       </div>
+      ${(!otb && !pipeSum) ? `<div class="tg-empty" style="margin:14px 0 4px">ยังไม่มีข้อมูลล่วงหน้าของตึกนี้ — กด “กรอกยอดจอง” เพื่อใส่ยอด On the books จากรายงาน PMS หรือ “เพิ่มรายการ” สำหรับดีลที่รู้ล่วงหน้า</div>` : bar}
       <div class="tg-figs">
-        <div>รวมที่รู้แล้ว<b>${money(total)}</b></div>
-        <div>ถ่วงน้ำหนักความแน่นอน<b>${money(weighted)}</b></div>
+        <div>จองเข้าระบบแล้ว<b style="color:${VIZ.otb}">${otb ? money(otb) : "—"}</b>${otbLine}</div>
+        <div>รู้ล่วงหน้า ยังไม่จอง<b style="color:${VIZ.pipe}">${pipeSum ? money(pipeSum) : "—"}</b><span class="fig-sub">${extra.length} รายการ · ถ่วงน้ำหนัก ${money(weighted)}</span></div>
+        <div>รวมที่มีในมือ<b>${money(known)}</b></div>
         <div>เป้าเดือนนั้น<b>${target ? money(target) : "—"}</b></div>
-        <div>ยังต้องหาเพิ่ม<b class="${!target ? "" : need > 0 ? "down" : "up"}">${target ? (need > 0 ? money(need) : "ครบแล้ว") : "—"}</b></div>
+        <div>ยังต้องหาเพิ่ม<b class="${!target ? "" : gap > 0 ? "down" : "up"}">${target ? (gap > 0 ? money(gap) : "ครบแล้ว") : "—"}</b></div>
       </div>
       ${list}
     </div>`;
   }).join("") || `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`;
+
   wrap.querySelectorAll("[data-fc-add]").forEach(b => b.onclick = () => openPipelineModal(null, b.dataset.fcAdd));
+  wrap.querySelectorAll("[data-otb-edit]").forEach(b => b.onclick = () => openOtbModal(b.dataset.otbEdit));
 }
+
+/* ยอดจองล่วงหน้า — รายงานรายวันที่ ERP ส่งมามีแต่ยอดย้อนหลัง จึงต้องกรอกจากรายงาน Forecast/OTB */
+function openOtbModal(key) {
+  const h = hotelByKey(key); if (!h || !canEditHotel(key)) return;
+  const { year, month } = fcPeriod();
+  const o = otbRow(key, year, month) || {};
+  const today = new Date().toISOString().slice(0, 10);
+  showModal(`ยอดจองล่วงหน้า ${esc(h.name)} · ${TG_MONTH_TH[month - 1]} ${year + 543}`, `
+    <div class="full pipe-hint">ดูจากรายงานยอดจองล่วงหน้าใน EASYFO / HotelTime (ไม่ใช่รายงานผลประกอบการรายวัน)
+      แล้วกรอกยอดของ<b>ทั้งเดือน</b>นั้น · แนะนำอัปเดตสัปดาห์ละครั้ง</div>
+    <div class="row2">
+      <div><label class="fld">ข้อมูล ณ วันที่</label><input type="date" id="ob_date" value="${esc(o.snapshot_date || today)}"></div>
+      <div><label class="fld">ห้องที่จองแล้ว (room nights)</label><input type="number" min="0" id="ob_rooms" value="${o.rooms_otb || ""}" placeholder="0"></div>
+    </div>
+    <div class="row2">
+      <div><label class="fld">รายได้ห้องพักที่จองแล้ว</label><input type="number" min="0" step="1000" id="ob_room" value="${o.room_revenue ? Math.round(+o.room_revenue) : ""}" placeholder="0"></div>
+      <div><label class="fld">รายได้อื่นที่ยืนยันแล้ว</label><input type="number" min="0" step="1000" id="ob_other" value="${o.other_revenue ? Math.round(+o.other_revenue) : ""}" placeholder="อาหาร/ห้องประชุม"></div>
+    </div>
+    <div class="full" style="margin-top:8px"><label class="fld">หมายเหตุ</label><input type="text" id="ob_note" value="${esc(o.note || "")}" placeholder="เช่น ดึงจากรายงาน Forecast วันจันทร์"></div>
+  `, async () => {
+    const { data, error } = await SB.rpc("save_otb", {
+      p_token: SESSION.token, p_hotel_key: key, p_for_year: year, p_for_month: month,
+      p_snapshot_date: $("#ob_date").value || today,
+      p_rooms_otb: Math.max(0, +$("#ob_rooms").value || 0),
+      p_room_revenue: Math.max(0, +$("#ob_room").value || 0),
+      p_other_revenue: Math.max(0, +$("#ob_other").value || 0),
+      p_note: $("#ob_note").value || ""
+    });
+    if (error || !data?.ok) { toast("❌ บันทึกยอดจองไม่สำเร็จ"); return false; }
+    await loadAll(); renderForecast(); toast("✓ บันทึกยอดจองล่วงหน้าแล้ว");
+  });
+}
+
 
 function renderPipeline() {
   const tb = $("#pipeTable tbody"); if (!tb) return;
@@ -1592,7 +2354,7 @@ function renderPipeline() {
       <td>${catShort(p.category)}</td>
       <td class="num">${money(+p.amount)}</td>
       <td><span class="tg-flag ${PIPE_CONF[p.confidence]?.cls || "none"}">${PIPE_CONF[p.confidence]?.label || p.confidence}</span></td>
-      <td>${p.recurring ? "🔁 " : ""}${pipeRangeText(p)}</td>
+      <td>${p.recurring ? "🔁 " : ""}${pipeRangeText(p)}${p.in_otb ? '<div class="fc-note">✔ จองเข้าระบบแล้ว</div>' : ""}</td>
       <td class="num">${isManager() ? `<button class="btn ghost sm" data-pipe-edit="${p.id}">แก้</button> <button class="btn ghost sm" data-pipe-del="${p.id}">ลบ</button>` : ""}</td>
     </tr>`;
   }).join("");
@@ -1617,6 +2379,11 @@ function openPipelineModal(id, presetHotel) {
     </div>
     <div class="row2">
       <div><label class="fld">ความแน่นอน</label><select id="pp_conf">${Object.entries(PIPE_CONF).map(([k, v]) => `<option value="${k}" ${(p.confidence || "confirmed") === k ? "selected" : ""}>${v.label} (${Math.round(v.w * 100)}%)</option>`).join("")}</select></div>
+      <div><label class="fld">จองเข้าระบบแล้ว?</label><select id="pp_otb">
+        <option value="0" ${p.in_otb ? "" : "selected"}>ยังไม่ได้จอง · นับเพิ่มจากยอดจอง</option>
+        <option value="1" ${p.in_otb ? "selected" : ""}>จองแล้ว · อยู่ในยอดจองแล้ว ไม่นับซ้ำ</option></select></div>
+    </div>
+    <div class="row2">
       <div><label class="fld">ประจำทุกเดือน?</label><select id="pp_rec">
         <option value="1" ${p.recurring ? "selected" : ""}>ใช่ · ยกไปเดือนถัดไปเอง</option>
         <option value="0" ${p.recurring ? "" : "selected"}>ไม่ · ครั้งเดียว</option></select></div>
@@ -1641,6 +2408,7 @@ function openPipelineModal(id, presetHotel) {
       p_recurring: rec, p_start_year: +$("#pp_sy").value, p_start_month: +$("#pp_sm").value,
       p_end_year: rec && $("#pp_ey").value ? +$("#pp_ey").value : null,
       p_end_month: rec && $("#pp_em").value ? +$("#pp_em").value : null,
+      p_in_otb: $("#pp_otb").value === "1",
       p_note: $("#pp_note").value || ""
     });
     if (error || !data?.ok) { toast("❌ บันทึกไม่สำเร็จ"); return false; }

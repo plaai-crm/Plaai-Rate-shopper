@@ -1456,8 +1456,10 @@ function initUI() {
   // target vs actual
   $("#tgMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.tgMonth ? "selected" : ""}>${m}</option>`).join("");
   $("#tgYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.tgYear ? "selected" : ""}>${y + 543}</option>`).join("");
-  $("#tgMonth").onchange = e => { STATE.tgMonth = +e.target.value; renderTargets(); };
-  $("#tgYear").onchange = e => { STATE.tgYear = +e.target.value; renderTargets(); };
+  // เปลี่ยนเดือน/ปี = รีเฟรชทั้งตารางภาพรวมทั้งกลุ่มและหน้ารายตึก ไม่ใช่แค่หน้าตั้งเป้า
+  const tgPeriodChanged = () => { renderTargets(); renderGroupOverview(); };
+  $("#tgMonth").onchange = e => { STATE.tgMonth = +e.target.value; tgPeriodChanged(); };
+  $("#tgYear").onchange = e => { STATE.tgYear = +e.target.value; tgPeriodChanged(); };
   $$("#tgModes button").forEach(b => b.onclick = () => {
     $$("#tgModes button").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); STATE.tgMode = b.dataset.tgMode; renderTargets();

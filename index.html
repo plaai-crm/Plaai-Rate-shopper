@@ -150,19 +150,6 @@ label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-we
 .rule input{margin-top:7px;text-align:center;font-weight:700}
 .rule .rx{font-size:10.5px;color:var(--muted);margin-top:4px;text-align:center}
 
-/* ---------- Rate shopper ---------- */
-.today-rate-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.today-rate-date{background:rgba(18,179,166,.12);border:1px solid rgba(18,179,166,.35);color:var(--brand);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800}
-.today-rate-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.today-rate-kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px}
-.today-rate-kpi .label{font-size:11.5px;color:var(--muted);font-weight:700}
-.today-rate-kpi .value{font-size:25px;font-weight:800;margin-top:5px}
-.today-rate-kpi .note{font-size:11px;color:var(--muted);margin-top:4px}
-.rate-settings{margin-top:15px;background:#0d1720;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
-.rate-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rate-diff{font-size:11.5px;font-weight:800;white-space:nowrap}
-@media(max-width:820px){.today-rate-kpis{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.today-rate-kpis{grid-template-columns:1fr}}
 .maplink{font-size:12px;color:var(--brand);text-decoration:none}
 .radius-val{font-weight:800;color:var(--brand)}
 .comp-add{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-top:12px;align-items:end}
@@ -207,45 +194,8 @@ label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-we
 .rev .sc{font-size:29px;font-weight:800;margin:6px 0 2px}
 .rev .st{color:var(--gold);font-size:14px;letter-spacing:2px}
 .rev .cnt{font-size:11.5px;color:var(--muted);margin-top:3px}
-.voice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.voice-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.data-badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(232,182,76,.14);color:var(--gold);border:1px solid rgba(232,182,76,.3)}
-.voice-summary{background:linear-gradient(135deg,rgba(18,179,166,.16),rgba(77,143,240,.09));border:1px solid rgba(18,179,166,.35);border-radius:14px;padding:15px 17px;margin:14px 0}
-.voice-summary .title{font-size:12px;text-transform:uppercase;letter-spacing:.45px;color:var(--brand);font-weight:800}
-.voice-summary p{font-size:14px;line-height:1.65;margin:7px 0 0}
-.voice-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0 16px}
-.voice-kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px}
-.voice-kpi .label{font-size:11.5px;color:var(--muted);font-weight:700}
-.voice-kpi .value{font-size:25px;font-weight:800;margin-top:5px}
-.voice-kpi .delta{font-size:11.5px;margin-top:3px;font-weight:700}
-.voice-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:13px;margin-bottom:14px}
-.voice-panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
-.voice-panel h3{font-size:14px;margin:0 0 4px}
-.voice-panel .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
-.trend-chart{height:150px;width:100%;display:block}
-.trend-labels{display:grid;grid-template-columns:repeat(6,1fr);font-size:10.5px;color:var(--muted);text-align:center;margin-top:2px}
-.sent-row{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:9px;margin:11px 0;font-size:12.5px}
-.sent-track{height:9px;background:#0d1720;border-radius:999px;overflow:hidden}
-.sent-fill{height:100%;border-radius:999px}
-.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
-.topic-list{list-style:none;padding:0;margin:8px 0 0}
-.topic-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-.topic-list li:last-child{border-bottom:0}
-.topic-count{white-space:nowrap;font-weight:800}
-.rising-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.rising-chip{background:#0d1720;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
-.rising-chip b{color:var(--red);margin-left:5px}
-.urgent-card{border:1px solid rgba(239,91,91,.35);background:rgba(239,91,91,.075);border-radius:12px;padding:13px;margin-top:9px}
-.urgent-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.urgent-meta{font-size:11px;color:var(--muted);margin-bottom:5px}
-.urgent-text{font-size:13px;line-height:1.55}
-.urgent-stars{color:var(--gold);font-size:12px;white-space:nowrap}
-.workflow-select{background:#0d1720;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:11.5px;width:auto;min-width:132px}
-.workflow-table{overflow-x:auto;margin-top:10px}
-.workflow-table td{font-size:12.5px}
-.platform-note{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 9px;flex-wrap:wrap}
-@media(max-width:820px){.voice-kpis{grid-template-columns:1fr 1fr}.voice-grid,.topic-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.voice-kpis{grid-template-columns:1fr}.sent-row{grid-template-columns:70px 1fr 38px}.urgent-top{display:block}.workflow-select{margin-top:8px;width:100%}}
+.rev .cnt.up{color:#7de0a8;font-weight:700}
+.rev .cnt.down{color:#ff9b9b;font-weight:700}
 
 .toggle{display:inline-flex;background:#0d1720;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .toggle button{background:transparent;border:none;color:var(--muted);padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
@@ -305,17 +255,6 @@ details p{font-size:13px;color:var(--muted);line-height:1.6}
 .coverage{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:10px 0}
 .coverage-bar{height:7px;min-width:150px;max-width:260px;flex:1;background:#203247;border-radius:999px;overflow:hidden}
 .coverage-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--brand));border-radius:inherit}
-.rate-job{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:#0d1720;
-  border-radius:12px;padding:10px 12px;margin:10px 0 14px;font-size:12px;color:var(--muted);line-height:1.55}
-.rate-target-wrap{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#101b26}
-.rate-target-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
-.rate-target-head b{font-size:14px}.rate-target-head span{font-size:11.5px;color:var(--muted)}
-.rate-target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
-.rate-target{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);
-  border-radius:11px;background:var(--panel2);cursor:pointer}
-.rate-target:has(input:checked){border-color:rgba(35,199,184,.55);background:rgba(35,199,184,.08)}
-.rate-target input{margin-top:2px}.rate-target-name{font-size:12.5px;font-weight:750;line-height:1.35}
-.rate-target-meta{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
 @media(max-width:820px){.period-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.period-kpis{grid-template-columns:1fr}}
 
@@ -369,18 +308,6 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 @media(max-width:980px){.exec-hero{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{padding:12px 12px 50px}.exec-main{padding:22px}.exec-main h1{font-size:27px}.kpi-grid{grid-template-columns:1fr}.kpi{min-height:auto}}
 .market-alert{padding:14px 16px;border:1px solid rgba(232,182,76,.42);border-radius:13px;background:rgba(232,182,76,.08);color:#e7d8aa;font-size:12.5px;line-height:1.6;margin:14px 0}
-.market-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
-.market-kpi{padding:16px;border-radius:15px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(155deg,#14273a,#0e1d2c)}
-.market-kpi .mk-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.market-kpi .mk-value{font-family:Georgia,"Times New Roman",serif;font-size:27px;color:#fff;margin:8px 0 3px}
-.market-kpi .mk-note{font-size:10.5px;color:var(--muted);line-height:1.45}
-.market-tools{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
-.market-filter{display:flex;gap:7px;flex-wrap:wrap}.market-filter button{border:1px solid var(--line);background:#0d1926;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font:inherit;font-size:11.5px}
-.market-filter button.active{background:var(--brand);border-color:var(--brand);color:#05201f;font-weight:800}
-.market-name{font-weight:750;color:#fff}.market-meta{font-size:10.5px;color:var(--muted);margin-top:3px}
-.status-chip{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
-.status-chip.ok{color:#7ce4d9;background:rgba(35,199,184,.12);border:1px solid rgba(35,199,184,.28)}
-.status-chip.wait{color:#f0cf7d;background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.25)}
 .sales-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
 .sales-card{padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#0d1926}
 .sales-card .priority{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800}
@@ -388,16 +315,8 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 .sales-card .target{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
 .account-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.account-list a{font-size:10.5px;color:#cfeeea;border:1px solid rgba(35,199,184,.28);background:rgba(35,199,184,.07);padding:5px 8px;border-radius:999px;text-decoration:none}.account-list a:hover{border-color:var(--brand)}
 .event-typebar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.event-typebar button{border:1px solid var(--line);background:#0d1926;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font:inherit;font-size:11.5px}.event-typebar button.active{background:var(--brand);border-color:var(--brand);color:#05201f;font-weight:800}.demand-up{color:#7de0a8}.demand-down{color:#ff9b9b}.demand-mixed{color:var(--gold)}
-.invest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px;margin-top:15px}.invest-card{padding:18px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:linear-gradient(155deg,#14273a,#0d1926)}.invest-head{display:flex;justify-content:space-between;gap:12px}.invest-rank{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;font-weight:800}.invest-card h3{margin:5px 0 4px;font-size:18px}.invest-score{min-width:52px;height:52px;border:1px solid rgba(35,199,184,.35);border-radius:50%;display:grid;place-items:center;color:#fff;font:700 19px Georgia,serif}.invest-benchmark{margin:13px 0;padding:11px;border-radius:11px;background:rgba(35,199,184,.07);font-size:11px;color:#c7d6e4;line-height:1.5}.invest-row{font-size:11.5px;color:#b9c7d5;line-height:1.55;margin:7px 0}.invest-row b{color:#fff}.invest-risk{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:#e5bd78;line-height:1.5}.invest-source{margin-top:10px;font-size:10.5px}.invest-source a{color:#75d8cf}.invest-method{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.invest-method div{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0d1926;font-size:10.5px;color:var(--muted);line-height:1.45}.invest-method b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
-@media(max-width:800px){.invest-method{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.invest-method{grid-template-columns:1fr}}
-.market-entry{margin:16px 0;padding:17px;border:1px solid rgba(35,199,184,.28);border-radius:15px;background:rgba(35,199,184,.055)}
-.market-entry-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}.market-entry-head h3{margin:0 0 3px;font-size:15px}.market-entry-head p{margin:0;color:var(--muted);font-size:11.5px}
-.market-input-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr)) auto;gap:9px;align-items:end}
-.market-calc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.market-calc div{padding:11px;border-radius:11px;background:rgba(5,15,24,.48);font-size:10.5px;color:var(--muted)}.market-calc b{display:block;color:#fff;font-size:16px;margin-top:4px}
-@media(max-width:800px){.market-kpis{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.market-input-grid{grid-template-columns:repeat(2,1fr)}.market-input-grid .btn{width:100%}}
-@media(max-width:520px){.market-kpis{grid-template-columns:1fr}}
+.market-filter{display:flex;gap:7px;flex-wrap:wrap}.market-filter button{border:1px solid var(--line);background:#0d1926;color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;font:inherit;font-size:11.5px}
+.market-filter button.active{background:var(--brand);border-color:var(--brand);color:#05201f;font-weight:800}
 .pipe-hint{font-size:11px;color:#b9c7d5;line-height:1.65;margin:2px 0 6px;padding:9px 11px;border-radius:10px;background:rgba(35,199,184,.07);border:1px solid rgba(35,199,184,.2)}
 .pipe-hint b{color:#fff}
 .fc-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;min-width:520px}
@@ -470,6 +389,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
 .occ-tbl td:last-child{text-align:left}
 .occ-tbl b{color:#fff} .occ-tbl b.up{color:#7de0a8} .occ-tbl b.down{color:#ff9b9b}
 .occ-wrap .btrack{--trk:88px}
+.bchart-wrap.occ-wrap{--trk:88px}
 .blab2{font-size:9.5px;line-height:13px;height:13px;color:var(--ink-3);white-space:nowrap}
 .paste-box{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1926;
   color:var(--text);font:12px ui-monospace,Menlo,Consolas,monospace;line-height:1.6;resize:vertical}
@@ -479,7 +399,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
   font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--ink-3);line-height:1.7}
 /* กราฟแท่งรายได้รายวัน */
 .spark-wrap{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
-.spark-cap{font-size:10.5px;color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:10px}
+.spark-cap{font-size:10.5px;color:var(--ink-3);display:flex;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap}
 .bchart-wrap{position:relative;--trk:96px;--lab:19px}
 .bchart{display:flex;align-items:flex-end;gap:8px;min-width:340px}
 .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
@@ -532,6 +452,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
 .grp-tbl td:first-child{text-align:left;white-space:normal}
 .grp-tbl tbody tr{cursor:pointer}
 .grp-tbl tbody tr:hover{background:rgba(35,199,184,.06)}
+.grp-tbl.flat tbody tr{cursor:default}
 .grp-name{font-weight:750;color:#fff;font-size:14px}
 .grp-sub{font-size:10.5px;color:var(--ink-3);margin-top:2px}
 .grp-mini{height:6px;border-radius:4px;background:rgba(5,15,24,.6);margin-top:7px;max-width:190px;overflow:hidden}
@@ -632,7 +553,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <button data-tab="target" class="active">🎯 เป้าและผลงาน</button>
     <button data-tab="customer">👥 ลูกค้าและ Pipeline</button>
     <button data-tab="price">💰 ราคาและ Yield</button>
-    <button data-tab="market">📣 ตลาดและเสียงลูกค้า</button>
+    <button data-tab="market">⭐ รีวิวลูกค้า</button>
     <button data-tab="input">✍️ กรอกข้อมูล</button>
     <button data-tab="connect">🔐 ตั้งค่า</button>
   </nav>
@@ -656,6 +577,18 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
 
     <!-- เลือกดูทั้งกลุ่ม หรือเจาะรายตึก -->
     <div class="scopebar" id="scopeBar"></div>
+
+    <!-- เมื่อคืน · Occupancy และราคาห้องจริง -->
+    <div class="card" id="cardLastNight">
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Last Night · ตัวเลขจริงที่ปิดยอดแล้ว</div>
+          <h2>เมื่อคืน · <span class="em" id="lnDate">—</span></h2></div>
+        <div class="desc" id="lnDesc"></div>
+      </div>
+      <div class="tg-summary" id="lnTiles"></div>
+      <div id="lnBody"></div>
+      <div class="tg-note" id="lnNote" style="margin-top:16px"></div>
+    </div>
 
     <!-- หน้ารวมทั้งกลุ่ม -->
     <div class="card" id="groupOverview">
@@ -852,24 +785,6 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     </div>
 
     <div class="card">
-      <div class="today-rate-head"><div><div class="page-kicker">Today's Rate Check · พักคืนนี้</div>
-        <h2>ราคาวันนี้ · <span class="em" id="compHotelName">—</span></h2>
-        <p class="desc">แสดงเฉพาะราคาเข้าพักวันนี้ 1 ห้อง · 2 ผู้ใหญ่ · 1 คืน ที่ตรวจพบพร้อม URL ต้นทางและเวลาอัปเดต</p></div>
-        <div style="display:flex;gap:8px;align-items:center"><span class="today-rate-date" id="compTodayLabel">—</span><button class="btn ghost sm" id="refreshComp">รีเฟรช</button></div></div>
-      <div class="status-strip" id="rateDataStatus"></div>
-      <div class="today-rate-kpis" id="todayRateKpis"></div>
-      <div class="alert info" style="margin-top:14px" id="compSummary"></div>
-      <div style="overflow-x:auto">
-        <table id="compTable">
-          <thead><tr><th>โรงแรมคู่แข่ง</th><th class="num">ราคาวันนี้</th><th class="num">เทียบกับเรา</th><th>แหล่งข้อมูล</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="src">เรียงจากราคาต่ำไปสูง · ไม่แสดงราคาในวันอื่นหรือข้อมูลที่ไม่มีหลักฐานต้นทาง</div>
-      <details class="rate-settings"><summary>⚙️ ตั้งค่าคู่แข่งที่ต้องการติดตาม <span style="font-size:11px;color:var(--muted);font-weight:600">ไม่จำเป็นต้องเปิดทุกวัน</span></summary><div id="rateJobStatus"></div><div id="rateTargetPicker"></div></details>
-    </div>
-
-    <div class="card">
       <h2>ปฏิทิน Event ในพื้นที่</h2>
       <p class="desc">ใช้เฉพาะ Event ที่มีแหล่งออนไลน์และเวลาที่ดึงล่าสุด รายการกรอกเองจะเป็นเพียงบันทึกภายในและไม่นำไปสร้างคำแนะนำราคา</p>
       <div class="status-strip" id="eventDataStatus"></div>
@@ -932,82 +847,15 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
   </section>
 
   <section class="view" id="view-market">
-
     <div class="card">
-      <div class="voice-head">
-        <div><div class="page-kicker">Social Listening &amp; Guest Voice</div>
-          <h2>เสียงของผู้เข้าพัก · <span class="em" id="revHotelName">—</span></h2>
-          <p class="desc">สรุปทุก 7 วันจากรีวิวออนไลน์ พร้อมประเด็นเร่งด่วนและสถานะการแก้ไข</p></div>
-        <div class="voice-actions"><span class="data-badge" id="voiceDataBadge">WAITING FOR VERIFIED DATA</span>
-        <div class="toggle" id="revToggle">
-          <button data-yr="all" class="active">สัปดาห์นี้</button>
-          <button data-yr="cur">สะสมทั้งหมด</button>
-        </div>
-        </div>
+      <div class="exec-section-title">
+        <div><div class="page-kicker">Guest Reviews · Agoda · Booking.com · Trip.com · Traveloka · Google</div>
+          <h2>คะแนนรีวิวลูกค้า · ทุกโรงแรม</h2></div>
+        <button class="btn sm mgr-only" id="otaEditBtn">✏️ อัปเดตคะแนน</button>
       </div>
-      <div class="voice-summary" id="voiceSummary"></div>
-      <div id="voiceInsightContent">
-      <div class="voice-kpis" id="voiceKpis"></div>
-      <div class="voice-grid">
-        <div class="voice-panel"><h3>แนวโน้มคะแนน 6 สัปดาห์</h3><div class="sub">คะแนนมาตรฐานเต็ม 5 · เทียบแบบสัปดาห์ต่อสัปดาห์</div><div id="voiceTrend"></div></div>
-        <div class="voice-panel"><h3>Sentiment Breakdown</h3><div class="sub">วิเคราะห์คำชม ความเห็นกลาง และคำติจากรีวิวใหม่</div><div id="voiceSentiment"></div></div>
-      </div>
-      <div class="topic-grid">
-        <div class="voice-panel"><h3>💚 สิ่งที่ลูกค้าชมมากที่สุด</h3><div class="sub">หัวข้อที่สร้างความประทับใจในสัปดาห์นี้</div><ul class="topic-list" id="voicePraises"></ul></div>
-        <div class="voice-panel"><h3>⚠️ สิ่งที่ลูกค้าติบ่อยที่สุด</h3><div class="sub">หัวข้อที่ควรส่งต่อให้ทีมปฏิบัติการ</div><ul class="topic-list" id="voiceComplaints"></ul></div>
-      </div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>📈 หัวข้อที่กำลังเพิ่มขึ้น</h3><div class="sub">จำนวนการพูดถึงเพิ่มจากสัปดาห์ก่อน</div><div class="rising-wrap" id="voiceRising"></div></div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>🚨 รีวิวเร่งด่วนที่ควรตอบ</h3><div class="sub">รีวิว 1–2 ดาว หรือประเด็นความปลอดภัย/ความสะอาดที่ต้องติดตามทันที</div><div id="voiceUrgent"></div></div>
-      <div class="voice-panel" style="margin-bottom:14px"><h3>Workflow การรับเรื่องและแก้ไข</h3><div class="sub">สถานะถูกบันทึกแยกรายโรงแรมในเครื่องนี้</div><div class="workflow-table"><table><thead><tr><th>ประเด็น</th><th>ผู้รับผิดชอบ</th><th>อัปเดตล่าสุด</th><th>สถานะ</th></tr></thead><tbody id="voiceWorkflow"></tbody></table></div></div>
-      </div>
-      <div id="voicePlatformContent">
-      <div class="platform-note"><div><b>คะแนนแยกตามแพลตฟอร์ม</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px">Google · Agoda · Booking.com · Tripadvisor · Facebook</div></div><div style="font-size:13px;color:var(--muted)">คะแนนรวมเฉลี่ย: <b id="revAvg" style="color:var(--gold);font-size:16px"></b></div></div>
-      <div class="rev-grid" id="revGrid"></div>
-      </div>
-      <div class="src" id="revSrc"></div>
-    </div>
-
-    <div class="card">
-      <div class="page-kicker">Market Intelligence · รายชื่อเบื้องต้น</div>
-      <h2>ตลาดที่พักรอบ <span class="em" id="marketHotelName">—</span></h2>
-      <p class="desc">ใช้ระยะเส้นตรง 5 กม. จากพิกัดโรงแรมของเรา และแยกโรงแรมหลักออกจากที่พักทางเลือก</p>
-      <div class="market-alert"><b>หลักการใช้ข้อมูล:</b> รายการที่ขึ้น “รอยืนยัน” เป็นผู้เล่นในพื้นที่ที่พบจากแหล่งออนไลน์ แต่ยังไม่ใช้รวมจำนวนห้องหรือคำนวณ Market Share จนกว่าจะยืนยันพิกัดและจำนวนห้องจากแหล่งที่เชื่อถือได้</div>
-      <div class="market-entry">
-        <div class="market-entry-head"><div><h3>กรอกผลงานของโรงแรมเรา</h3><p>บันทึกแยกตามโรงแรมที่เลือก · ใช้เตรียมตัวตั้งของ Market Share ฝั่งเรา</p></div><span class="status-chip wait" id="marketInputStatus">ยังไม่บันทึก</span></div>
-        <div class="market-input-grid">
-          <div><label class="fld">วันที่ข้อมูล</label><input type="date" id="marketBusinessDate"></div>
-          <div><label class="fld">ห้องพร้อมขาย</label><input type="number" id="marketRoomsAvailable" min="0" step="1" placeholder="เช่น 100"></div>
-          <div><label class="fld">Occupancy (%)</label><input type="number" id="marketOcc" min="0" max="100" step="0.1" placeholder="เช่น 72.5"></div>
-          <div><label class="fld">ADR (บาท)</label><input type="number" id="marketAdr" min="0" step="1" placeholder="เช่น 1,250"></div>
-          <button class="btn sm" id="saveMarketInput">บันทึก</button>
-        </div>
-        <div class="market-calc" id="marketOwnCalc"></div>
-      </div>
-      <div class="market-kpis" id="marketKpis"></div>
-      <div class="market-tools">
-        <div class="market-filter" id="marketFilter">
-          <button data-market-filter="all" class="active">ทั้งหมด</button>
-          <button data-market-filter="primary">โรงแรมหลัก</button>
-          <button data-market-filter="alternative">ที่พักทางเลือก</button>
-        </div>
-        <span class="src" style="margin:0">ระยะทาง = เส้นตรงจากพิกัด · ไม่ใช่ระยะขับรถ</span>
-      </div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>ชื่อที่พัก</th><th>ประเภท</th><th>สถานะ</th><th class="num">ระยะจากเรา</th><th class="num">จำนวนห้อง</th><th>แหล่งข้อมูล</th></tr></thead>
-          <tbody id="marketTable"></tbody>
-        </table>
-      </div>
-      <div class="src" id="marketFootnote"></div>
-    </div>
-    <div class="card">
-      <div class="page-kicker">Primary Benchmark · GO! Hotel Bowin</div>
-      <h2>ติดตามคู่เทียบหลักอย่างใกล้ชิด</h2>
-      <p class="desc">เทียบราคาพักคืนนี้กับโรงแรมที่เลือก และเก็บสัญญาณรีวิว/การขยายสาขาจากแหล่งที่ตรวจสอบได้ โดยไม่ประมาณ Occupancy ของคู่แข่ง</p>
-      <div class="market-kpis" id="goHotelKpis"></div>
-      <div id="goHotelSummary"></div>
-      <div style="overflow-x:auto"><table><thead><tr><th>สัญญาณ</th><th>ค่าล่าสุด</th><th>ความหมายเชิงแข่งขัน</th><th>แหล่งข้อมูล</th></tr></thead><tbody id="goHotelSignals"></tbody></table></div>
-      <div class="src" id="goHotelFootnote"></div>
+      <div class="tg-note" id="otaNote"></div>
+      <div id="otaGroup"></div>
+      <div id="otaBoard"></div>
     </div>
   </section>
 
@@ -1020,7 +868,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
           <div><label class="fld">ปี</label><select id="inYear"></select></div>
         </div>
       </div>
-      <div class="tg-note">แก้ตัวเลขในช่องแล้วกด “บันทึกทั้งหมด” ครั้งเดียว · ถ้าอยากแยก 5 Target ให้ไปกดปุ่มตั้งเป้าที่หน้า “เป้าและผลงาน”</div>
+      <div class="tg-note">แก้ตัวเลขในช่องแล้วกด “บันทึกทั้งหมด” ครั้งเดียว · ถ้าอยากแยก Target ย่อย ให้ไปกดปุ่มตั้งเป้าที่หน้า “เป้าและผลงาน”</div>
       <div id="inTargetRows"></div>
       <button class="btn mgr-only" id="inSaveTargets" style="margin-top:14px">บันทึกทั้งหมด</button>
     </div>
@@ -1072,7 +920,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <div class="card">
       <h2>ตั้งค่ารับรายงานทางอีเมล</h2>
       <div class="form-grid">
-        <div><label class="fld">ประเภทระบบ</label><select id="connectorType"><option value="pms">PMS</option><option value="channel">Channel Manager</option><option value="rate">Online Rate Shopper</option><option value="event">Event Feed</option></select></div>
+        <div><label class="fld">ประเภทระบบ</label><select id="connectorType"><option value="pms">PMS</option><option value="channel">Channel Manager</option><option value="review">รีวิวจาก OTA</option><option value="event">Event Feed</option></select></div>
         <div><label class="fld">ชื่อผู้ให้บริการ</label><input id="connectorVendor" type="text" placeholder="เช่น Cloudbeds, SiteMinder"></div>
         <div><label class="fld">อีเมลผู้ส่งรายงาน</label><input id="connectorSender" type="text" placeholder="report@erp-provider.com"></div>
         <div><label class="fld">อีเมลรับเฉพาะโรงแรมนี้</label><input id="connectorRecipient" type="text" placeholder="hotel-code@reports.yourdomain.com"></div>
@@ -1145,63 +993,15 @@ const SESS_KEY = "plaai_sess";
 
 let SB = null;
 let SESSION = null;                          // {token, user}
-let DATA = { hotels: [], events: [], areas: [], integrations: [], rateSnapshots: [], rateTargets: [], propertyRates: [], dailySales: [], marketInputs: [], competitorBenchmarks: [], salesTargets: [], pipeline: [], otb: [], occFc: [], occOut: [], pmsStats: [], reviewWorkflow: {}, settings: { lead_days: 7, default_range: "month" } };
-let STATE = { hotel: null, occ: 60, radius: 3, compSel: {}, compExtra: {}, revYear: "all",
-              range: "month", showHidden: false, connectors: {}, marketFilter: "all", eventType: "all",
+let DATA = { hotels: [], events: [], areas: [], integrations: [], dailySales: [],
+             salesTargets: [], pipeline: [], otb: [], occFc: [], occOut: [], pmsStats: [],
+             otaScores: [], settings: { lead_days: 7, default_range: "month" } };
+let STATE = { hotel: null, occ: 60, range: "month", showHidden: false, connectors: {}, eventType: "all",
               tgYear: new Date().getFullYear(), tgMonth: new Date().getMonth() + 1, tgMode: "simple",
-              fcOffset: 1, pipeFilter: "all", execScope: "all", present: false, inYear: new Date().getFullYear(), inMonth: new Date().getMonth() + 1 };
+              fcOffset: 1, pipeFilter: "all", execScope: "all", present: false,
+              inYear: new Date().getFullYear(), inMonth: new Date().getMonth() + 1 };
 let lastActivity = Date.now(), lastPing = Date.now(), idleTimer = null;
 
-const MARKET_SOURCES = {
-  rayong: "https://www.tripadvisor.com/HotelsNear-g297935-d10255933-Plaai_Prime_Hotel_Rayong-Rayong_Rayong_Province.html",
-  bowin: "https://www.traveloka.com/en-en/hotel/thailand/landmark/bo-win-91753374040472",
-  eec: "https://www.eeco.or.th/rayong-th/",
-  tourism: "https://www.eeco.or.th/development-and-promotion-of-tourism-within-eec-th/",
-  study: "https://so16.tci-thaijo.org/index.php/JSDP/article/view/1222"
-};
-const MARKET_PROPERTIES = [
-  {name:"Holiday Inn & Suites Rayong City Centre",zone:"rayong",type:"primary",source:"rayong",rooms:288,roomSource:"https://www.ihg.com/holidayinn/hotels/us/en/rayong/bkkrt/hoteldetail/rooms",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"HOP INN Rayong",zone:"rayong",type:"primary",source:"rayong",rooms:75,roomSource:"https://www.hopinnhotel.com/th/our-hotels/hop-inn-rayong",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"Golden City Rayong Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:260,roomSource:"https://www.expedia.com/Rayong-Hotels-Golden-City-Rayong.h8976574.Hotel-Information",roomSourceLabel:"Expedia"},
-  {name:"Marquise Boutique Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:34,roomSource:"https://www.hotels.com/ho622338752/marquise-boutique-hotel-rayong-thailand/",roomSourceLabel:"Hotels.com"},
-  {name:"B2 Rayong Boutique & Budget Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:78,roomSource:"https://www.hotels.com/ho1567300768/b2-rayong-boutique-and-budget-hotel-rayong-thailand/",roomSourceLabel:"Hotels.com"},
-  {name:"Novotel Rayong Star Convention Centre",zone:"rayong",type:"primary",source:"rayong",rooms:234,roomSource:"https://www.novotelrayongstarconventioncentre.com/",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"Star Convention Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:336,roomSource:"https://www.starconventionhotel.com/winter-resort-homepage/",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"Kameo Grand Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong",rooms:137,roomSource:"https://www.capekantaryhotels.com/pdf/Factsheet/Kameo-Grand-Hotel-Rayong.pdf",roomSourceLabel:"Hotel Factsheet"},
-  {name:"Classic Kameo Hotel & Serviced Apartments",zone:"rayong",type:"primary",source:"rayong",rooms:198,roomSource:"https://www.agoda.com/classic-kameo-hotel-serviced-apartments-rayong/hotel/rayong-th.html",roomSourceLabel:"Agoda"},
-  {name:"Tamarind Garden Hotel",zone:"rayong",type:"primary",source:"rayong",rooms:90,roomSource:"https://www.tripadvisor.com/Hotel_Review-g297935-d4323087-Reviews-Tamarind_Garden_Hotel-Rayong_Rayong_Province.html",roomSourceLabel:"Tripadvisor"},
-  {name:"Rayong City Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Central Place Hotel",zone:"rayong",type:"primary",source:"rayong"},
-  {name:"Fortune Saeng Chan Beach Hotel Rayong",zone:"rayong",type:"primary",lat:12.6632963,lng:101.2458603,source:"rayong",rooms:107,roomSource:"https://www.fortunehotelgroup.com/fortune-saengchan-beach-hotel/en/rooms/",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"Kantary Bay Hotel Rayong",zone:"rayong",type:"primary",lat:12.6655294,lng:101.2364596,source:"rayong",rooms:194,roomSource:"https://www.hotels.com/ho355626/kantary-bay-hotel-rayong-rayong-thailand/",roomSourceLabel:"Hotels.com"},
-  {name:"I Talay Lodge Boutique Hotel",zone:"rayong",type:"primary",lat:12.6619289,lng:101.2529459,source:"rayong"},
-  {name:"Banchaitalay Room",zone:"rayong",type:"alternative",lat:12.6638355,lng:101.2435226,source:"rayong"},
-  {name:"Star 3 Residence",zone:"rayong",type:"alternative",source:"rayong",rooms:397,roomSource:"https://www.tripadvisor.co.uk/Hotel_Review-g297935-d12284223-Reviews-Star_3_Residence-Rayong_Rayong_Province.html",roomSourceLabel:"Tripadvisor"},
-  {name:"Charisma Residence",zone:"rayong",type:"alternative",source:"rayong"},
-  {name:"Phavina Service Residence",zone:"rayong",type:"alternative",source:"rayong"},
-  {name:"Banyan Residence",zone:"rayong",type:"alternative",source:"rayong"},
-  {name:"Prew Lom Chom Nam Resort",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"ATOUR Rayong Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.expedia.com/Pattaya-Hotels-ATOUR-Rayong-Hotel.h126450757.Hotel-Information",roomSourceLabel:"Expedia"},
-  {name:"Interpark Hotel & Residence Eastern Seaboard",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"HOP INN Chonburi Bowin",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.hopinnhotel.com/th/our-hotels/hop-inn-chonburi-bowin",roomSourceLabel:"เว็บไซต์โรงแรม"},
-  {name:"OK Resort Borwin",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"Arcadia Resort",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"Sakura Boutique Hotel",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"I-Home Residence and Hotel",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"Platinum Hotel",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"Saitran Resort Bowin",zone:"bowin",type:"primary",source:"bowin"},
-  {name:"GO Hotel Bowin",zone:"bowin",type:"primary",source:"bowin",rooms:79,roomSource:"https://www.centralpattana.co.th/en/investor-relations/assets-under-central-pattana/hotel-properties",roomSourceLabel:"Central Pattana",note:"จุดอ้างอิงบ่อวินพบประมาณ 5.02 กม. ต้องยืนยันจากพิกัดโรงแรมของเรา"},
-  {name:"The Contrast i Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:200,roomSource:"https://www.agoda.com/the-contrast-i-hotel/hotel/rayong-th.html",roomSourceLabel:"Agoda",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
-  {name:"Eastpana Hotel",zone:"bowin",type:"primary",source:"bowin",rooms:368,roomSource:"https://impt.io/green-hotels/thailand/si-racha/eastpana-hotel-sha-extra-plus/",roomSourceLabel:"IMPT Hotels",note:"อยู่วงตลาดรอบนอกจนกว่าจะยืนยันพิกัด"},
-  {name:"Grand Esie Service Apartment",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"I Am Daily Mansion",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"ST Residence@Rayong",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"Baan Mae Residence",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"Kiangtan Houses",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"Thana Apartment",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"SPM Residence",zone:"bowin",type:"alternative",source:"bowin"},
-  {name:"R.J. Mansion",zone:"bowin",type:"alternative",source:"bowin"}
-];
 const SALES_OPPORTUNITIES = [
   {priority:"A · เริ่มก่อน",province:"ชลบุรี · ศรีราชา · แหลมฉบัง",why:"โรงงานและทีมวิศวกรใกล้บ่อวิน เหมาะกับ Corporate Rate / Long Stay",target:"เน้นบ่อวิน",accounts:[{name:"Mitsubishi Motors Thailand",url:"https://www.mitsubishi-motors.co.th/en/about-us/contact-us"},{name:"DENSO Bangpakong",url:"https://www.denso.com/th/en/about-us/company-information/dnth/"},{name:"Air Systems Thailand · Pinthong 3",url:"https://www.denso.com/th/en/careers/opportunities/"}]},
   {priority:"A · เริ่มก่อน",province:"สมุทรปราการ",why:"ฐานยานยนต์และอิเล็กทรอนิกส์ที่ส่งทีมเข้า EEC เป็นประจำ",target:"ระยอง + บ่อวิน",accounts:[{name:"Toyota · Samrong",url:"https://www.toyota.co.th/corporate/company_profile"},{name:"DENSO · Samrong",url:"https://www.denso.com/th/en/about-us/company-information/dnth/"},{name:"DENSO International Asia",url:"https://www.denso.com/th/en/careers/opportunities/"}]},
@@ -1217,8 +1017,8 @@ const $$ = s => document.querySelectorAll(s);
 const baht = n => "฿" + Math.round(n || 0).toLocaleString("en-US");
 const money = n => n >= 1e6 ? "฿" + (n / 1e6).toFixed(2) + "M" : "฿" + Math.round(n || 0).toLocaleString("en-US");
 const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const num = v => (v == null || v === "") ? null : (isNaN(+v) ? null : +v);
 function toast(msg) { const t = $("#toast"); t.innerHTML = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2800); }
-function distKm(a, b, c, d) { const R = 6371, r = x => x * Math.PI / 180; const dLat = r(c - a), dLng = r(d - b); const s = Math.sin(dLat / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dLng / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s)); }
 const role = () => SESSION?.user?.role;
 const isOwner = () => role() === "owner";
 const isManager = () => role() === "owner" || role() === "revenue_manager";
@@ -1238,11 +1038,6 @@ function fmtTime(value) {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? "ยังไม่เคยอัปเดต" : d.toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
 }
-function localDateKey(value = new Date()) {
-  const d = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(d.getTime())) return "";
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
 function statusHTML(label, c) {
   const st = c?.status || "disconnected";
   const cls = st === "connected" ? "connected" : st === "pending" ? "pending" : "disconnected";
@@ -1252,20 +1047,6 @@ function statusHTML(label, c) {
 function hasRealKpi(h) {
   const k = h?.kpi;
   return isConnected(h, "pms") && k && k.occ != null && k.adr != null && k.revpar != null && k.mtd != null;
-}
-function realOwnRate(h) {
-  return DATA.propertyRates.find(r => r.hotel_key === h?.key && r.price != null && r.source_url && r.fetched_at) || null;
-}
-function latestRateSnapshotsForHotel(hotelKey) {
-  const latest = new Map();
-  DATA.rateSnapshots
-    .filter(r => r.hotel_key === hotelKey && r.source_url && r.fetched_at && r.price != null)
-    .forEach(r => {
-      const key = [r.competitor_name, r.platform, r.stay_date, r.room_type || ""].join("|");
-      const previous = latest.get(key);
-      if (!previous || new Date(r.fetched_at) > new Date(previous.fetched_at)) latest.set(key, r);
-    });
-  return [...latest.values()];
 }
 function eventRelevantToHotel(event, hotel) {
   const place = `${event.area || ""} ${event.city || ""}`.toLowerCase();
@@ -1338,7 +1119,6 @@ async function startApp() {
   $("#whoRole").textContent = roleLabel;
   $("#modeText").textContent = "Live";
   $("#modeDot").classList.add("live");
-  // ซ่อนแท็บ/ปุ่มตามสิทธิ์
   $("#adminBlocks").style.display = isOwner() ? "" : "none";
   $$(".mgr-only").forEach(el => el.style.display = isManager() ? "" : "none");
   await loadAll();
@@ -1347,25 +1127,20 @@ async function startApp() {
 }
 
 async function loadAll() {
-  const [h, ev, ar, st, con, rates, rateTargets, ownRates, sales, marketInputs, reviewWorkflow, competitorBenchmarks, salesTargets, pipeline, otb, occFc, occOut, pmsStats] = await Promise.all([
+  const [h, ev, ar, st, con, sales, salesTargets, pipeline, otb, occFc, occOut, pmsStats, otaScores] = await Promise.all([
     SB.from("hotels").select("*").eq("active", true).order("sort"),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
     SB.from("settings").select("*").eq("id", 1).maybeSingle(),
     SB.from("integration_connections").select("*"),
-    SB.from("rate_snapshots").select("*").order("fetched_at", { ascending: false }).limit(1000),
-    SB.rpc("rate_shop_status", { p_token: SESSION.token }),
-    SB.from("property_rate_snapshots").select("*").order("fetched_at", { ascending: false }).limit(1000),
     SB.from("daily_sales").select("*").order("business_date", { ascending: false }).limit(5000),
-    SB.rpc("market_share_input_status", { p_token: SESSION.token }),
-    SB.rpc("guest_voice_status", { p_token: SESSION.token }),
-    SB.from("competitor_benchmark_snapshots").select("*").order("observed_at", { ascending: false }).limit(200),
     SB.rpc("sales_target_status", { p_token: SESSION.token }),
     SB.rpc("revenue_pipeline_status", { p_token: SESSION.token }),
     SB.rpc("otb_status", { p_token: SESSION.token }),
     SB.rpc("occ_forecast_status", { p_token: SESSION.token }),
     SB.rpc("occ_outlook_status", { p_token: SESSION.token }),
     SB.rpc("pms_period_status", { p_token: SESSION.token }),
+    SB.rpc("ota_review_status", { p_token: SESSION.token }),
   ]);
   let hotels = h.data || [];
   if (role() === "hotel_manager") {
@@ -1373,22 +1148,14 @@ async function loadAll() {
     hotels = hotels.filter(x => allow.includes(x.key));
   }
   DATA.integrations = con.data || [];
-  DATA.rateSnapshots = rates.data || [];
-  DATA.rateTargets = Array.isArray(rateTargets.data) ? rateTargets.data : [];
-  DATA.propertyRates = ownRates.data || [];
   DATA.dailySales = sales.data || [];
-  DATA.marketInputs = Array.isArray(marketInputs.data) ? marketInputs.data : [];
-  DATA.competitorBenchmarks = competitorBenchmarks.data || [];
   DATA.salesTargets = Array.isArray(salesTargets.data) ? salesTargets.data : [];
   DATA.pipeline = Array.isArray(pipeline.data) ? pipeline.data : [];
   DATA.otb = Array.isArray(otb.data) ? otb.data : [];
   DATA.occFc = Array.isArray(occFc.data) ? occFc.data : [];
   DATA.occOut = Array.isArray(occOut.data) ? occOut.data : [];
   DATA.pmsStats = Array.isArray(pmsStats.data) ? pmsStats.data : [];
-  DATA.reviewWorkflow = (Array.isArray(reviewWorkflow.data) ? reviewWorkflow.data : []).reduce((out, row) => {
-    out[`${row.hotel_key}:${row.issue_key}`] = { status: row.status, updatedAt: row.updated_at, owner: row.owner_team || "" };
-    return out;
-  }, {});
+  DATA.otaScores = Array.isArray(otaScores.data) ? otaScores.data : [];
   DATA.hotels = hotels.map(hotel => ({
     ...hotel,
     integrations: DATA.integrations.filter(c => c.hotel_key === hotel.key).reduce((o, c) => {
@@ -1420,16 +1187,11 @@ function initUI() {
   });
   syncHotelBar("target");
   $("#occSlider").oninput = e => { STATE.occ = +e.target.value; renderPricing(); };
-  $("#refreshComp").onclick = async () => { await loadAll(); renderComp(); toast("อัปเดตราคาวันนี้แล้ว"); };
   $("#saveConnector").onclick = saveConnectorRequest;
   $("#applyCompare").onclick = renderReport;
   const years = Array.from({ length: 8 }, (_, i) => CURRENT_YEAR - i);
   $("#yearA").innerHTML = years.map(y => `<option value="${y}">${y + 543}</option>`).join("");
   $("#yearB").innerHTML = years.map(y => `<option value="${y}" ${y === CURRENT_YEAR - 1 ? "selected" : ""}>${y + 543}</option>`).join("");
-  $("#revToggle").querySelectorAll("button").forEach(b => b.onclick = () => {
-    $("#revToggle").querySelectorAll("button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); STATE.revYear = b.dataset.yr; renderReviews();
-  });
   $("#baseRateInput").oninput = e => { hotelByKey(STATE.hotel).base_rate = +e.target.value || 0; renderPricing(); renderRuleLabels(); };
   $("#contractInput").oninput = e => { hotelByKey(STATE.hotel).contract_rate = +e.target.value || 0; renderPricing(); };
   $("#bfInput").onchange = e => { hotelByKey(STATE.hotel).breakfast = e.target.value === "1"; renderPricing(); };
@@ -1447,16 +1209,10 @@ function initUI() {
     b.classList.add("active"); STATE.eventType = b.dataset.eventType; renderEvents();
   });
   $("#addAreaBtn").onclick = addArea;
-  $$("#marketFilter button").forEach(b => b.onclick = () => {
-    $$("#marketFilter button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); STATE.marketFilter = b.dataset.marketFilter; renderMarket();
-  });
-  ["marketRoomsAvailable", "marketOcc", "marketAdr"].forEach(id => $("#" + id).oninput = renderMarketOwnCalc);
-  $("#saveMarketInput").onclick = saveMarketInput;
+  $("#otaEditBtn").onclick = () => openOtaModal(null);
   // target vs actual
   $("#tgMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.tgMonth ? "selected" : ""}>${m}</option>`).join("");
   $("#tgYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.tgYear ? "selected" : ""}>${y + 543}</option>`).join("");
-  // เปลี่ยนเดือน/ปี = รีเฟรชทั้งตารางภาพรวมทั้งกลุ่มและหน้ารายตึก ไม่ใช่แค่หน้าตั้งเป้า
   const tgPeriodChanged = () => { renderTargets(); renderGroupOverview(); };
   $("#tgMonth").onchange = e => { STATE.tgMonth = +e.target.value; tgPeriodChanged(); };
   $("#tgYear").onchange = e => { STATE.tgYear = +e.target.value; tgPeriodChanged(); };
@@ -1490,24 +1246,25 @@ function initUI() {
   syncAll();
 }
 
-/* หน้าแรกใช้ช่อง "ดูข้อมูลของ" เลือกตึกเอง จึงไม่ต้องมีแถบการ์ดโรงแรมซ้ำ */
+/* หน้าที่ไม่ได้ใช้การ์ดเลือกโรงแรม จะซ่อนแถบนั้นไว้ */
 function syncHotelBar(tab) {
   const bar = document.querySelector(".hotelbar");
-  if (bar) bar.style.display = (tab === "target" || tab === "customer" || tab === "input") ? "none" : "";
+  if (bar) bar.style.display = (tab === "price" || tab === "connect") ? "" : "none";
 }
 
 function syncAll() {
-  renderScopeBar(); renderGroupOverview(); renderOccBoard(); renderTargets(); renderForecast(); renderPipeline(); renderInputView();
+  renderScopeBar(); renderLastNight(); renderGroupOverview(); renderOccBoard();
+  renderTargets(); renderForecast(); renderPipeline(); renderInputView();
   setScope(STATE.execScope);
   renderHotelCards(); renderDash(); renderPricing(); renderRules();
-  renderConnections(); renderComp(); renderEvents(); renderAreas(); renderMarket(); renderReviews(); renderReport();
+  renderConnections(); renderEvents(); renderAreas();
+  renderSalesOpportunity(); renderOtaReviews(); renderReport();
   if (isOwner()) { renderUsers(); renderHotelAdmin(); }
 }
 
 /* ================= TARGET vs ACTUAL ================= */
 const TG_MONTH_ABBR = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const TG_MONTH_TH = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-/* โครง 5 Target · Function/Banquet ใช้เฉพาะตึกที่มีห้องประชุมและรับงานจัดเลี้ยง */
 const TG_NUM = ["①","②","③","④","⑤","⑥"];
 const TG_LINES = [
   { label: "Corporate Room Revenue",  t: "t_corporate",   a: "a_corporate",   hint: "บริษัทเอกชน" },
@@ -1553,15 +1310,13 @@ function tgCompute(h) {
 const VIZ = { otb: "#3987e5", pipe: "#d95926", gap: "#2c3f52" };
 const execHotels = () => STATE.execScope === "all" ? DATA.hotels : DATA.hotels.filter(h => h.key === STATE.execScope);
 
-/* เส้นแนวโน้มรายได้รายวัน · ซีรีส์เดียว จึงไม่ต้องมี legend */
-/* กราฟแท่งรายได้รายวัน · ซีรีส์เดียวจึงไม่ต้องมี legend · ตัวเลขติดบนแท่งทุกแท่ง
-   เส้นประ = เป้าเฉลี่ยต่อวัน ทำให้เห็นทันทีว่าวันไหนต่ำกว่าที่ควรได้ */
+/* กราฟแท่งรายได้รายวัน · เส้นประ = เป้าเฉลี่ยต่อวัน */
 function sparkline(h, c, days = 7) {
   const rows = (h.daily_sales || []).slice().sort((a, b) => a.date < b.date ? -1 : 1).slice(-days);
   if (rows.length < 2) return "";
   const vals = rows.map(r => +r.revenue || 0);
   const perDay = c && c.target ? c.target / c.daysInMonth : 0;
-  const mx = Math.max(...vals, perDay) || 1;          /* แกนเริ่มที่ 0 เสมอ ไม่ตัดฐาน */
+  const mx = Math.max(...vals, perDay) || 1;
   const dow = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
   const bars = rows.map((r, i) => {
     const d = new Date(r.date + "T00:00:00");
@@ -1579,8 +1334,139 @@ function sparkline(h, c, days = 7) {
   return `<div class="spark-wrap">
     <div class="spark-cap"><span>รายได้รายวัน ${rows.length} วันล่าสุด${perDay ? ` · <i class="refkey"></i> เส้นประ = เป้าเฉลี่ยวันละ <b>${money(perDay)}</b>` : ""}</span><span>สูงสุด ${money(Math.max(...vals))}</span></div>
     <div class="bchart-wrap"><div class="bchart" role="img"
-      aria-label="รายได้รายวัน ${rows.length} วันล่าสุดของ ${esc(h.name)}${perDay ? ` เทียบเป้าเฉลี่ยวันละ ${money(perDay)}` : ""}">${bars}</div>${ref}</div>
+      aria-label="รายได้รายวัน ${rows.length} วันล่าสุดของ ${esc(h.name)}">${bars}</div>${ref}</div>
   </div>`;
+}
+
+/* ================= เมื่อคืน · Occupancy และราคาห้องจริง ================= */
+/* ที่มา: รายงาน S030 (EASYFO) และ Manager report (HotelTime) ที่เข้าอีเมลทุกเช้า
+   ใช้ % Occupancy ที่รายงานคิดมาให้ เพราะฐานคือ "ห้องพร้อมขาย" ไม่ใช่ห้องทั้งตึก */
+const OCC_FLOOR = 80;
+
+function lnRow(h) {
+  const ds = (h.daily_sales || []).slice().sort((a, b) => a.date < b.date ? 1 : -1)[0] || null;
+  const st = DATA.pmsStats.filter(x => x.hotel_key === h.key && x.period === "today")
+    .slice().sort((a, b) => a.snapshot_date < b.snapshot_date ? 1 : -1)[0] || null;
+  const date = st && (!ds || st.snapshot_date >= ds.date) ? st.snapshot_date : (ds ? ds.date : null);
+  if (!date) return null;
+  const s = st && st.snapshot_date === date ? st : null;
+  const d = ds && ds.date === date ? ds : null;
+  const sold = num(s?.rooms_occ) ?? num(d?.rooms_sold);
+  const avail = num(s?.rooms_avail) ?? num(d?.rooms_available);
+  const roomRev = num(s?.room_revenue) ?? num(d?.room_revenue);
+  const totRev = num(s?.total_revenue) ?? num(d?.revenue);
+  const occ = num(s?.occ_pct) ?? num(d?.occupancy_pct) ?? (avail && sold != null ? sold / avail * 100 : null);
+  const adr = (roomRev != null && sold) ? roomRev / sold : (num(s?.adr) ?? num(d?.adr));
+  const revpar = (roomRev != null && avail) ? roomRev / avail : null;
+  const lySold = num(s?.ly_rooms_occ), lyAvail = num(s?.ly_rooms_avail), lyRoomRev = num(s?.ly_room_revenue);
+  const lyOcc = num(s?.ly_occ_pct) ?? (lyAvail && lySold != null ? lySold / lyAvail * 100 : null);
+  const lyAdr = (lyRoomRev != null && lySold) ? lyRoomRev / lySold : null;
+  return { h, date, sold, avail, occ, adr, roomRev, totRev, revpar,
+           lySold, lyAvail, lyOcc, lyAdr, lyRoomRev, src: d?.source || null };
+}
+
+/* กราฟรายคืน 7 คืนล่าสุด · แท่ง = Occupancy (มีช่วง 0–100 จึงเห็นรูปทรงชัด)
+   ใต้แท่งบอกราคาห้องเฉลี่ยของคืนนั้น · เส้นประ = 80% เกณฑ์เดียวกับกราฟล่วงหน้า */
+function lnChart(h) {
+  const rows = (h.daily_sales || []).slice().sort((a, b) => a.date < b.date ? -1 : 1).slice(-7);
+  if (rows.length < 2) return "";
+  const dow = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+  const adrOf = r => {
+    const rev = num(r.room_revenue), sold = num(r.rooms_sold);
+    return (rev != null && sold) ? rev / sold : num(r.adr);
+  };
+  const adrs = rows.map(adrOf).filter(v => v != null);
+  const avgAdr = adrs.length ? adrs.reduce((a, b) => a + b, 0) / adrs.length : null;
+  const bars = rows.map(r => {
+    const o = num(r.occupancy_pct) ?? 0;
+    const a = adrOf(r);
+    const d = new Date(r.date + "T00:00:00");
+    const low = o < OCC_FLOOR;
+    const hp = Math.max(3, Math.min(100, o));
+    return `<div class="bcol" title="${r.date} · Occ ${o.toFixed(1)}%${a != null ? ` · ราคาเฉลี่ย ${baht(a)}` : ""}">
+      <div class="btrack"><div class="bfill${low ? " under" : ""}" style="height:${hp.toFixed(1)}%"></div>
+        <span class="bval${low ? " under" : ""}" style="bottom:calc(${hp.toFixed(1)}% + 4px)">${o.toFixed(0)}%</span></div>
+      <div class="blab">${dow[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}</div>
+      <div class="blab2">${a == null ? "—" : baht(a)}</div></div>`;
+  }).join("");
+  const lowDays = rows.filter(r => (num(r.occupancy_pct) ?? 0) < OCC_FLOOR).length;
+  return `<div class="spark-wrap">
+    <div class="spark-cap"><span>Occupancy รายคืน ${rows.length} คืนล่าสุด · ตัวเลขใต้แท่งคือราคาห้องเฉลี่ยคืนนั้น · <i class="refkey"></i> เส้นประ = ${OCC_FLOOR}%</span>
+      <span>${avgAdr != null ? `ราคาเฉลี่ย ${rows.length} คืน <b>${baht(avgAdr)}</b> · ` : ""}ต่ำกว่า ${OCC_FLOOR}% <b>${lowDays} คืน</b></span></div>
+    <div class="bchart-wrap occ-wrap"><div class="bchart" role="img"
+      aria-label="Occupancy และราคาห้องเฉลี่ยรายคืนของ ${esc(h.name)}">${bars}</div>
+      <div class="bref" style="bottom:calc(var(--lab) + var(--trk) * 0.80)"></div></div>
+  </div>`;
+}
+
+function renderLastNight() {
+  if (!$("#cardLastNight")) return;
+  const all = DATA.hotels.map(lnRow).filter(Boolean);
+  const rows = execHotels().map(lnRow).filter(Boolean);
+  const latest = all.map(r => r.date).sort().pop() || null;
+  $("#lnDate").textContent = latest
+    ? new Date(latest + "T00:00:00").toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+    : "—";
+  const group = STATE.execScope === "all";
+  $("#lnDesc").textContent = group ? "แตะชื่อโรงแรมเพื่อดูราคาห้องรายคืน" : "";
+
+  if (!rows.length) {
+    $("#lnTiles").innerHTML = "";
+    $("#lnBody").innerHTML = `<div class="tg-empty">ยังไม่มีตัวเลขของคืนที่ผ่านมาเข้าระบบ — รอรายงานรอบเช้าถัดไปจากอีเมล</div>`;
+    $("#lnNote").innerHTML = ""; return;
+  }
+
+  const sum = f => rows.reduce((t, r) => t + (num(r[f]) || 0), 0);
+  const sold = sum("sold"), avail = sum("avail"), roomRev = sum("roomRev"), totRev = sum("totRev");
+  const occ = avail ? sold / avail * 100 : null, adr = sold ? roomRev / sold : null;
+  const ly = rows.filter(r => r.lySold != null && r.lyAvail);
+  const lySold = ly.reduce((t, r) => t + r.lySold, 0), lyAvail = ly.reduce((t, r) => t + r.lyAvail, 0);
+  const lyRev = ly.reduce((t, r) => t + (r.lyRoomRev || 0), 0);
+  const lyOcc = lyAvail ? lySold / lyAvail * 100 : null;
+  const lyAdr = lySold ? lyRev / lySold : null;
+  const cmp = (a, b, unit) => (a == null || b == null) ? null : {
+    txt: (a - b >= 0 ? "🟢 " : "🔴 ") + "ปีก่อน " + (unit === "%" ? b.toFixed(1) + "%" : baht(b))
+      + " · " + (a - b >= 0 ? "+" : "−") + (unit === "%" ? Math.abs(a - b).toFixed(1) + " จุด" : baht(Math.abs(a - b))),
+    cls: a - b >= 0 ? "up" : "down"
+  };
+  const cOcc = cmp(occ, lyOcc, "%"), cAdr = cmp(adr, lyAdr, "฿");
+  $("#lnTiles").innerHTML = [
+    { t: "Occupancy", v: occ == null ? "—" : occ.toFixed(1) + "%", d: cOcc ? cOcc.txt : `ขายได้ ${sold} ห้อง`, cls: cOcc?.cls },
+    { t: "ราคาห้องเฉลี่ย (ADR)", v: adr == null ? "—" : baht(adr), d: cAdr ? cAdr.txt : "รายได้ค่าห้อง ÷ ห้องที่ขายได้", cls: cAdr?.cls },
+    { t: "ห้องที่ขายได้", v: `${sold} / ${avail}`, d: `ยังว่าง ${Math.max(0, avail - sold)} ห้อง` },
+    { t: "รายได้เมื่อคืน", v: money(totRev), d: `ค่าห้อง ${money(roomRev)}` + (totRev > roomRev ? ` · อาหารและอื่น ๆ ${money(totRev - roomRev)}` : "") },
+  ].map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
+
+  if (group) {
+    const ordered = rows.slice().sort((a, b) => (b.occ ?? -1) - (a.occ ?? -1));
+    $("#lnBody").innerHTML = `<div style="overflow-x:auto;margin-top:18px"><table class="grp-tbl" id="lnTable" style="min-width:840px">
+      <thead><tr><th>โรงแรม</th><th class="num">Occupancy</th><th class="num">ห้องที่ขายได้</th>
+        <th class="num">ราคาห้องเฉลี่ย</th><th class="num">รายได้ค่าห้อง</th><th class="num">รายได้รวม</th>
+        <th class="num">เทียบปีก่อน</th></tr></thead>
+      <tbody>${ordered.map(r => `<tr data-ln="${esc(r.h.key)}">
+        <td><div class="grp-name">${esc(r.h.name)}</div>
+          <div class="grp-sub">${r.date === latest ? "ข้อมูลล่าสุด" : "ข้อมูล " + r.date}</div></td>
+        <td><span class="grp-occ${r.occ != null && r.occ < OCC_FLOOR ? " low" : ""}">${r.occ == null ? "—" : r.occ.toFixed(1) + "%"}</span></td>
+        <td>${r.sold == null ? "—" : `<b>${r.sold}</b><span class="sub">จากพร้อมขาย ${r.avail ?? "—"} ห้อง</span>`}</td>
+        <td><b>${r.adr == null ? "—" : baht(r.adr)}</b>${r.revpar != null ? `<span class="sub">RevPAR ${baht(r.revpar)}</span>` : ""}</td>
+        <td>${r.roomRev == null ? "—" : money(r.roomRev)}</td>
+        <td><b>${r.totRev == null ? "—" : money(r.totRev)}</b></td>
+        <td>${r.lyOcc == null ? '<span class="sub">รายงานไม่มีปีก่อน</span>'
+          : `${gapTxt(r.occ, r.lyOcc, "%")}<span class="sub">Occ ปีก่อน ${r.lyOcc.toFixed(1)}%${r.lyAdr != null ? ` · ADR ${baht(r.lyAdr)}` : ""}</span>`}</td>
+      </tr>`).join("")}</tbody></table></div>`;
+    $("#lnBody").querySelectorAll("[data-ln]").forEach(tr => tr.onclick = () => setScope(tr.dataset.ln));
+  } else {
+    $("#lnBody").innerHTML = lnChart(rows[0].h);
+  }
+
+  const stale = latest ? Math.round((Date.now() - new Date(latest + "T00:00:00").getTime()) / 864e5) : null;
+  const srcs = [...new Set(rows.map(r => r.src).filter(Boolean))];
+  $("#lnNote").innerHTML =
+    `คืนที่ปิดยอดแล้ว <b>${latest || "—"}</b> · เข้าระบบอัตโนมัติจากรายงานที่ ERP ส่งเข้าอีเมลทุกเช้า`
+    + (srcs.length ? ` (${esc(srcs.join(" · "))})` : "")
+    + ` · Occupancy คิดจากห้องที่<b>พร้อมขาย</b>จริง ไม่ใช่ห้องทั้งตึก`
+    + (ly.length && ly.length < rows.length ? ` · เทียบปีก่อนมีเฉพาะ ${ly.length} ตึกที่รายงานมีคอลัมน์ปีก่อน` : "")
+    + (stale != null && stale > 1 ? ` · <b>⚠ ข้อมูลค้าง ${stale} วัน</b> ให้ตรวจที่แท็บตั้งค่าว่าอีเมลยังเข้าอยู่` : "");
 }
 
 function renderTargets() {
@@ -1593,7 +1479,6 @@ function renderTargets() {
   const maxDays = Math.max(0, ...stats.map(s => s.c.act.days));
   const lastDate = stats.map(s => s.c.act.lastDate).filter(Boolean).sort().pop();
 
-  /* ---- สรุปรวมเฉพาะตึกที่ตั้งเป้าแล้ว ---- */
   const scoped = stats.filter(x => x.c.target > 0);
   const gTarget = scoped.reduce((s, x) => s + x.c.target, 0);
   const gActual = scoped.reduce((s, x) => s + x.c.act.revenue, 0);
@@ -1601,17 +1486,14 @@ function renderTargets() {
   const gForecast = scoped.reduce((s, x) => s + x.c.forecast, 0);
   const gapPace = gActual - gPace, gapEnd = gForecast - gTarget;
   const pctTarget = gTarget ? gActual / gTarget * 100 : null;
-
   const scopeName = STATE.execScope === "all" ? "ทั้งกลุ่ม" : (hotelByKey(STATE.execScope)?.name || "");
 
-  /* ---- แถบบอกความครบถ้วนของข้อมูล ---- */
   const parts = [];
   if (!maxDays) parts.push(`<b>ยังไม่มียอดขายจริงของ${monthLabel}</b>ในระบบ`);
   else parts.push(`ยอดจริงถึง <b>${lastDate}</b> (${maxDays}/${daysInMonth} วัน) — ทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น ไม่ใช่วันปฏิทิน`);
   if (noTarget.length) parts.push(`ยังไม่ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> — ไม่นับรวมในสรุป เพื่อไม่ให้ % เพี้ยน`);
   $("#tgCoverage").innerHTML = parts.join(" · ");
 
-  /* ---- 4 ตัวเลขหลัก ---- */
   const sums = [
     { t: "เป้า" + (STATE.execScope === "all" ? "ทั้งกลุ่ม" : ""), v: money(gTarget), d: gTarget ? `นับ ${scoped.length} จาก ${stats.length} ตึกที่ตั้งเป้าแล้ว` : "ยังไม่ได้ตั้งเป้า" },
     { t: "ทำได้แล้ว", v: money(gActual), d: pctTarget == null ? "รอตั้งเป้าก่อน" : `${pctTarget.toFixed(1)}% ของเป้าทั้งเดือน` },
@@ -1620,7 +1502,6 @@ function renderTargets() {
   ];
   $("#tgSummary").innerHTML = sums.map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
-  /* ---- รายตึก · เรียงตึกที่ห่างเป้ามากสุดขึ้นก่อน ---- */
   $("#execListTitle").textContent = STATE.execScope === "all" ? "ผลงานรายโรงแรม" : `ยอดขายเดือนนี้ · ${scopeName}`;
   const dsc = $("#execListDesc");
   if (dsc) dsc.textContent = STATE.execScope === "all" ? "เรียงจากตึกที่ห่างเป้ามากที่สุดขึ้นก่อน" : "";
@@ -1676,6 +1557,25 @@ function tgIssue(h, c) {
   return `<div class="issue ${c.flag}">ช้ากว่าแผน <b>${money(-gap)}</b> · เหลืออีก ${c.daysInMonth - c.act.days} วัน ต้องทำวันละ <b>${money(Math.max(0, perDayNeed))}</b> — สูงกว่าที่ทำได้เฉลี่ยตอนนี้ <b>${needUp > 0 ? needUp.toFixed(0) + "%" : "—"}</b></div>`;
 }
 
+function tgBreakdownHtml(h, c) {
+  const lines = tgLines(h), r = c.row || {};
+  const rows = lines.map((l, i) => {
+    const t = tgNum(r[l.t]), a = tgNum(r[l.a]);
+    const pct = t ? a / t * 100 : null;
+    return `<tr><td>${TG_NUM[i]} ${l.label}<div class="fc-note">${l.hint}</div></td>
+      <td>${t ? money(t) : "—"}</td><td>${a ? money(a) : "—"}</td>
+      <td>${pct == null ? "—" : pct.toFixed(0) + "%"}</td>
+      <td>${t ? ((a - t >= 0 ? "+" : "−") + money(Math.abs(a - t))) : "—"}</td></tr>`;
+  }).join("");
+  const tSum = lines.reduce((s, l) => s + tgNum(r[l.t]), 0);
+  const aSum = lines.reduce((s, l) => s + tgNum(r[l.a]), 0);
+  return `<div class="tg-break"><table>
+    <thead><tr><th>Target</th><th>เป้า</th><th>ทำได้</th><th>%</th><th>ต่าง</th></tr></thead>
+    <tbody>${rows}<tr class="sum"><td>รวมเป้าย่อย</td><td>${tSum ? money(tSum) : "—"}</td>
+      <td>${aSum ? money(aSum) : "—"}</td><td>${tSum ? (aSum / tSum * 100).toFixed(0) + "%" : "—"}</td>
+      <td>${tSum ? ((aSum - tSum >= 0 ? "+" : "−") + money(Math.abs(aSum - tSum))) : "—"}</td></tr></tbody></table>
+    <div class="fc-note" style="margin-top:8px">เป้าย่อยกรอกมือที่ปุ่ม “แก้เป้า” · ถ้ายังไม่กรอกจะขึ้น “—” ไม่กระทบเป้ารวม</div></div>`;
+}
 
 function openTargetModal(key) {
   const h = hotelByKey(key); if (!h || !isManager()) return;
@@ -1708,7 +1608,7 @@ function openTargetModal(key) {
       p_note: $("#tg_note").value || ""
     });
     if (error || !data?.ok) { toast("❌ บันทึกเป้าไม่สำเร็จ"); return false; }
-    await loadAll(); renderTargets(); toast("✓ บันทึกเป้าของ " + h.name + " แล้ว");
+    await loadAll(); renderTargets(); renderGroupOverview(); toast("✓ บันทึกเป้าของ " + h.name + " แล้ว");
   });
   const hint = () => {
     let s = 0; lines.forEach((l, i) => s += tgNum($("#tg_t" + i).value));
@@ -1717,8 +1617,6 @@ function openTargetModal(key) {
   lines.forEach((l, i) => { $("#tg_t" + i).oninput = hint; });
   hint();
 }
-
-
 
 /* ================= หน้ารวมทั้งกลุ่ม + แถบเลือกตึก ================= */
 function renderScopeBar() {
@@ -1736,8 +1634,9 @@ function setScope(key) {
   const group = key === "all";
   $("#groupOverview").style.display = group ? "" : "none";
   $$(".scope-only").forEach(el => el.style.display = group ? "none" : "");
-  $$(".group-only").forEach(el => el.style.display = "none");   /* ไทล์รวมอยู่ในหน้ารวมอยู่แล้ว */
+  $$(".group-only").forEach(el => el.style.display = "none");
   renderScopeBar();
+  renderLastNight();
   if (group) renderGroupOverview(); else { renderOccBoard(); renderTargets(); renderForecast(); }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1765,7 +1664,7 @@ function renderGroupOverview() {
 
   const occCell = (h, hzKey) => {
     const o = outRow(h.key, hzKey);
-    if (!o || o.occ_now == null) return `<td><span class="mut">—</span></td>`;
+    if (!o || o.occ_now == null) return `<td><span class="sub">—</span></td>`;
     const now = +o.occ_now, ly = o.occ_last_year == null ? null : +o.occ_last_year;
     const gap = ly == null ? null : now - ly;
     return `<td><span class="grp-occ ${gap != null && gap <= OCC_GAP_BAD ? "low" : ""}">${now.toFixed(1)}%</span>
@@ -1818,7 +1717,7 @@ const outRow = (key, hz) => DATA.occOut.find(o => o.hotel_key === key && o.horiz
 const perStat = (key, period) => DATA.pmsStats.find(x => x.hotel_key === key && x.period === period);
 const pctTxt = v => v == null ? "—" : (+v).toFixed(2) + "%";
 const gapTxt = (a, b, unit) => {
-  if (a == null || b == null) return `<span class="mut">—</span>`;
+  if (a == null || b == null) return `<span class="sub">—</span>`;
   const d = a - b, up = d >= 0;
   const val = unit === "%" ? `${Math.abs(d).toFixed(1)} จุด` : money(Math.abs(d));
   return `<b class="${up ? "up" : "down"}">${up ? "+" : "−"}${val}</b>`;
@@ -1964,15 +1863,11 @@ function renderOccBoard() {
   wrap.querySelectorAll("[data-occ-paste]").forEach(b => b.onclick = () => openOccPasteModal(b.dataset.occPaste));
 }
 
-/* ---------- อ่านตารางที่ copy มาจากรายงาน ---------- */
-/* รองรับ 3 แบบ: EasyFlow S010 (7 DAYS FORECAST), EasyFlow S030 (Manager Report),
-   HotelTime (ตาราง Occupancy ที่มีคอลัมน์ปีก่อน) — วางรวมกันได้ ระบบแยกเอง */
+/* ---------- อ่านตารางที่ copy มาจากรายงาน (ทางสำรอง) ---------- */
 const numsIn = t => (t.match(/\(?-?[\d,]+(?:\.\d+)?\)?/g) || [])
   .map(x => { const neg = x.startsWith("("); const v = parseFloat(x.replace(/[(),]/g, "")); return isNaN(v) ? null : (neg ? -v : v); })
   .filter(v => v !== null);
 
-/* ตัวอ่านชุดเดียวกับที่ใช้ในตัวรับอีเมลอัตโนมัติ — รองรับ EasyFlow S010/S030 และ HotelTime
-   (หน้านี้เป็นทางสำรอง ปกติข้อมูลเข้าเองจากอีเมลทุกวัน) */
 const S030_FIELDS = [
   { re: /^Total\s+Rooms?\s+Avai\w*\s+for\s+Sale/i, f: "rooms_avail" },
   { re: /^Rooms?\s+Occupied/i, f: "rooms_occ" },
@@ -1984,14 +1879,11 @@ const S030_FIELDS = [
   { re: /^Avg\.?\s*Length\s+of\s+Stay/i, f: "alos" },
 ];
 
-
-
 function parseReport(text) {
   const daily = [];
   const per = { today: {}, mtd: {}, ytd: {} };
   let gotPeriod = false;
 
-  // HotelTime แยกเป็น 3 ชุด: provisional (ยังไม่ยืนยัน) · confirmed · total — ใช้ total เป็นหลัก
   const sec = { total: {}, confirmed: {}, provisional: {} };
   let section = "total";
   let refDates = [];
@@ -2013,12 +1905,9 @@ function parseReport(text) {
     const t = raw.trim();
     if (!t) continue;
 
-    // (1) แถวพยากรณ์รายวัน · วันที่อาจอยู่กลางบรรทัด เพราะรายงานพิมพ์ 2 ตารางเรียงกัน
     const dm = t.match(/(\d{2})[\/-](\d{2})[\/-](\d{4})/);
     if (dm) {
       const n = numsIn(t.slice(dm.index + dm[0].length));
-      // Occ% = ตัวเลขทศนิยมตัวแรก · ห้องทั้งหมด = ตัวถัดจากที่ Occ% ซ้ำรอบสอง
-      // (บางแถวคอลัมน์ Occ เว้นว่าง ทำให้นับตามตำแหน่งตรง ๆ ไม่ได้)
       const pi = n.findIndex((v) => !Number.isInteger(v) && v >= 0 && v <= 100);
       if (pi >= 2) {
         const occPct = n[pi];
@@ -2038,10 +1927,8 @@ function parseReport(text) {
       continue;
     }
 
-    // (2) Occupancy ล่วงหน้า — S030 (ค่าอยู่บรรทัดเดียวกัน) และ HotelTime (ค่าอยู่บรรทัดถัดไป)
     const sm = t.match(/occupancy\s*[-–—]\s*(provisional|confirmed|total)/i);
     if (sm) { flushPending(); section = sm[1].toLowerCase(); refDates = []; continue; }
-    // หัวคอลัมน์ของ HotelTime เป็นวันที่ล้วน 3 บรรทัด: ตอนนี้ / เดือนก่อน / ปีก่อน
     if (/^\d{4}-\d{2}-\d{2}$/.test(t)) { if (refDates.length < 3) refDates.push(t); continue; }
 
     let hz = null;
@@ -2063,7 +1950,7 @@ function parseReport(text) {
       const pcts = (t.match(/\d+(?:\.\d+)?\s*%/g) || []).map(parseFloat);
       const src = pcts.length ? pcts : numsIn(after).slice(-1);
       if (src.length) put(section, hz, span, src);
-      else pending = { hz, span, section, vals: [] };   // HotelTime: ตัวเลขอยู่บรรทัดถัดไป
+      else pending = { hz, span, section, vals: [] };
       continue;
     }
     if (pending) {
@@ -2076,7 +1963,6 @@ function parseReport(text) {
       flushPending();
     }
 
-    // (3) S030 — ผลประกอบการเทียบปีก่อน
     for (const fd of S030_FIELDS) {
       if (!fd.re.test(t)) continue;
       const n = numsIn(t.replace(fd.re, ""));
@@ -2093,7 +1979,6 @@ function parseReport(text) {
   }
 
   flushPending();
-  // ใช้ total ก่อน ถ้าไม่มีค่อยใช้ confirmed แล้วจึง provisional · เติม conf_* จากชุด confirmed
   const outMap = {};
   for (const hz of ["tomorrow", "next7", "next30"]) {
     const row = sec.total[hz] ?? sec.confirmed[hz] ?? sec.provisional[hz];
@@ -2114,17 +1999,6 @@ function parseReport(text) {
   return { daily, outlook: Object.values(outMap), periods };
 }
 
-function reportDate(text) {
-  const m = text.match(/Report\s*Date\s*:?\s*(\d{2})[\/-](\d{2})[\/-](\d{2,4})/i)
-    || text.match(/Statistic\s*For\s*:?\s*(\d{2})[\/-](\d{2})[\/-](\d{2,4})/i)
-    || text.match(/^(\d{4})-(\d{2})-(\d{2})$/m);
-  if (!m) return null;
-  if (m[1].length === 4) return `${m[1]}-${m[2]}-${m[3]}`;
-  const yy = m[3].length === 2 ? `20${m[3]}` : m[3];
-  return `${yy}-${m[2]}-${m[1]}`;
-}
-
-// รายงาน HotelTime มาเป็นอีเมล HTML — แปลงเป็นข้อความโดยให้แต่ละช่องตารางขึ้นบรรทัดใหม่
 function htmlToText(html) {
   return html
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
@@ -2134,11 +2008,11 @@ function htmlToText(html) {
     .replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"')
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .split(/\n/).map((l) => l.replace(/[ \t ]+/g, " ").trim()).filter(Boolean).join("\n");
+    .split(/\n/).map((l) => l.replace(/[ \t ]+/g, " ").trim()).filter(Boolean).join("\n");
 }
 
 function parseOccPaste(text) {
-  const t = /<\w+[^>]*>/.test(text) ? htmlToText(text) : text;   /* วางมาเป็น HTML ก็อ่านได้ */
+  const t = /<\w+[^>]*>/.test(text) ? htmlToText(text) : text;
   return parseReport(t);
 }
 
@@ -2148,10 +2022,7 @@ function openOccPasteModal(presetKey) {
     .map(h => `<option value="${esc(h.key)}" ${(presetKey || STATE.hotel) === h.key ? "selected" : ""}>${esc(h.name)}</option>`).join("");
   showModal("วางข้อมูลล่วงหน้าจากรายงาน PMS", `
     <div class="full pipe-hint"><b>ปกติไม่ต้องใช้หน้านี้</b> — ระบบอ่านรายงานจากอีเมลให้อัตโนมัติทุกวันแล้ว หน้านี้ไว้ใช้กรอกย้อนหลังหรือกรณีอีเมลไม่เข้า<br>
-      เปิดรายงาน แล้ว<b>ลากคลุมตารางแล้วคัดลอกมาวาง</b>ในช่องด้านล่าง ระบบแยกให้เองว่าเป็นแบบไหน<br>
-      • EASYFO — บล็อก <b>7 DAYS FORECAST AND AVAILABILITY</b> (บรรทัดขึ้นต้นด้วยวันที่ 31/08/2026)<br>
-      • HotelTime — ตาราง <b>Occupancy</b> (บรรทัด Tomorrow / Next 7 days / Next 30 days)<br>
-      วางพร้อมกันทั้งสองแบบก็ได้</div>
+      เปิดรายงาน แล้ว<b>ลากคลุมตารางแล้วคัดลอกมาวาง</b>ในช่องด้านล่าง ระบบแยกให้เองว่าเป็นแบบไหน</div>
     <div class="full"><label class="fld">โรงแรม</label><select id="op_hotel">${hotelOpts}</select></div>
     <div class="row2">
       <div><label class="fld">รายงาน ณ วันที่</label><input type="date" id="op_snap" value="${today}"></div>
@@ -2159,7 +2030,7 @@ function openOccPasteModal(presetKey) {
     </div>
     <div class="full" style="margin-top:8px"><label class="fld">คอลัมน์ "ปีก่อน" คือวันที่</label><input type="date" id="op_ly"></div>
     <div class="full" style="margin-top:10px"><label class="fld">วางข้อมูลที่นี่</label>
-      <textarea id="op_text" rows="9" class="paste-box" placeholder="31/08/2026    35   20   55  67.90        55  67.90   81   26              26&#10;01/09/2026     4   35   24  29.63        24  29.63   81   57              57&#10;&#10;Tomorrow      43.90 %   59.76 %   81.71 %&#10;Next 7 days   33.23 %   52.29 %   86.74 %"></textarea></div>
+      <textarea id="op_text" rows="9" class="paste-box" placeholder="วางตารางจากรายงานที่นี่"></textarea></div>
     <div class="full paste-preview" id="op_prev"></div>
   `, async () => {
     const { daily, outlook, periods } = parseOccPaste($("#op_text").value || "");
@@ -2181,7 +2052,7 @@ function openOccPasteModal(presetKey) {
       if (error || !data?.ok) okAll = false;
     }
     if (!okAll) { toast("❌ บันทึกไม่สำเร็จบางส่วน"); return false; }
-    await loadAll(); renderOccBoard(); renderTargets();
+    await loadAll(); renderOccBoard(); renderTargets(); renderLastNight();
     toast(`✓ บันทึกแล้ว · ล่วงหน้ารายวัน ${daily.length} แถว · ช่วงล่วงหน้า ${outlook.length} · เทียบปีก่อน ${periods.length} ช่วง`);
   });
   const prev = () => {
@@ -2200,8 +2071,6 @@ function openOccPasteModal(presetKey) {
 }
 
 /* ================= FORECAST & PIPELINE ================= */
-/* Market segment ตามมาตรฐาน USALI + Booking type (ห้องพักอย่างเดียว vs มีสัมมนา)
-   short = ใช้ในตาราง · long = ใช้ในช่องเลือก · target = ไปลงที่ Target ตัวไหนใน 5 Target */
 const PIPE_CATS = {
   corporate:     { short: "Corporate",      long: "Corporate · ห้องพักองค์กร",            target: "Corporate Room" },
   government:    { short: "Government",     long: "Government · ราชการ/รัฐวิสาหกิจ",      target: "Government Room" },
@@ -2221,7 +2090,6 @@ function fcPeriod() {
   base.setMonth(base.getMonth() + STATE.fcOffset);
   return { year: base.getFullYear(), month: base.getMonth() + 1 };
 }
-/* รายการนี้มีผลกับเดือนที่เลือกหรือไม่ */
 function pipeAppliesTo(p, year, month) {
   const at = mIndex(year, month), start = mIndex(+p.start_year, +p.start_month);
   if (!p.recurring) return at === start;
@@ -2251,7 +2119,6 @@ function renderForecast() {
   wrap.innerHTML = hotels.map(h => {
     const o = otbRow(h.key, year, month);
     const otb = o ? (+o.room_revenue || 0) + (+o.other_revenue || 0) : 0;
-    /* กันนับซ้ำ: รายการที่ติ๊กว่าจองเข้าระบบแล้วอยู่ในยอด OTB อยู่แล้ว */
     const rows = DATA.pipeline.filter(p => p.hotel_key === h.key && pipeAppliesTo(p, year, month));
     const extra = rows.filter(p => !p.in_otb);
     const pipeSum = extra.reduce((s, p) => s + (+p.amount || 0), 0);
@@ -2308,7 +2175,6 @@ function renderForecast() {
   wrap.querySelectorAll("[data-otb-edit]").forEach(b => b.onclick = () => openOtbModal(b.dataset.otbEdit));
 }
 
-/* ยอดจองล่วงหน้า — รายงานรายวันที่ ERP ส่งมามีแต่ยอดย้อนหลัง จึงต้องกรอกจากรายงาน Forecast/OTB */
 function openOtbModal(key) {
   const h = hotelByKey(key); if (!h || !canEditHotel(key)) return;
   const { year, month } = fcPeriod();
@@ -2339,7 +2205,6 @@ function openOtbModal(key) {
     await loadAll(); renderForecast(); toast("✓ บันทึกยอดจองล่วงหน้าแล้ว");
   });
 }
-
 
 function renderPipeline() {
   const tb = $("#pipeTable tbody"); if (!tb) return;
@@ -2478,8 +2343,8 @@ async function saveAllTargets() {
     const key = el.dataset.inTarget;
     const val = Math.max(0, +el.value || 0);
     const cur = DATA.salesTargets.find(x => x.hotel_key === key && +x.year === STATE.inYear && +x.month === STATE.inMonth);
-    if (!val && !cur) continue;                       // ไม่มีทั้งค่าเดิมและค่าใหม่ ข้ามไป
-    if (cur && Math.round(+cur.target_total) === val) continue;   // ไม่เปลี่ยน ข้ามไป
+    if (!val && !cur) continue;
+    if (cur && Math.round(+cur.target_total) === val) continue;
     const { data, error } = await SB.rpc("save_sales_target", {
       p_token: SESSION.token, p_hotel_key: key, p_year: STATE.inYear, p_month: STATE.inMonth,
       p_target_total: val,
@@ -2497,144 +2362,150 @@ async function saveAllTargets() {
   toast(failed ? `บันทึก ${saved} ตึก · ไม่สำเร็จ ${failed} ตึก` : `✓ บันทึกเป้า ${saved} ตึกแล้ว`);
 }
 
-/* ================= MARKET INTELLIGENCE ================= */
-function marketZone(h) {
-  const text = `${h?.key || ""} ${h?.city || ""}`.toLowerCase();
-  return text.includes("bowin") || text.includes("บ่อวิน") || text.includes("ปลวกแดง") ? "bowin" : "rayong";
+/* ================= SALES OPPORTUNITY ================= */
+function renderSalesOpportunity() {
+  const el = $("#salesOpportunityGrid"); if (!el) return;
+  el.innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card">
+    <div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p>
+    <div class="account-list">${(s.accounts || []).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>`).join("")}</div>
+    <div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
 }
-function readMarketInputs() {
-  try { return JSON.parse(localStorage.getItem("plaai_market_inputs") || "{}"); } catch (e) { return {}; }
-}
-function currentMarketInput(h) {
-  const remote = DATA.marketInputs.find(x => x.hotel_key === h.key);
-  if (remote) return {date: remote.business_date, roomsAvailable: remote.rooms_available, occ: remote.occupancy_pct, adr: remote.adr, savedAt: remote.updated_at, updatedBy: remote.updated_by, remote: true};
-  const saved = readMarketInputs()[h.key];
-  if (saved) return saved;
-  const latest = (h.daily_sales || [])[0] || {};
-  return {
-    date: latest.date || new Date().toISOString().slice(0, 10),
-    roomsAvailable: latest.rooms_available ?? h.rooms ?? "",
-    occ: latest.occupancy_pct ?? h.kpi?.occ ?? "",
-    adr: latest.adr ?? h.kpi?.adr ?? ""
+
+/* ================= GUEST REVIEWS · ทุก OTA หลัก ================= */
+/* เก็บคะแนนตามสเกลจริงของแต่ละเว็บ (Agoda/Booking/Traveloka เต็ม 10 · Trip.com/Google เต็ม 5)
+   แล้วแปลงเป็นเต็ม 10 เวลาเทียบกัน เพื่อไม่ให้ตัวเลขข้ามสเกลกัน */
+const OTA_PLATFORMS = [
+  { key: "agoda",     name: "Agoda",       scale: 10 },
+  { key: "booking",   name: "Booking.com", scale: 10 },
+  { key: "tripcom",   name: "Trip.com",    scale: 5  },
+  { key: "traveloka", name: "Traveloka",   scale: 10 },
+  { key: "google",    name: "Google",      scale: 5  },
+];
+const otaHist = (key, plat) => DATA.otaScores
+  .filter(r => r.hotel_key === key && r.platform === plat)
+  .slice().sort((a, b) => a.snapshot_date < b.snapshot_date ? 1 : -1);
+const ota10 = r => (r && r.score != null) ? (+r.score) / (+r.scale || 10) * 10 : null;
+const otaClass = v => v == null ? "" : v >= 8.5 ? "up" : v >= 7 ? "" : "down";
+
+function renderOtaReviews() {
+  const board = $("#otaBoard"); if (!board) return;
+  const has = DATA.otaScores.length;
+  $("#otaNote").innerHTML = has
+    ? `คะแนนแปลงเป็น<b>เต็ม 10</b> ทุกเว็บเพื่อเทียบกันได้ · ตัวเลขเล็กคือคะแนนตามสเกลจริงของเว็บนั้นกับจำนวนรีวิว · `
+      + `เกณฑ์อ่านเร็ว: <b class="up">8.5 ขึ้นไป = ดี</b> · 7.0–8.4 = พอใช้ · <b class="down">ต่ำกว่า 7.0 = ต้องแก้</b>`
+    : `<b>ยังไม่มีคะแนนรีวิวในระบบ</b> — เว็บ OTA ไม่เปิดให้โปรแกรมภายนอกอ่านคะแนนเอง (ดึงอัตโนมัติจากหน้าเว็บตรง ๆ ไม่ได้) `
+      + `ทางที่ทำให้เข้าเองทุกสัปดาห์ได้คือ<b>ตั้งให้ Agoda / Booking.com / Trip.com / Traveloka ส่งอีเมลแจ้งรีวิวเข้าอีเมลเดียวกับที่รายงานโรงแรมเข้าอยู่แล้ว</b> `
+      + `ระหว่างนี้กดปุ่ม <b>“อัปเดตคะแนน”</b> กรอกคะแนนจาก Extranet ได้เลย ใช้เวลาไม่กี่นาที`;
+
+  const rowOf = h => {
+    const cells = OTA_PLATFORMS.map(p => {
+      const hist = otaHist(h.key, p.key);
+      const l = hist[0] || null, prev = hist[1] || null;
+      const v = ota10(l), pv = ota10(prev);
+      return { p, l, prev, v, delta: (v != null && pv != null) ? v - pv : null };
+    });
+    const got = cells.filter(c => c.v != null);
+    const avg = got.length ? got.reduce((s, c) => s + c.v, 0) / got.length : null;
+    const cnt = cells.reduce((s, c) => s + (+c.l?.review_count || 0), 0);
+    const upd = cells.map(c => c.l?.snapshot_date).filter(Boolean).sort().pop() || null;
+    return { h, cells, avg, cnt, upd, got: got.length };
   };
-}
-function renderMarketOwnCalc() {
-  const rooms = Math.max(0, +$("#marketRoomsAvailable").value || 0);
-  const occ = Math.min(100, Math.max(0, +$("#marketOcc").value || 0));
-  const adr = Math.max(0, +$("#marketAdr").value || 0);
-  const sold = rooms * occ / 100;
-  const revenue = sold * adr;
-  const revpar = adr * occ / 100;
-  $("#marketOwnCalc").innerHTML = [
-    ["ห้องขายได้โดยประมาณ", sold.toFixed(1) + " ห้อง"],
-    ["รายได้ห้องโดยประมาณ", baht(revenue)],
-    ["RevPAR", baht(revpar)]
-  ].map(x => `<div>${x[0]}<b>${x[1]}</b></div>`).join("");
-}
-async function saveMarketInput() {
-  const h = hotelByKey(STATE.hotel); if (!h) return;
-  const roomsText = $("#marketRoomsAvailable").value, occText = $("#marketOcc").value, adrText = $("#marketAdr").value;
-  const rooms = +roomsText, occ = +occText, adr = +adrText;
-  if (!$("#marketBusinessDate").value || !roomsText || !occText || !adrText || rooms <= 0 || occ < 0 || occ > 100 || adr < 0) return toast("กรุณากรอกวันที่ ห้องพร้อมขาย Occ และ ADR ให้ครบ");
-  const button = $("#saveMarketInput"); button.disabled = true; button.textContent = "กำลังบันทึก...";
-  const {data, error} = await SB.rpc("save_market_share_input", {
-    p_token: SESSION.token, p_hotel_key: h.key, p_business_date: $("#marketBusinessDate").value,
-    p_rooms_available: rooms, p_occupancy_pct: occ, p_adr: adr
-  });
-  button.disabled = false; button.textContent = "บันทึก";
-  if (error || !data?.ok) return toast("❌ บันทึกส่วนกลางไม่สำเร็จ กรุณาตรวจการติดตั้งฐานข้อมูล");
-  const all = readMarketInputs(); delete all[h.key]; localStorage.setItem("plaai_market_inputs", JSON.stringify(all));
-  await loadAll(); renderMarket(); toast("✓ บันทึกข้อมูลส่วนกลางของ " + h.name + " แล้ว");
-}
-function renderMarket() {
-  const h = hotelByKey(STATE.hotel); if (!h) return;
-  const zone = marketZone(h);
-  $("#marketHotelName").textContent = h.name;
-  const own = currentMarketInput(h);
-  $("#marketBusinessDate").value = own.date || new Date().toISOString().slice(0, 10);
-  $("#marketRoomsAvailable").value = own.roomsAvailable ?? "";
-  $("#marketOcc").value = own.occ ?? "";
-  $("#marketAdr").value = own.adr ?? "";
-  renderMarketOwnCalc();
-  $("#saveMarketInput").title = own.remote ? `ข้อมูลส่วนกลาง · แก้ล่าสุดโดย ${own.updatedBy || "—"} · ${fmtTime(own.savedAt)}` : "ยังไม่มีข้อมูลส่วนกลางของโรงแรมนี้";
-  const inputStatus = $("#marketInputStatus");
-  inputStatus.className = "status-chip " + (own.remote ? "ok" : "wait");
-  inputStatus.textContent = own.remote ? `ส่วนกลาง · ${own.updatedBy || "ไม่ระบุผู้แก้"} · ${fmtTime(own.savedAt)}` : "ยังไม่มีข้อมูลส่วนกลาง";
-  const all = MARKET_PROPERTIES.filter(p => p.zone === zone).map(p => {
-    const canMeasure = p.lat != null && p.lng != null && h.lat != null && h.lng != null;
-    const distance = canMeasure ? distKm(+h.lat, +h.lng, p.lat, p.lng) : null;
-    return {...p, distance, verified: distance != null && distance <= 5};
-  });
-  const inRadius = all.filter(p => p.verified);
-  const pending = all.filter(p => !p.verified);
-  const roomsFound = all.filter(p => Number.isFinite(p.rooms) && p.rooms > 0);
-  const knownRooms = roomsFound.reduce((sum, p) => sum + p.rooms, 0);
-  $("#marketKpis").innerHTML = [
-    ["ที่พักยืนยันใน 5 กม.", inRadius.length.toLocaleString("th-TH"), "มีพิกัดและผ่านเกณฑ์ระยะเส้นตรง"],
-    ["รายชื่อรอตรวจสอบ", pending.length.toLocaleString("th-TH"), "ยังไม่รวมใน Market Share"],
-    ["ห้องพร้อมขายของเรา", (+own.roomsAvailable || 0).toLocaleString("th-TH"), `ห้องจดทะเบียน ${(+h.rooms || 0).toLocaleString("th-TH")} ห้อง`],
-    ["ห้องที่พบหลักฐาน", knownRooms.toLocaleString("th-TH"), `${roomsFound.length} แห่ง · ยังไม่ใช่จำนวนห้องตลาดทั้งหมด`]
-  ].map(x => `<div class="market-kpi"><div class="mk-label">${x[0]}</div><div class="mk-value">${x[1]}</div><div class="mk-note">${x[2]}</div></div>`).join("");
-  const visible = all.filter(p => STATE.marketFilter === "all" || p.type === STATE.marketFilter);
-  $("#marketTable").innerHTML = visible.map(p => {
-    const type = p.type === "primary" ? "โรงแรม / รีสอร์ต" : "ที่พักทางเลือก";
-    const status = p.verified ? `<span class="status-chip ok">ยืนยันใน 5 กม.</span>` : `<span class="status-chip wait">รอยืนยัน</span>`;
-    const distance = p.distance == null ? "—" : p.distance <= 5 ? `${p.distance.toFixed(2)} กม.` : `${p.distance.toFixed(2)} กม. · นอกวง`;
-    const rooms = p.rooms ? p.rooms.toLocaleString("th-TH") : "—";
-    const roomProof = p.rooms ? `<div class="market-meta">ยืนยันจำนวนห้องแล้ว</div>` : `<div class="market-meta">ยังไม่พบหลักฐานชัดเจน</div>`;
-    const sourceUrl = p.roomSource || MARKET_SOURCES[p.source];
-    const sourceLabel = p.roomSourceLabel || "รายชื่อพื้นที่";
-    return `<tr><td><div class="market-name">${esc(p.name)}</div>${roomProof}${p.note ? `<div class="market-meta">${esc(p.note)}</div>` : ""}</td><td>${type}</td><td>${status}</td><td class="num">${distance}</td><td class="num"><b>${rooms}</b></td><td><a href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(sourceLabel)} ↗</a></td></tr>`;
-  }).join("") || `<tr><td colspan="6"><div class="empty-state"><b>ยังไม่มีรายการในตัวกรองนี้</b></div></td></tr>`;
-  $("#marketFootnote").innerHTML = `พบรายชื่อเบื้องต้น ${all.length} แห่ง · พบจำนวนห้องพร้อมแหล่งอ้างอิง ${roomsFound.length} แห่ง รวม ${knownRooms.toLocaleString("th-TH")} ห้อง · ตัวเลขนี้ยังไม่ใช่จำนวนห้องตลาดทั้งหมด และยังไม่ใช้คำนวณ Market Share จนกว่าจะยืนยันจำนวนห้องและพิกัดครบตามรัศมี`;
-  $("#salesOpportunityGrid").innerHTML = SALES_OPPORTUNITIES.map(s => `<article class="sales-card"><div class="priority">${esc(s.priority)}</div><h3>${esc(s.province)}</h3><p>${esc(s.why)}</p><div class="account-list">${(s.accounts || []).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)} ↗</a>`).join("")}</div><div class="target">พื้นที่ขาย: <b>${esc(s.target)}</b></div></article>`).join("");
-  renderGoHotelWatch(h);
+  const list = DATA.hotels.map(rowOf);
+
+  $("#otaGroup").innerHTML = `<div style="overflow-x:auto;margin-top:16px"><table class="grp-tbl flat" style="min-width:880px">
+    <thead><tr><th>โรงแรม</th><th class="num">คะแนนรวม (เต็ม 10)</th>
+      ${OTA_PLATFORMS.map(p => `<th class="num">${p.name}</th>`).join("")}
+      <th class="num">รีวิวทั้งหมด</th><th class="num">อัปเดต</th></tr></thead>
+    <tbody>${list.slice().sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1)).map(r => `<tr>
+      <td><div class="grp-name">${esc(r.h.name)}</div><div class="grp-sub">${esc((r.h.city || "").split("(")[0])}</div></td>
+      <td><b class="${otaClass(r.avg)}">${r.avg == null ? "—" : r.avg.toFixed(2)}</b>${r.got ? `<span class="sub">เฉลี่ยจาก ${r.got} เว็บ</span>` : ""}</td>
+      ${r.cells.map(c => `<td>${c.v == null ? '<span class="sub">—</span>'
+        : `<b class="${otaClass(c.v)}">${c.v.toFixed(1)}</b><span class="sub">${(+c.l.score).toFixed(1)}/${+c.l.scale}${c.l.review_count ? ` · ${(+c.l.review_count).toLocaleString("en-US")} รีวิว` : ""}</span>`}</td>`).join("")}
+      <td>${r.cnt ? r.cnt.toLocaleString("en-US") : "—"}</td>
+      <td><span class="sub">${r.upd || "ยังไม่เคย"}</span></td></tr>`).join("")}</tbody></table></div>`;
+
+  board.innerHTML = list.map(r => {
+    const cards = r.cells.map(c => `<div class="rev">
+      <div class="plt">${c.p.name}</div>
+      <div class="sc ${otaClass(c.v)}">${c.l && c.l.score != null ? (+c.l.score).toFixed(1) : "—"}<span style="font-size:14px;color:var(--muted)">/${c.p.scale}</span></div>
+      <div class="cnt">${c.l?.review_count ? (+c.l.review_count).toLocaleString("en-US") + " รีวิว" : "ยังไม่มีข้อมูล"}</div>
+      <div class="cnt ${c.delta == null ? "" : c.delta >= 0 ? "up" : "down"}">${c.delta == null ? "&nbsp;"
+        : (c.delta >= 0 ? "▲ +" : "▼ −") + Math.abs(c.delta).toFixed(2) + " จากรอบก่อน"}</div>
+      ${c.l?.source_url ? `<div class="cnt"><a href="${esc(c.l.source_url)}" target="_blank" rel="noopener">เปิดหน้ารีวิว ↗</a></div>` : ""}
+    </div>`).join("");
+    const worst = r.cells.filter(c => c.v != null).sort((a, b) => a.v - b.v)[0];
+    const sub = r.avg == null ? "ยังไม่มีคะแนน"
+      : `คะแนนรวม ${r.avg.toFixed(2)} / 10${r.cnt ? ` · ${r.cnt.toLocaleString("en-US")} รีวิว` : ""}`
+        + (worst ? ` · เว็บที่คะแนนต่ำสุดคือ ${worst.p.name} (${(+worst.l.score).toFixed(1)}/${+worst.l.scale})` : "");
+    return `<div class="tg-hotel"><div class="tg-h-top">
+        <div><div class="tg-h-name">${esc(r.h.name)}</div><div class="tg-h-sub">${sub}</div></div>
+        ${canEditHotel(r.h.key) ? `<button class="btn ghost sm" data-ota-edit="${esc(r.h.key)}">อัปเดตคะแนน</button>` : ""}
+      </div><div class="rev-grid" style="margin-top:14px">${cards}</div></div>`;
+  }).join("") || `<div class="tg-empty">ยังไม่มีโรงแรมในระบบ</div>`;
+  board.querySelectorAll("[data-ota-edit]").forEach(b => b.onclick = () => openOtaModal(b.dataset.otaEdit));
 }
 
-function renderGoHotelWatch(h) {
-  const today = localDateKey();
-  const goRates = latestRateSnapshotsForHotel(h.key).filter(r => r.stay_date === today && /go!?\s*hotel|go!?hotel/i.test(r.competitor_name || ""));
-  const goRate = goRates.sort((a,b) => new Date(b.fetched_at) - new Date(a.fetched_at))[0];
-  const own = realOwnRate(h);
-  const gap = goRate && own ? Number(own.price) - Number(goRate.price) : null;
-  $("#goHotelKpis").innerHTML = [
-    ["ราคาพักคืนนี้", goRate ? baht(goRate.price) : "รอข้อมูล", goRate ? `${esc(goRate.platform)} · ${fmtTime(goRate.fetched_at)}` : "Rate Shopper ยังไม่พบราคาวันนี้"],
-    ["ส่วนต่างราคาของเรา", gap == null ? "—" : `${gap > 0 ? "+" : ""}${baht(gap)}`, gap == null ? "ต้องมีราคาจริงทั้งสองฝั่ง" : gap > 0 ? "โรงแรมเราสูงกว่า GO" : gap < 0 ? "โรงแรมเราต่ำกว่า GO" : "ราคาเท่ากัน"],
-    ["จำนวนห้อง", "79", "เปิด ธ.ค. 2565 · ข้อมูล Central Pattana"],
-    ["รอบติดตาม", "รายวัน / สัปดาห์", "ราคา: ทุกวัน · รีวิว: ทุกสัปดาห์ · บริษัท: รายไตรมาส"]
-  ].map(x => `<div class="market-kpi"><div class="mk-label">${x[0]}</div><div class="mk-value">${x[1]}</div><div class="mk-note">${x[2]}</div></div>`).join("");
-  const saved = DATA.competitorBenchmarks.filter(x => x.hotel_key === h.key && /go!?\s*hotel/i.test(x.competitor_name || ""));
-  const baseline = saved.length ? saved : [
-    {metric_type:"review_score",platform:"Agoda",metric_value:8.6,review_count:1333,observed_at:"2026-07-27",source_url:"https://www.agoda.com/en-ca/go-hotel-robinson-lifestyle-bowin/hotel/chonburi-th.html",note:"คะแนนเต็ม 10"},
-    {metric_type:"review_score",platform:"Booking.com",metric_value:8.0,review_count:79,observed_at:"2026-07-27",source_url:"https://www.booking.com/hotel/th/go-ronbinson-life-style-bowin.en-gb.html",note:"คะแนนเต็ม 10"},
-    {metric_type:"review_score",platform:"Google Hotels",metric_value:4.5,review_count:749,observed_at:"2026-07-27",source_url:"https://www.google.com/travel/hotels/entity/CgoItJvmgJfUnYtOEAE",note:"คะแนนเต็ม 5"},
-    {metric_type:"portfolio",platform:"Central Pattana",metric_value:4,review_count:null,observed_at:"2024-12-31",source_url:"https://www.centralpattana.co.th/en/investor-relations/assets-under-central-pattana/hotel-properties",note:"GO! Hotel ที่เปิดแล้วในรายการสินทรัพย์ ณ สิ้นปี 2567"}
-  ];
-  const label = r => r.metric_type === "portfolio" ? `${Number(r.metric_value).toLocaleString("th-TH")} สาขา` : `${r.metric_value} คะแนน · ${Number(r.review_count || 0).toLocaleString("th-TH")} รีวิว`;
-  $("#goHotelSignals").innerHTML = baseline.map(r => `<tr><td><b>${esc(r.platform)}</b><div class="market-meta">ข้อมูล ณ ${new Date(r.observed_at).toLocaleDateString("th-TH")}</div></td><td>${label(r)}</td><td>${esc(r.note || "ใช้ติดตามแนวโน้มเทียบรอบก่อน")}</td><td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">เปิดแหล่งข้อมูล ↗</a></td></tr>`).join("");
-  $("#goHotelSummary").innerHTML = `<div class="market-alert"><b>อ่านผลอย่างถูกต้อง:</b> จุดแข็งที่เห็นซ้ำคือทำเลติด Robinson และความสะอาด/เตียง ส่วนประเด็นที่ควรจับตาคือความคุ้มค่าราคา ห้องขนาดกะทัดรัด และความสม่ำเสมอของบริการ · CPN ไม่ได้เปิดเผย Occupancy หรือ RevPAR ของ GO! Hotel Bowin แยกรายโรงแรม จึงไม่สร้างตัวเลขประมาณขึ้นมา</div>`;
-  $("#goHotelFootnote").textContent = "GO! Hotel Bowin ถูกตั้งเป็นคู่เทียบหลักของบ่อวิน ระบบจะให้ความสำคัญกับ Rate Snapshot ของโรงแรมนี้ก่อนคู่แข่งทั่วไป";
+function openOtaModal(key) {
+  const h = hotelByKey(key) || hotelByKey(STATE.hotel) || DATA.hotels[0];
+  if (!h || !canEditHotel(h.key)) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const opts = DATA.hotels.filter(x => canEditHotel(x.key))
+    .map(x => `<option value="${esc(x.key)}" ${x.key === h.key ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+  const fields = OTA_PLATFORMS.map((p, i) => {
+    const l = otaHist(h.key, p.key)[0] || {};
+    return `<div class="row2" style="margin-top:6px">
+      <div><label class="fld">${p.name} · คะแนน (เต็ม ${p.scale})</label>
+        <input type="number" step="0.1" min="0" max="${p.scale}" id="ot_s${i}" value="${l.score != null ? +l.score : ""}" placeholder="—"></div>
+      <div><label class="fld">${p.name} · จำนวนรีวิว</label>
+        <input type="number" step="1" min="0" id="ot_c${i}" value="${l.review_count != null ? +l.review_count : ""}" placeholder="—"></div>
+    </div>`;
+  }).join("");
+  showModal(`อัปเดตคะแนนรีวิว · ${esc(h.name)}`, `
+    <div class="full pipe-hint">เปิด Extranet หรือหน้าโรงแรมของเราในแต่ละเว็บ แล้วคัดลอกคะแนนกับจำนวนรีวิวมากรอก ·
+      ปล่อยว่างช่องที่ยังไม่มีได้ · ระบบเก็บเป็นประวัติ จะได้เห็นว่าคะแนนขึ้นหรือลงจากรอบก่อน</div>
+    <div class="full"><label class="fld">โรงแรม</label><select id="ot_hotel">${opts}</select></div>
+    <div class="full" style="margin-top:8px"><label class="fld">คะแนน ณ วันที่</label><input type="date" id="ot_date" value="${today}"></div>
+    ${fields}
+  `, async () => {
+    const key2 = $("#ot_hotel").value, date = $("#ot_date").value || today;
+    let saved = 0, failed = 0;
+    for (let i = 0; i < OTA_PLATFORMS.length; i++) {
+      const p = OTA_PLATFORMS[i];
+      const sv = $("#ot_s" + i).value, cv = $("#ot_c" + i).value;
+      if (sv === "" && cv === "") continue;
+      const { data, error } = await SB.rpc("save_ota_review_score", {
+        p_token: SESSION.token, p_hotel_key: key2, p_platform: p.key, p_snapshot_date: date,
+        p_score: sv === "" ? null : +sv, p_scale: p.scale,
+        p_review_count: cv === "" ? null : Math.round(+cv), p_source_url: null, p_note: null
+      });
+      if (error || !data?.ok) failed++; else saved++;
+    }
+    if (!saved && !failed) { toast("ยังไม่ได้กรอกคะแนน"); return false; }
+    await loadAll(); renderOtaReviews();
+    toast(failed ? `บันทึก ${saved} เว็บ · ไม่สำเร็จ ${failed} เว็บ` : `✓ บันทึกคะแนน ${saved} เว็บแล้ว`);
+  });
+  $("#ot_hotel").onchange = e => { const k = e.target.value; $("#modalRoot").innerHTML = ""; openOtaModal(k); };
 }
-
 
 /* ================= HOTEL CARDS ================= */
 function renderHotelCards() {
   const el = $("#hotelCards"); el.innerHTML = "";
   DATA.hotels.forEach(h => {
-    const k = h.kpi || {};
-    const live = hasRealKpi(h);
+    const r = lnRow(h);
     const d = document.createElement("div");
     d.className = "hcard" + (h.key === STATE.hotel ? " active" : "");
     d.onclick = () => { STATE.hotel = h.key; syncAll(); };
     d.innerHTML = `<div class="tier">${esc(h.tier)}</div><div class="hn">${esc(h.name)}</div>
       <div class="hc">${esc((h.city || "").split("(")[0])}</div>
-      <div class="hbar"><i style="width:${live ? k.occ : 0}%"></i></div>
-      <div class="hc" style="margin-top:5px">${live ? `Occ ${k.occ}% · อัปเดต ${fmtTime(connectorFor(h, "pms").last_sync)}` : "ยังไม่เชื่อม PMS · ไม่มีข้อมูล"}</div>`;
+      <div class="hbar"><i style="width:${r?.occ != null ? Math.min(100, r.occ).toFixed(1) : 0}%"></i></div>
+      <div class="hc" style="margin-top:5px">${r?.occ != null
+        ? `เมื่อคืน Occ ${r.occ.toFixed(1)}% · ราคาเฉลี่ย ${r.adr != null ? baht(r.adr) : "—"}`
+        : "ยังไม่มีตัวเลขจากรายงาน"}</div>`;
     el.appendChild(d);
   });
 }
 
-/* ================= DASHBOARD ================= */
+/* ================= DASHBOARD (ภาคผนวก) ================= */
 function renderDash() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
   const k = h.kpi || {};
@@ -2648,13 +2519,21 @@ function renderDash() {
     $("#confidenceText").textContent = "ยังไม่พร้อมสำหรับการตัดสินใจ";
     $("#decisionList").innerHTML = `<div class="decision"><strong>รอข้อมูลจาก PMS</strong>ยังไม่ควรใช้ตัวเลขเพื่อกำหนดราคา หรือนำเสนอผลประกอบการ</div>
       <div class="decision"><strong>ตรวจการรับรายงานรายวัน</strong>ยืนยันชื่อโรงแรม วันที่รายงาน และเวลาที่นำเข้าล่าสุด</div>`;
-    $("#kpiGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><b>ยังไม่มีข้อมูลจริงสำหรับภาพรวมวันนี้</b>เชื่อม PMS และซิงก์ยอดขายรายวันสำเร็จก่อน ระบบจึงจะแสดง Occupancy, ADR, RevPAR และรายได้</div>`;
-    $("#groupTable tbody").innerHTML = DATA.hotels.map(hh => `<tr><td><b>${esc(hh.name)}</b></td><td colspan="4" style="text-align:center;color:var(--muted)">${hasRealKpi(hh) ? "มีข้อมูลพร้อมใช้งาน" : "— ไม่แสดงตัวเลข: ยังไม่เชื่อม PMS —"}</td><td><span class="tag ${hasRealKpi(hh) ? "g" : "gray"}">${hasRealKpi(hh) ? "พร้อมใช้" : "ไม่มีข้อมูล"}</span></td></tr>`).join("");
+    $("#kpiGrid").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><b>ยังไม่มีข้อมูลจริงสำหรับภาพรวมวันนี้</b>ดูตัวเลขจริงของคืนที่ผ่านมาได้ที่การ์ด “เมื่อคืน” ด้านบนของหน้าแรก</div>`;
+    $("#groupTable tbody").innerHTML = DATA.hotels.map(hh => {
+      const r = lnRow(hh);
+      if (!r) return `<tr><td><b>${esc(hh.name)}</b></td><td colspan="4" style="text-align:center;color:var(--muted)">— ยังไม่มีข้อมูล —</td><td><span class="tag gray">ไม่มีข้อมูล</span></td></tr>`;
+      const stat = (r.occ || 0) >= 70 ? ["ดีมาก", "g"] : (r.occ || 0) >= 55 ? ["ปกติ", "b"] : ["ต้องดัน", "y"];
+      return `<tr><td><b>${esc(hh.name)}</b><br><span style="font-size:11px;color:var(--muted)">${esc(hh.tier)}</span></td>
+        <td class="num">${r.occ == null ? "—" : r.occ.toFixed(1) + "%"}</td><td class="num">${r.adr == null ? "—" : baht(r.adr)}</td>
+        <td class="num"><b>${r.revpar == null ? "—" : baht(r.revpar)}</b></td><td class="num">${money(tgActual(hh).revenue)}</td>
+        <td><span class="tag ${stat[1]}">${stat[0]}</span></td></tr>`;
+    }).join("");
     return;
   }
   $("#execDataLabel").textContent = "ข้อมูลพร้อมนำเสนอ";
-  const connectedCount = ["pms", "channel", "rate", "event"].filter(t => isConnected(h, t)).length;
-  const confidence = Math.round(connectedCount / 4 * 100);
+  const connectedCount = ["pms", "channel", "event"].filter(t => isConnected(h, t)).length;
+  const confidence = Math.round(connectedCount / 3 * 100);
   $("#confidenceRing").textContent = confidence + "%";
   $("#confidenceRing").style.borderColor = confidence >= 75 ? "var(--green)" : confidence >= 50 ? "var(--gold)" : "var(--red)";
   $("#confidenceText").textContent = confidence >= 75 ? "ข้อมูลครบถ้วนระดับสูง" : "ข้อมูลการขายพร้อม · ข้อมูลตลาดยังไม่ครบ";
@@ -2664,12 +2543,11 @@ function renderDash() {
   const revDelta = hasRevCompare ? ((k.mtd - k.revLast) / k.revLast * 100) : null;
   const decisions = [];
   if (k.occ >= 85) decisions.push(["โอกาสเพิ่มรายได้", `Occupancy ${k.occ}% ควรทบทวนการขึ้นราคาและข้อจำกัดการเข้าพัก`]);
-  else if (k.occ < 55) decisions.push(["เร่งสร้าง Demand", `Occupancy ${k.occ}% ควรตรวจราคา คู่แข่ง และกิจกรรมกระตุ้นยอดขาย`]);
+  else if (k.occ < 55) decisions.push(["เร่งสร้าง Demand", `Occupancy ${k.occ}% ควรตรวจราคาและกิจกรรมกระตุ้นยอดขาย`]);
   else decisions.push(["รักษาสมดุลราคา", `Occupancy ${k.occ}% อยู่ในระดับปกติ ติดตาม Pickup ก่อนเปลี่ยนราคา`]);
   if (revDelta != null && revDelta < 0) decisions.push(["รายได้ต้องติดตาม", `MTD ต่ำกว่าฐานเปรียบเทียบ ${Math.abs(revDelta).toFixed(1)}% ควรตรวจ Segment และ ADR`]);
   else if (revDelta != null) decisions.push(["แนวโน้มรายได้", `MTD สูงกว่าฐานเปรียบเทียบ ${revDelta.toFixed(1)}% รักษาคุณภาพราคาและส่วนผสมช่องทาง`]);
   else decisions.push(["รอฐานเปรียบเทียบรายได้", "มี MTD จาก ERP แล้ว แต่ยังไม่มียอดช่วงก่อนหน้าที่ตรวจสอบได้ จึงไม่คำนวณเปอร์เซ็นต์เปลี่ยนแปลง"]);
-  if (!isConnected(h, "rate")) decisions.push(["ข้อมูลตลาดยังไม่ครบ", "ยังไม่มีราคาคู่แข่งที่ยืนยันแหล่งที่มา จึงไม่ควรสรุปตำแหน่งราคา"]);
   $("#decisionList").innerHTML = decisions.slice(0, 3).map(([title, note]) => `<div class="decision"><strong>${title}</strong>${note}</div>`).join("");
   const cards = [
     { t: "อัตราเข้าพักวันนี้", ic: "🛏️", v: (k.occ || 0) + "%", d: occDelta == null ? "ยังไม่มีฐานเปรียบเทียบ" : (occDelta >= 0 ? "▲ +" : "▼ ") + occDelta + " จุด vs ช่วงก่อน", cls: occDelta == null ? "flat" : occDelta >= 0 ? "up" : "down" },
@@ -2790,7 +2668,7 @@ function renderConnections() {
   const defs = [
     ["pms", "PMS", "ยอดขายรายวัน, ห้องขายได้, Occupancy, ADR, RevPAR"],
     ["channel", "Channel Manager", "ราคา, ห้องว่าง และช่องทางจำหน่าย"],
-    ["rate", "Online Rate Shopper", "ราคาคู่แข่งพร้อม URL และเวลาที่ดึง"],
+    ["review", "รีวิวจาก OTA", "คะแนนและจำนวนรีวิวจาก Agoda / Booking.com / Trip.com / Traveloka"],
     ["event", "Event Feed", "กิจกรรมออนไลน์พร้อมแหล่งอ้างอิง"]
   ];
   $("#integrationGrid").innerHTML = defs.map(([key, title, use]) => {
@@ -2812,7 +2690,7 @@ async function saveConnectorRequest() {
   if (!vendor || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sender) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recipient)) return toast("กรอกชื่อผู้ให้บริการและอีเมลให้ถูกต้อง");
   const { data, error } = await SB.rpc("request_integration", {
     p_token: SESSION.token, p_hotel_key: h.key, p_connector_type: type,
-    p_vendor: vendor, p_endpoint: `email://${sender}/${recipient}`, p_sync_interval_hours: type === "rate" ? 6 : 24
+    p_vendor: vendor, p_endpoint: `email://${sender}/${recipient}`, p_sync_interval_hours: 24
   });
   if (error || !data?.ok) return toast("บันทึกไม่สำเร็จ กรุณาตรวจสอบสิทธิ์หรืออัปเดต Supabase migration");
   const { error: sourceError } = await SB.rpc("register_email_import", {
@@ -2823,93 +2701,6 @@ async function saveConnectorRequest() {
   $("#connectorVendor").value = ""; $("#connectorSender").value = ""; $("#connectorRecipient").value = "";
   await loadAll(); syncAll();
   toast("บันทึกคำขอแล้ว · สถานะรอตรวจสอบ (ยังไม่ถือว่าเชื่อมต่อ)");
-}
-
-/* ================= RATE SHOPPER ================= */
-function renderComp() {
-  const h = hotelByKey(STATE.hotel); if (!h) return;
-  const rateConn = connectorFor(h, "rate");
-  const todayKey = localDateKey();
-  const todayLabel = new Date(todayKey + "T00:00:00").toLocaleDateString("th-TH", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
-  $("#compHotelName").textContent = h.name;
-  $("#compTodayLabel").textContent = todayLabel;
-  $("#rateDataStatus").innerHTML = statusHTML("ราคาคู่แข่ง", rateConn) + statusHTML("ราคาของโรงแรม", connectorFor(h, "channel"));
-  const jobs = DATA.rateTargets.filter(t => t.hotel_key === h.key);
-  const activeJobs = jobs.filter(t => t.active);
-  const okJobs = activeJobs.filter(t => t.last_status === "success");
-  const failedJobs = activeJobs.filter(t => t.last_status && t.last_status !== "success");
-  $("#rateTargetPicker").innerHTML = jobs.length
-    ? `<div class="rate-target-wrap">
-        <div class="rate-target-head"><div><b>เลือกคู่แข่งของโรงแรมนี้</b><br><span>ติ๊กเฉพาะโรงแรมที่ต้องการให้ตรวจราคาและนำมาเปรียบเทียบ</span></div>
-        <span>เลือกแล้ว ${activeJobs.length}/${jobs.length} แห่ง</span></div>
-        <div class="rate-target-grid">${jobs.map(t => `<label class="rate-target">
-          <input type="checkbox" class="chk rate-target-toggle" data-id="${esc(t.id)}" ${t.active ? "checked" : ""} ${canEditHotel(h.key) ? "" : "disabled"}>
-          <span><div class="rate-target-name">${esc(t.competitor_name)}</div>
-          <div class="rate-target-meta">${esc(t.platform)} · ${t.active ? (t.last_status === "success" ? "อ่านราคาได้" : t.last_checked_at ? "รอตรวจรอบถัดไป/ยังอ่านราคาไม่ได้" : "รอตรวจรอบแรก") : "ปิดการตรวจ"}</div></span>
-        </label>`).join("")}</div></div>`
-    : `<div class="empty-state"><b>ยังไม่มีรายชื่อคู่แข่งสำหรับโรงแรมนี้</b>ผู้ดูแลระบบต้องเพิ่มแหล่งราคาก่อน</div>`;
-  $$(".rate-target-toggle").forEach(cb => cb.onchange = () => saveRateTargetSelection(cb.dataset.id, cb.checked));
-  $("#rateJobStatus").innerHTML = activeJobs.length
-    ? `<div class="rate-job"><span>🕛</span><span><b style="color:var(--text)">ตรวจราคาเข้าพักวันนี้ · วันละครั้ง 12:00 น.</b><br>
-       เลือกตรวจ ${activeJobs.length} แห่ง · อ่านราคาได้ ${okJobs.length} · ยังอ่านไม่ได้ ${failedJobs.length}
-       ${failedJobs.length ? " · รายการที่ OTA บล็อก/ไม่แสดงราคา จะไม่ถูกนำไปคำนวณ" : ""}
-       ${activeJobs.some(t => t.last_checked_at) ? "<br>ตรวจล่าสุด " + fmtTime(activeJobs.map(t => t.last_checked_at).filter(Boolean).sort().pop()) : " · รอการตรวจรอบแรก"}</span></div>`
-    : `<div class="rate-job"><span>🕛</span><span><b style="color:var(--text)">ยังไม่ได้เลือกคู่แข่งสำหรับตรวจรายวัน</b><br>ติ๊กเลือกรายการด้านบน แล้วระบบจะตรวจในรอบ 12:00 น. ถัดไป</span></div>`;
-  const selectedCompetitors = new Set(activeJobs.map(t => t.competitor_name));
-  let list = isConnected(h, "rate")
-    ? latestRateSnapshotsForHotel(h.key)
-      .filter(c => selectedCompetitors.has(c.competitor_name) && c.stay_date === todayKey && localDateKey(c.fetched_at) === todayKey)
-      .map(c => ({ ...c, name: c.competitor_name, plat: c.platform }))
-    : [];
-  list.sort((a, b) => a.price - b.price);
-  const own = isConnected(h, "channel") ? DATA.propertyRates.find(r => r.hotel_key === h.key && r.stay_date === todayKey && localDateKey(r.fetched_at) === todayKey && r.price != null && r.source_url) : null;
-  const avg = list.length ? list.reduce((sum, x) => sum + Number(x.price), 0) / list.length : null;
-  const low = list.length ? Math.min(...list.map(x => Number(x.price))) : null;
-  const high = list.length ? Math.max(...list.map(x => Number(x.price))) : null;
-  $("#todayRateKpis").innerHTML = [
-    ["ราคาของเราวันนี้", own ? baht(own.price) : "—", own ? `ดึง ${fmtTime(own.fetched_at)}` : "ยังไม่มีราคาจริงจาก Channel Manager"],
-    ["ต่ำสุดของคู่แข่ง", low != null ? baht(low) : "—", list.length ? `${list.length} โรงแรมที่ตรวจพบ` : "ยังไม่พบราคาวันนี้"],
-    ["เฉลี่ยคู่แข่ง", avg != null ? baht(avg) : "—", "เฉลี่ยเฉพาะข้อมูลที่มีหลักฐาน"],
-    ["สูงสุดของคู่แข่ง", high != null ? baht(high) : "—", list.length ? "ราคาเข้าพักคืนนี้" : "ยังไม่พบราคาวันนี้"]
-  ].map(x => `<div class="today-rate-kpi"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="note">${x[2]}</div></div>`).join("");
-  $("#compTable tbody").innerHTML = list.map(c => {
-    const diff = own ? Number(c.price) - Number(own.price) : null;
-    const diffHtml = diff == null ? '<span class="flat">—</span>' : diff === 0 ? '<span class="flat">ราคาเท่ากัน</span>' : diff > 0 ? `<span class="rate-diff up">คู่แข่งแพงกว่า +${baht(diff)}</span>` : `<span class="rate-diff down">คู่แข่งถูกกว่า ${baht(Math.abs(diff))}</span>`;
-    return `<tr><td><b>${esc(c.name)}</b><div class="source-proof">${esc(c.room_type || "ราคาเริ่มต้น · 1 ห้อง 2 ผู้ใหญ่")}</div></td>
-      <td class="num"><b style="font-size:16px">${baht(c.price)}</b><div class="source-proof">ดึง ${fmtTime(c.fetched_at)}</div></td>
-      <td class="num">${diffHtml}</td>
-      <td style="font-size:12px;color:var(--muted)">${esc(c.plat || "")}<div class="source-proof"><a href="${esc(c.source_url)}" target="_blank" rel="noopener">ดูราคาต้นทาง ↗</a></div></td></tr>`;
-  }).join("") || `<tr><td colspan="4"><div class="empty-state"><b>ยังไม่พบราคาคู่แข่งสำหรับเข้าพักวันนี้</b>${isConnected(h, "rate") ? "ระบบจะแสดงผลเมื่อรอบตรวจวันนี้พบราคาพร้อม URL และเวลาอัปเดต" : "ยังไม่เชื่อม Online Rate Shopper จึงไม่แสดงตัวเลข"}</div></td></tr>`;
-  compSummary(list, own);
-}
-async function saveRateTargetSelection(targetId, active) {
-  const target = DATA.rateTargets.find(t => t.id === targetId);
-  if (!target || !canEditHotel(target.hotel_key)) return renderComp();
-  target.active = active;
-  renderComp();
-  const { data, error } = await SB.rpc("set_rate_watch_target", {
-    p_token: SESSION.token,
-    p_target_id: targetId,
-    p_active: active
-  });
-  if (error || !data?.ok) {
-    target.active = !active;
-    renderComp();
-    return toast("❌ บันทึกตัวเลือกไม่สำเร็จ");
-  }
-  toast(active ? "✓ เปิดตรวจราคาคู่แข่งแล้ว" : "✓ ปิดรายการนี้แล้ว");
-}
-function compSummary(list, own) {
-  if (!list.length) { $("#compSummary").innerHTML = "วันนี้ยังไม่มีราคาคู่แข่งที่ตรวจสอบได้ ระบบจะไม่ใช้ราคาเก่าหรือราคาในวันอื่นมาปะปน"; return; }
-  const avg = list.reduce((s, c) => s + Number(c.price), 0) / list.length;
-  const mn = Math.min(...list.map(c => Number(c.price))), mx = Math.max(...list.map(c => Number(c.price)));
-  if (!own) {
-    $("#compSummary").innerHTML = `วันนี้พบคู่แข่ง <b>${list.length}</b> แห่ง · เฉลี่ย <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ยังไม่มีราคาจริงของโรงแรมสำหรับเทียบ`;
-    return;
-  }
-  const diff = Number(own.price) - avg;
-  const pos = diff < 0 ? `ราคาของเราต่ำกว่าค่าเฉลี่ย <b>${baht(Math.abs(diff))}</b>` : diff > 0 ? `ราคาของเราสูงกว่าค่าเฉลี่ย <b>${baht(diff)}</b>` : "ราคาของเราเท่าค่าเฉลี่ยตลาด";
-  $("#compSummary").innerHTML = `วันนี้พบคู่แข่ง <b>${list.length}</b> แห่ง · เฉลี่ย <b>${baht(avg)}</b> (${baht(mn)}–${baht(mx)}) · ราคาของเรา <b>${baht(own.price)}</b> — ${pos}`;
 }
 
 /* ================= EVENTS ================= */
@@ -2947,7 +2738,6 @@ function renderEvents() {
     return true;
   }).sort((a, b) => new Date(a.ev_date) - new Date(b.ev_date));
 
-  // แจ้งเตือนล่วงหน้า
   const soon = list.filter(e => { const d = Math.ceil((new Date(e.ev_date) - today) / 864e5); return d >= 0 && d <= lead; });
   const chinaRisk = list.find(e => e.event_type === "china_holiday" && e.demand_effect === "decrease");
   $("#notifyBanner").innerHTML = chinaRisk
@@ -2992,7 +2782,7 @@ function renderReport() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
   $("#reportHotelName").textContent = h.name;
   const records = Array.isArray(h.daily_sales) ? h.daily_sales : [];
-  if (!isConnected(h, "pms") || !records.length) {
+  if (!records.length) {
     $("#reportContent").innerHTML = `<div class="empty-state"><b>ยังไม่เริ่มบันทึก Daily Executive Record</b>ระบบจะเริ่มเก็บข้อมูลตั้งแต่วันที่ PMS ส่งยอดขายรายวันสำเร็จ โดยไม่สร้างตัวเลขย้อนหลังหรือข้อมูลจำลอง</div>`;
     return;
   }
@@ -3124,116 +2914,6 @@ function openEventModal(id) {
   });
 }
 
-/* ================= REVIEWS ================= */
-const REVIEW_STATUSES = ["ยังไม่รับเรื่อง", "มอบหมายแล้ว", "กำลังแก้ไข", "แก้ไขแล้ว", "ติดตามผล"];
-function readReviewWorkflow() {
-  let local = {};
-  try { local = JSON.parse(localStorage.getItem("plaai_review_workflow") || "{}"); } catch (e) {}
-  return { ...local, ...(DATA.reviewWorkflow || {}) };
-}
-async function updateReviewStatus(issueId, status) {
-  const key = `${STATE.hotel}:${issueId}`, saved = readReviewWorkflow();
-  const record = { status, updatedAt: new Date().toISOString() };
-  if (SB && SESSION?.token) {
-    try {
-      const social = socialDataForHotel(hotelByKey(STATE.hotel)) || {};
-      const issue = [...(social.workflows || []), ...(social.urgent || [])].find(x => x.id === issueId) || {};
-      const { data, error } = await SB.rpc("save_guest_voice_status", {
-        p_token: SESSION.token, p_hotel_key: STATE.hotel, p_issue_key: issueId, p_status: status,
-        p_topic: issue.topic || issue.text || issueId, p_owner_team: issue.owner || ""
-      });
-      if (!error && data?.ok) {
-        DATA.reviewWorkflow[key] = record;
-        renderReviews(); toast("✓ บันทึกสถานะลง Supabase แล้ว"); return;
-      }
-    } catch (e) { console.warn("guest voice workflow fallback:", e); }
-  }
-  saved[key] = record;
-  localStorage.setItem("plaai_review_workflow", JSON.stringify(saved));
-  renderReviews(); toast("บันทึกไว้ในเครื่องชั่วคราว · ยังไม่เชื่อม Supabase");
-}
-function socialDataForHotel(h) {
-  const data = h?.social_listening;
-  if (!data || typeof data !== "object") return null;
-  const complete = Array.isArray(data.platforms) && Array.isArray(data.trend) &&
-    Array.isArray(data.praises) && Array.isArray(data.complaints) &&
-    Array.isArray(data.rising) && Array.isArray(data.urgent) && Array.isArray(data.workflows);
-  return complete ? { ...data } : null;
-}
-function renderTrendChart(values, labels) {
-  const safe = values.map(v => Math.max(3.5, Math.min(5, Number(v) || 0)));
-  const pointList = safe.map((v, i) => `${i * 100},${115 - ((v - 3.5) / 1.5) * 90}`).join(" ");
-  const dots = safe.map((v, i) => { const x = i * 100, y = 115 - ((v - 3.5) / 1.5) * 90; return `<circle cx="${x}" cy="${y}" r="5" fill="#12b3a6"/><text x="${x}" y="${y - 11}" text-anchor="middle" fill="#eaf1f8" font-size="12" font-weight="700">${v.toFixed(2)}</text>`; }).join("");
-  return `<svg class="trend-chart" viewBox="-18 0 536 135" role="img" aria-label="กราฟแนวโน้มคะแนนรีวิว 6 สัปดาห์"><line x1="0" y1="115" x2="500" y2="115" stroke="#26374a"/><line x1="0" y1="70" x2="500" y2="70" stroke="#26374a" stroke-dasharray="4 5"/><polyline points="${pointList}" fill="none" stroke="#12b3a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg><div class="trend-labels">${labels.map((x, i) => `<span>${i === labels.length - 1 ? "สัปดาห์นี้" : `W-${labels.length - i - 1}`}</span>`).join("")}</div>`;
-}
-function renderReviews() {
-  const h = hotelByKey(STATE.hotel); if (!h) return;
-  const social = socialDataForHotel(h), weekly = STATE.revYear === "all";
-  const saved = readReviewWorkflow(), hasPlatformSource = !!(h.reviews_updated_at && h.reviews_source_url);
-  $("#revHotelName").textContent = h.name;
-  const badge = $("#voiceDataBadge");
-  badge.textContent = social || hasPlatformSource ? "LIVE DATA" : "WAITING FOR VERIFIED DATA";
-  badge.style.color = social || hasPlatformSource ? "var(--green)" : "var(--muted)";
-  $("#voiceInsightContent").classList.toggle("hidden", !social);
-  $("#voicePlatformContent").classList.toggle("hidden", !hasPlatformSource && !social);
-  if (!social) {
-    $("#voiceSummary").innerHTML = `<div class="title">ยังไม่มีข้อมูล Social Listening ที่ตรวจสอบได้</div><p>ระบบจะเริ่มแสดง Weekly Summary, Sentiment, คำชม/คำติ และรีวิวเร่งด่วน เมื่อเชื่อมแหล่งรีวิวจริงและมีข้อมูลพร้อม URL ต้นทางกับเวลาอัปเดตแล้ว</p>`;
-    $("#voiceKpis").innerHTML = ""; $("#voiceTrend").innerHTML = ""; $("#voiceSentiment").innerHTML = "";
-    $("#voicePraises").innerHTML = ""; $("#voiceComplaints").innerHTML = ""; $("#voiceRising").innerHTML = "";
-    $("#voiceUrgent").innerHTML = ""; $("#voiceWorkflow").innerHTML = "";
-    if (!hasPlatformSource) {
-      $("#revGrid").innerHTML = ""; $("#revAvg").textContent = "—";
-      $("#revSrc").textContent = "ยังไม่เชื่อมแหล่งข้อมูลรีวิวจริง · ไม่มีการแสดงข้อมูลจำลอง";
-      return;
-    }
-    const realReviews = h.reviews || {};
-    const platformDefs = [["google","Google Reviews"],["agoda","Agoda"],["booking","Booking.com"],["tripadvisor","Tripadvisor"],["facebook","Facebook"]];
-    const available = platformDefs.filter(([key]) => realReviews[key] && Number(realReviews[key].all ?? realReviews[key].cur) > 0);
-    let total = 0;
-    $("#revGrid").innerHTML = available.map(([key, name]) => {
-      const d = realReviews[key], scale = Number(d.scale) || 10;
-      const score = Number(weekly ? (d.cur ?? d.all) : d.all) || 0;
-      const count = Number(weekly ? (d.cntCur ?? d.cntAll) : d.cntAll) || 0;
-      const stars = Math.max(0, Math.min(5, Math.round(score / scale * 5))); total += score / scale * 5;
-      return `<div class="rev"><div class="plt">${name}</div><div class="sc">${score.toFixed(1)}<span style="font-size:14px;color:var(--muted)">/${scale}</span></div><div class="st">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div><div class="cnt">${count.toLocaleString()} รีวิว</div></div>`;
-    }).join("");
-    $("#revAvg").textContent = available.length ? (total / available.length).toFixed(2) + " / 5" : "—";
-    $("#revSrc").innerHTML = `คะแนนแพลตฟอร์มอัปเดต ${fmtTime(h.reviews_updated_at)} · <a href="${esc(h.reviews_source_url)}" target="_blank" rel="noopener">ดูแหล่งข้อมูล ↗</a> · ยังไม่มีข้อมูลสำหรับวิเคราะห์ข้อความรีวิว`;
-    return;
-  }
-  const openUrgent = social.urgent.filter(x => !["แก้ไขแล้ว", "ติดตามผล"].includes(saved[`${h.key}:${x.id}`]?.status || "ยังไม่รับเรื่อง")).length;
-  const countDelta = social.weeklyCount - social.previousCount;
-  $("#voiceSummary").innerHTML = `<div class="title">Weekly Summary · 7 วันที่ผ่านมา</div><p><b>${esc(h.name)}</b> ได้คะแนนเฉลี่ย <b>${social.score.toFixed(2)} / 5</b> จากรีวิวใหม่ <b>${social.weeklyCount} รีวิว</b> ${social.scoreDelta >= 0 ? "ดีขึ้น" : "ลดลง"} <b class="${social.scoreDelta >= 0 ? "up" : "down"}">${social.scoreDelta >= 0 ? "+" : ""}${social.scoreDelta.toFixed(2)}</b> จากสัปดาห์ก่อน · ลูกค้าชมเรื่อง <b>${esc(social.praises[0].name)}</b> มากที่สุด และควรเร่งติดตามเรื่อง <b>${esc(social.complaints[0].name)}</b></p>`;
-  $("#voiceKpis").innerHTML = `
-    <div class="voice-kpi"><div class="label">คะแนนเฉลี่ยสัปดาห์นี้</div><div class="value">${social.score.toFixed(2)}<small style="font-size:13px;color:var(--muted)"> / 5</small></div><div class="delta ${social.scoreDelta >= 0 ? "up" : "down"}">${social.scoreDelta >= 0 ? "▲" : "▼"} ${Math.abs(social.scoreDelta).toFixed(2)} จากสัปดาห์ก่อน</div></div>
-    <div class="voice-kpi"><div class="label">รีวิวใหม่</div><div class="value">${social.weeklyCount}</div><div class="delta ${countDelta >= 0 ? "up" : "down"}">${countDelta >= 0 ? "+" : ""}${countDelta} รีวิว WoW</div></div>
-    <div class="voice-kpi"><div class="label">ความรู้สึกเชิงบวก</div><div class="value" style="color:var(--green)">${social.sentiment.positive}%</div><div class="delta flat">จากข้อความรีวิวใหม่</div></div>
-    <div class="voice-kpi"><div class="label">ประเด็นเร่งด่วน</div><div class="value" style="color:${openUrgent ? "var(--red)" : "var(--green)"}">${openUrgent}</div><div class="delta ${openUrgent ? "down" : "up"}">${openUrgent ? "รอติดตาม/ตอบกลับ" : "จัดการครบแล้ว"}</div></div>`;
-  $("#voiceTrend").innerHTML = renderTrendChart(social.trend, social.trendLabels);
-  const sentimentRows = [["คำชม", social.sentiment.positive, "var(--green)"], ["กลาง ๆ", social.sentiment.neutral, "var(--gold)"], ["คำติ", social.sentiment.negative, "var(--red)"]];
-  $("#voiceSentiment").innerHTML = sentimentRows.map(x => `<div class="sent-row"><span>${x[0]}</span><div class="sent-track"><div class="sent-fill" style="width:${x[1]}%;background:${x[2]}"></div></div><b style="color:${x[2]};text-align:right">${x[1]}%</b></div>`).join("");
-  $("#voicePraises").innerHTML = social.praises.map((x, i) => `<li><span>${i + 1}. ${esc(x.name)}</span><span class="topic-count up">${x.count} ครั้ง</span></li>`).join("");
-  $("#voiceComplaints").innerHTML = social.complaints.map((x, i) => `<li><span>${i + 1}. ${esc(x.name)}</span><span class="topic-count down">${x.count} ครั้ง</span></li>`).join("");
-  $("#voiceRising").innerHTML = social.rising.map(x => `<span class="rising-chip">${esc(x.name)} <b>▲ ${x.delta}</b></span>`).join("");
-  $("#voiceUrgent").innerHTML = social.urgent.map(x => { const current = saved[`${h.key}:${x.id}`]?.status || "ยังไม่รับเรื่อง"; return `<div class="urgent-card"><div class="urgent-top"><div><div class="urgent-meta">${esc(x.platform)} · ${esc(x.when)} · ผู้รับผิดชอบ ${esc(x.owner)}</div><div class="urgent-text">“${esc(x.text)}”</div></div><div><div class="urgent-stars">${"★".repeat(x.stars)}${"☆".repeat(5 - x.stars)}</div><select class="workflow-select" aria-label="สถานะรีวิวเร่งด่วน" onchange="updateReviewStatus('${esc(x.id)}',this.value)">${REVIEW_STATUSES.map(st => `<option ${st === current ? "selected" : ""}>${st}</option>`).join("")}</select></div></div></div>`; }).join("");
-  $("#voiceWorkflow").innerHTML = social.workflows.map(x => { const rec = saved[`${h.key}:${x.id}`], current = rec?.status || x.defaultStatus; return `<tr><td><b>${esc(x.topic)}</b></td><td>${esc(x.owner)}</td><td>${rec?.updatedAt ? fmtTime(rec.updatedAt) : "ข้อมูลสรุปสัปดาห์นี้"}</td><td><select class="workflow-select" onchange="updateReviewStatus('${esc(x.id)}',this.value)">${REVIEW_STATUSES.map(st => `<option ${st === current ? "selected" : ""}>${st}</option>`).join("")}</select></td></tr>`; }).join("");
-
-  const realReviews = h.reviews || {}, platformMap = { "Google Reviews": "google", "Agoda": "agoda", "Booking.com": "booking", "Tripadvisor": "tripadvisor", "Facebook": "facebook" };
-  let normalizedSum = 0;
-  $("#revGrid").innerHTML = social.platforms.map(p => {
-    const real = realReviews[platformMap[p.name]], useReal = hasPlatformSource && real;
-    const scale = useReal ? (Number(real.scale) || 10) : (p.scale || 5);
-    const score = useReal ? Number(weekly ? (real.cur ?? real.all) : real.all) : p.score;
-    const reviewCount = useReal ? Number(weekly ? (real.cntCur ?? real.cntAll) : real.cntAll) : (weekly ? p.weekCount : p.totalCount);
-    const starCount = Math.max(0, Math.min(5, Math.round((score / scale) * 5)));
-    normalizedSum += score / scale * 5;
-    return `<div class="rev"><div class="plt">${esc(p.name)}</div><div class="sc">${score.toFixed(1)}<span style="font-size:14px;color:var(--muted)">/${scale}</span></div><div class="st">${"★".repeat(starCount)}${"☆".repeat(5 - starCount)}</div><div class="cnt">${reviewCount.toLocaleString()} รีวิว${weekly ? "ในช่วงที่เลือก" : "สะสม"}</div></div>`;
-  }).join("");
-  $("#revAvg").textContent = (normalizedSum / social.platforms.length).toFixed(2) + " / 5";
-  const sourceText = hasPlatformSource ? `คะแนนแพลตฟอร์มอัปเดต ${fmtTime(h.reviews_updated_at)} · <a href="${esc(h.reviews_source_url)}" target="_blank" rel="noopener">ดูแหล่งข้อมูล ↗</a>` : "ข้อมูล Social Listening มาจากแหล่งข้อมูลจริงที่เชื่อมไว้ใน Supabase";
-  $("#revSrc").innerHTML = `${sourceText} · สรุปเต็มทุกวันจันทร์ และแจ้งเตือนทันทีเมื่อพบรีวิว 1–2 ดาวหรือประเด็นร้ายแรง`;
-}
-
 /* ================= ADMIN: USERS ================= */
 async function renderUsers() {
   const { data, error } = await SB.rpc("admin_list_users", { p_token: SESSION.token });
@@ -3332,7 +3012,6 @@ function showModal(title, bodyHtml, onSave) {
   $("#mCancel").onclick = close;
   root.querySelector(".modal-bg").onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
   $("#mSave").onclick = async () => { const ok = await onSave(); if (ok !== false) close(); };
-  // แสดง/ซ่อนช่องโรงแรมตามบทบาทใน user modal
   const rr = $("#u_role"); if (rr) { const upd = () => { $("#u_hotels_wrap").style.display = rr.value === "hotel_manager" ? "" : "none"; }; rr.onchange = upd; upd(); }
 }
 
@@ -3352,7 +3031,6 @@ function tickIdle() {
   $("#idleLeft").textContent = `${mm}:${ss}`;
   $("#idlePill").style.borderColor = left < 5 * 60000 ? "var(--gold)" : "";
   if (left <= 0) { doLogout("ออกจากระบบอัตโนมัติ (ไม่ได้ใช้งานเกิน 30 นาที)"); return; }
-  // heartbeat: ต่ออายุ session ฝั่งเซิร์ฟเวอร์ทุก ~5 นาทีถ้ายัง active
   if (idle < 5 * 60000 && Date.now() - lastPing > 5 * 60000) { lastPing = Date.now(); SB.rpc("me", { p_token: SESSION.token }).then(({ data }) => { if (data && !data.ok) doLogout("session หมดอายุ"); }); }
 }
 

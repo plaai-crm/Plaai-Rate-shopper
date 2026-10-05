@@ -991,6 +991,8 @@ const CFG = window.PLAAI_CONFIG || {};
 const CURRENT_YEAR = new Date().getFullYear();
 const IDLE_MS = 30 * 60 * 1000;             // ออกจากระบบเมื่อไม่ใช้งาน 30 นาที
 const SESS_KEY = "plaai_sess";
+/* การล็อกอินจำไว้เฉพาะแท็บที่เปิดอยู่ · ปิดแท็บหรือปิดเบราว์เซอร์แล้วต้องล็อกอินใหม่ */
+try { localStorage.removeItem(SESS_KEY); } catch (e) {}   /* ล้างการจำล็อกอินแบบเดิมที่ค้างในเครื่อง */
 
 let SB = null;
 let SESSION = null;                          // {token, user}
@@ -1078,12 +1080,12 @@ function boot() {
 
 async function restoreSession() {
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) {}
+  try { saved = JSON.parse(sessionStorage.getItem(SESS_KEY)); } catch (e) {}
   if (!saved?.token) return showLogin();
   const { data, error } = await SB.rpc("me", { p_token: saved.token });
-  if (error || !data?.ok) { localStorage.removeItem(SESS_KEY); return showLogin(); }
+  if (error || !data?.ok) { sessionStorage.removeItem(SESS_KEY); return showLogin(); }
   SESSION = { token: saved.token, user: data.user };
-  localStorage.setItem(SESS_KEY, JSON.stringify(SESSION));
+  sessionStorage.setItem(SESS_KEY, JSON.stringify(SESSION));
   await startApp();
 }
 
@@ -1098,7 +1100,7 @@ async function doLogin(e) {
   if (error) { console.error("login error:", error); showLoginErr("เชื่อมต่อระบบไม่ได้ ตรวจสอบการตั้งค่า Supabase / อินเทอร์เน็ต"); return; }
   if (!data.ok) { showLoginErr(data.error || "เข้าสู่ระบบไม่สำเร็จ"); return; }
   SESSION = { token: data.token, user: data.user };
-  localStorage.setItem(SESS_KEY, JSON.stringify(SESSION));
+  sessionStorage.setItem(SESS_KEY, JSON.stringify(SESSION));
   $("#loginPass").value = "";
   await startApp();
 }
@@ -1107,7 +1109,7 @@ function showLogin() { $("#loginScreen").classList.remove("hidden"); $("#app").c
 
 async function doLogout(msg) {
   try { if (SESSION?.token) await SB.rpc("logout", { p_token: SESSION.token }); } catch (e) {}
-  SESSION = null; localStorage.removeItem(SESS_KEY);
+  SESSION = null; sessionStorage.removeItem(SESS_KEY);
   showLogin(); if (msg) toast(msg);
 }
 
@@ -1138,7 +1140,7 @@ async function loadAll() {
     SB.from("watch_areas").select("*").order("sort"),
     SB.from("settings").select("*").eq("id", 1).maybeSingle(),
     SB.from("integration_connections").select("*"),
-    SB.from("daily_sales").select("*").order("business_date", { ascending: false }).limit(5000),
+    SB.rpc("daily_sales_status", { p_token: SESSION.token }),
     SB.rpc("sales_target_status", { p_token: SESSION.token }),
     SB.rpc("revenue_pipeline_status", { p_token: SESSION.token }),
     SB.rpc("otb_status", { p_token: SESSION.token }),
@@ -1153,7 +1155,7 @@ async function loadAll() {
     hotels = hotels.filter(x => allow.includes(x.key));
   }
   DATA.integrations = con.data || [];
-  DATA.dailySales = sales.data || [];
+  DATA.dailySales = Array.isArray(sales.data) ? sales.data : [];
   DATA.salesTargets = Array.isArray(salesTargets.data) ? salesTargets.data : [];
   DATA.pipeline = Array.isArray(pipeline.data) ? pipeline.data : [];
   DATA.otb = Array.isArray(otb.data) ? otb.data : [];

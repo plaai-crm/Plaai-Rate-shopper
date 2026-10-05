@@ -905,6 +905,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
           <tr><td><b>Owner</b></td><td>ทุกหน้า + จัดการบัญชี/รหัสผ่าน + เพิ่ม/ลบ/เปลี่ยนชื่อโรงแรม</td></tr>
           <tr><td><b>Revenue Manager</b></td><td>ทุกหน้า + จัดการราคา/อีเวนต์/พื้นที่ทุกโรงแรม</td></tr>
           <tr><td><b>ผู้จัดการโรงแรม</b></td><td>ดู/จัดการเฉพาะตึกที่ตัวเองรับผิดชอบ</td></tr>
+          <tr><td><b>ดูอย่างเดียว</b></td><td>ดูได้ทุกหน้า ทุกโรงแรม แต่แก้ไขหรือบันทึกอะไรไม่ได้</td></tr>
         </tbody>
       </table>
       <div class="src">ระบบจะออกจากระบบอัตโนมัติเมื่อไม่มีการใช้งานเกิน 30 นาที เพื่อความปลอดภัย</div>
@@ -1115,11 +1116,15 @@ async function startApp() {
   $("#loginScreen").classList.add("hidden");
   $("#app").classList.remove("hidden");
   $("#whoName").textContent = SESSION.user.username;
-  const roleLabel = { owner: "Owner", revenue_manager: "Revenue", hotel_manager: "ผจก.ตึก" }[role()] || role();
+  const roleLabel = { owner: "Owner", revenue_manager: "Revenue", hotel_manager: "ผจก.ตึก", viewer: "ดูอย่างเดียว" }[role()] || role();
   $("#whoRole").textContent = roleLabel;
   $("#modeText").textContent = "Live";
   $("#modeDot").classList.add("live");
   $("#adminBlocks").style.display = isOwner() ? "" : "none";
+  /* บัญชีดูอย่างเดียว: ซ่อนปุ่มบันทึกที่เหลืออยู่ (เซิร์ฟเวอร์กันไว้อีกชั้นแล้ว) */
+  const viewer = role() === "viewer";
+  const connCard = $("#saveConnector")?.closest(".card"); if (connCard) connCard.style.display = isManager() ? "" : "none";  /* ตั้งค่าอีเมลรับรายงาน: เฉพาะ owner / revenue */
+  $("#saveEventSettings").style.display = viewer ? "none" : "";
   $$(".mgr-only").forEach(el => el.style.display = isManager() ? "" : "none");
   await loadAll();
   initUI();
@@ -2918,7 +2923,7 @@ function openEventModal(id) {
 async function renderUsers() {
   const { data, error } = await SB.rpc("admin_list_users", { p_token: SESSION.token });
   if (error || !Array.isArray(data)) { $("#userTable tbody").innerHTML = `<tr><td colspan="5" style="color:var(--muted)">โหลดไม่ได้</td></tr>`; return; }
-  const rl = { owner: "Owner", revenue_manager: "Revenue Mgr", hotel_manager: "ผจก.ตึก" };
+  const rl = { owner: "Owner", revenue_manager: "Revenue Mgr", hotel_manager: "ผจก.ตึก", viewer: "ดูอย่างเดียว" };
   $("#userTable tbody").innerHTML = data.map(u => `<tr>
     <td><b>${esc(u.username)}</b></td><td>${rl[u.role] || u.role}</td>
     <td style="font-size:12px;color:var(--muted)">${(u.allowed_hotels && u.allowed_hotels.length) ? u.allowed_hotels.join(", ") : "ทุกโรงแรม"}</td>
@@ -2936,7 +2941,8 @@ function openUserModal(u) {
     <div class="full"><label class="fld">บทบาท</label><select id="u_role">
       <option value="owner" ${u?.role === "owner" ? "selected" : ""}>Owner (จัดการทุกอย่าง)</option>
       <option value="revenue_manager" ${u?.role === "revenue_manager" ? "selected" : ""}>Revenue Manager</option>
-      <option value="hotel_manager" ${(!u || u?.role === "hotel_manager") ? "selected" : ""}>ผู้จัดการโรงแรม</option></select></div>
+      <option value="hotel_manager" ${(!u || u?.role === "hotel_manager") ? "selected" : ""}>ผู้จัดการโรงแรม</option>
+      <option value="viewer" ${u?.role === "viewer" ? "selected" : ""}>ดูอย่างเดียว (ทุกโรงแรม แก้ไม่ได้)</option></select></div>
     <div class="full" id="u_hotels_wrap"><label class="fld">โรงแรมที่ดูแล (เฉพาะผู้จัดการโรงแรม)</label><div>${hotelOpts}</div></div>
   `, async () => {
     const name = $("#u_name").value.trim(), pass = $("#u_pass").value, r = $("#u_role").value;

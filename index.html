@@ -1135,7 +1135,7 @@ async function startApp() {
 
 async function loadAll() {
   const [h, ev, ar, st, con, sales, salesTargets, pipeline, otb, occFc, occOut, pmsStats, otaScores] = await Promise.all([
-    SB.from("hotels").select("*").eq("active", true).order("sort"),
+    SB.rpc("hotels_status", { p_token: SESSION.token }),
     SB.from("events").select("*").order("ev_date"),
     SB.from("watch_areas").select("*").order("sort"),
     SB.from("settings").select("*").eq("id", 1).maybeSingle(),
@@ -1149,7 +1149,7 @@ async function loadAll() {
     SB.rpc("pms_period_status", { p_token: SESSION.token }),
     SB.rpc("ota_review_status", { p_token: SESSION.token }),
   ]);
-  let hotels = h.data || [];
+  let hotels = Array.isArray(h.data) ? h.data : [];
   if (role() === "hotel_manager") {
     const allow = SESSION.user.allowed_hotels || [];
     hotels = hotels.filter(x => allow.includes(x.key));

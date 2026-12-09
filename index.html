@@ -325,6 +325,8 @@ nav.tabs button.active{background:#f4f7fb;color:#08131f;border-color:#f4f7fb}
 .fc-table td{padding:8px;border-top:1px solid var(--line);color:#cfdae6}
 .fc-note{font-size:10.5px;color:var(--muted);margin-top:3px}
 #pipeTable td .fc-note{font-weight:400}
+.net-pill{color:#f0cf7d;border-color:rgba(220,184,105,.45);cursor:help}
+.net-tag{color:var(--gold);letter-spacing:.04em}
 .help-body{max-height:66vh;overflow:auto;margin:4px 0 6px;padding-right:6px}
 .help-body .card{background:transparent;border:0;box-shadow:none;padding:0 0 16px;margin:0}
 .help-body h2{font-size:16px;margin:0 0 10px}
@@ -538,6 +540,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <div class="top-right">
       <span class="pill"><span class="who" id="whoName">—</span> <span class="role-badge" id="whoRole"></span></span>
       <span class="pill" id="modePill"><span class="dot" id="modeDot"></span><span id="modeText">Live</span></span>
+      <span class="pill net-pill" title="รายได้ ค่าห้อง และ ADR ทุกตัวเลขในแอปหัก Service 10% และ VAT 7% ออกแล้ว เทียบกับเป้าจาก P&amp;L ได้ตรงฐาน">💰 ยอดสุทธิ · ไม่รวม VAT / Service</span>
       <span class="pill" id="idlePill">⏱️ <span id="idleLeft">30:00</span></span>
       <button class="btn ghost sm" id="helpBtn" title="วิธีใช้">❓</button>
       <button class="btn ghost sm" id="logoutBtn">ออกจากระบบ</button>
@@ -581,7 +584,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <!-- เมื่อคืน · Occupancy และราคาห้องจริง -->
     <div class="card" id="cardLastNight">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Last Night · ตัวเลขจริงที่ปิดยอดแล้ว</div>
+        <div><div class="page-kicker">Last Night · ตัวเลขจริงที่ปิดยอดแล้ว · <span class="net-tag">ยอดสุทธิ ไม่รวม VAT / Service</span></div>
           <h2>เมื่อคืน · <span class="em" id="lnDate">—</span></h2></div>
         <div class="desc" id="lnDesc"></div>
       </div>
@@ -593,7 +596,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <!-- หน้ารวมทั้งกลุ่ม -->
     <div class="card" id="groupOverview">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Group Overview</div><h2>ภาพรวมทั้งกลุ่ม · <span class="em" id="grpMonth">—</span></h2></div>
+        <div><div class="page-kicker">Group Overview · <span class="net-tag">ยอดสุทธิ ไม่รวม VAT / Service</span></div><h2>ภาพรวมทั้งกลุ่ม · <span class="em" id="grpMonth">—</span></h2></div>
         <div class="desc">แตะชื่อโรงแรมในตารางเพื่อดูรายละเอียดของตึกนั้น</div>
       </div>
       <div class="tg-summary" id="grpTiles"></div>
@@ -627,7 +630,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
     <!-- รายตึก -->
     <div class="card scope-only">
       <div class="exec-section-title">
-        <div><div class="page-kicker">Performance</div><h2 id="execListTitle">ผลงานรายโรงแรม</h2></div>
+        <div><div class="page-kicker">Performance · <span class="net-tag">ยอดสุทธิ ไม่รวม VAT / Service</span></div><h2 id="execListTitle">ผลงานรายโรงแรม</h2></div>
         <div class="desc" id="execListDesc"></div>
       </div>
       <div id="tgHotelList"></div>
@@ -1021,6 +1024,9 @@ const baht = n => "฿" + Math.round(n || 0).toLocaleString("en-US");
 const money = n => n >= 1e6 ? "฿" + (n / 1e6).toFixed(2) + "M" : "฿" + Math.round(n || 0).toLocaleString("en-US");
 const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = v => (v == null || v === "") ? null : (isNaN(+v) ? null : +v);
+const TAX_DIV = 1.177;                                   /* Service 10% แล้ว VAT 7% = ×1.10×1.07 */
+const isHotelTime = src => /hoteltime/i.test(src || "");
+const netOf = v => (v == null || v === "" || isNaN(+v)) ? v : Math.round(+v / TAX_DIV * 100) / 100;
 function toast(msg) { const t = $("#toast"); t.innerHTML = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2800); }
 const role = () => SESSION?.user?.role;
 const isOwner = () => role() === "owner";
@@ -1161,7 +1167,15 @@ async function loadAll() {
   DATA.otb = Array.isArray(otb.data) ? otb.data : [];
   DATA.occFc = Array.isArray(occFc.data) ? occFc.data : [];
   DATA.occOut = Array.isArray(occOut.data) ? occOut.data : [];
-  DATA.pmsStats = Array.isArray(pmsStats.data) ? pmsStats.data : [];
+  /* รายงาน PMS รวม Service 10% + VAT 7% ไว้ในยอดรายได้ แต่เป้าตั้งจาก P&L (ยอดสุทธิ)
+     จึงแปลงเป็นยอดสุทธิทั้งหมดตอนโหลด · EasyFlow: ทุกช่องเงินรวมภาษี · HotelTime (บ่อวิน): เฉพาะรายได้รวม */
+  const htHotels = new Set(DATA.dailySales.filter(r => isHotelTime(r.source)).map(r => r.hotel_key));
+  DATA.pmsStats = (Array.isArray(pmsStats.data) ? pmsStats.data : []).map(s => {
+    const o = { ...s };
+    const f = htHotels.has(s.hotel_key) ? ["total_revenue"] : ["room_revenue", "fb_revenue", "total_revenue", "adr"];
+    f.forEach(k => { o[k] = netOf(o[k]); o["ly_" + k] = netOf(o["ly_" + k]); });
+    return o;
+  });
   DATA.otaScores = Array.isArray(otaScores.data) ? otaScores.data : [];
   DATA.hotels = hotels.map(hotel => ({
     ...hotel,
@@ -1169,11 +1183,16 @@ async function loadAll() {
       o[c.connector_type] = { status: c.status, vendor: c.vendor, last_sync: c.last_sync_at, interval_hours: c.sync_interval_hours };
       return o;
     }, {}),
-    daily_sales: DATA.dailySales.filter(r => r.hotel_key === hotel.key).map(r => ({
-      date: r.business_date, revenue: r.total_revenue, room_revenue: r.room_revenue, rooms_sold: r.rooms_sold,
-      rooms_available: r.rooms_available, occupancy_pct: r.occupancy_pct, adr: r.adr, revpar: r.revpar,
-      mtd_total: r.mtd_total, ytd_total: r.ytd_total, imported_at: r.imported_at, source: r.source
-    }))
+    daily_sales: DATA.dailySales.filter(r => r.hotel_key === hotel.key).map(r => {
+      const ht = isHotelTime(r.source);   /* HotelTime: ค่าห้อง/ADR เป็นยอดสุทธิอยู่แล้ว */
+      return {
+        date: r.business_date, revenue: netOf(r.total_revenue),
+        room_revenue: ht ? r.room_revenue : netOf(r.room_revenue), rooms_sold: r.rooms_sold,
+        rooms_available: r.rooms_available, occupancy_pct: r.occupancy_pct,
+        adr: ht ? r.adr : netOf(r.adr), revpar: ht ? r.revpar : netOf(r.revpar),
+        mtd_total: netOf(r.mtd_total), ytd_total: netOf(r.ytd_total), imported_at: r.imported_at, source: r.source
+      };
+    })
   }));
   DATA.events = ev.data || [];
   DATA.areas = ar.data || [];
@@ -1439,9 +1458,9 @@ function renderLastNight() {
   const cOcc = cmp(occ, lyOcc, "%"), cAdr = cmp(adr, lyAdr, "฿");
   $("#lnTiles").innerHTML = [
     { t: "Occupancy", v: occ == null ? "—" : occ.toFixed(1) + "%", d: cOcc ? cOcc.txt : `ขายได้ ${sold} ห้อง`, cls: cOcc?.cls },
-    { t: "ราคาห้องเฉลี่ย (ADR)", v: adr == null ? "—" : baht(adr), d: cAdr ? cAdr.txt : "รายได้ค่าห้อง ÷ ห้องที่ขายได้", cls: cAdr?.cls },
+    { t: "ราคาห้องเฉลี่ย (ADR) · สุทธิ", v: adr == null ? "—" : baht(adr), d: cAdr ? cAdr.txt : "รายได้ค่าห้อง ÷ ห้องที่ขายได้", cls: cAdr?.cls },
     { t: "ห้องที่ขายได้", v: `${sold} / ${avail}`, d: `ยังว่าง ${Math.max(0, avail - sold)} ห้อง` },
-    { t: "รายได้เมื่อคืน", v: money(totRev), d: `ค่าห้อง ${money(roomRev)}` + (totRev > roomRev ? ` · อาหารและอื่น ๆ ${money(totRev - roomRev)}` : "") },
+    { t: "รายได้เมื่อคืน · สุทธิ", v: money(totRev), d: `ค่าห้อง ${money(roomRev)}` + (totRev > roomRev ? ` · อาหารและอื่น ๆ ${money(totRev - roomRev)}` : "") },
   ].map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
   if (group) {
@@ -1471,7 +1490,7 @@ function renderLastNight() {
   $("#lnNote").innerHTML =
     `คืนที่ปิดยอดแล้ว <b>${latest || "—"}</b> · เข้าระบบอัตโนมัติจากรายงานที่ ERP ส่งเข้าอีเมลทุกเช้า`
     + (srcs.length ? ` (${esc(srcs.join(" · "))})` : "")
-    + ` · Occupancy คิดจากห้องที่<b>พร้อมขาย</b>จริง ไม่ใช่ห้องทั้งตึก`
+    + ` · Occupancy คิดจากห้องที่<b>พร้อมขาย</b>จริง ไม่ใช่ห้องทั้งตึก · เงินทุกช่องเป็น<b>ยอดสุทธิ ไม่รวม VAT และ Service</b>`
     + (ly.length && ly.length < rows.length ? ` · เทียบปีก่อนมีเฉพาะ ${ly.length} ตึกที่รายงานมีคอลัมน์ปีก่อน` : "")
     + (stale != null && stale > 1 ? ` · <b>⚠ ข้อมูลค้าง ${stale} วัน</b> ให้ตรวจที่แท็บตั้งค่าว่าอีเมลยังเข้าอยู่` : "");
 }
@@ -1497,7 +1516,7 @@ function renderTargets() {
 
   const parts = [];
   if (!maxDays) parts.push(`<b>ยังไม่มียอดขายจริงของ${monthLabel}</b>ในระบบ`);
-  else parts.push(`ยอดจริงถึง <b>${lastDate}</b> (${maxDays}/${daysInMonth} วัน) — ทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น ไม่ใช่วันปฏิทิน`);
+  else parts.push(`ยอดจริงถึง <b>${lastDate}</b> (${maxDays}/${daysInMonth} วัน) — ทุกช่องคิดจากวันที่มีข้อมูลจริงเท่านั้น ไม่ใช่วันปฏิทิน · <b>ยอดสุทธิ ไม่รวม VAT และ Service</b> เทียบกับเป้าจาก P&L`);
   if (noTarget.length) parts.push(`ยังไม่ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> — ไม่นับรวมในสรุป เพื่อไม่ให้ % เพี้ยน`);
   $("#tgCoverage").innerHTML = parts.join(" · ");
 
@@ -1699,7 +1718,7 @@ function renderGroupOverview() {
   const lastDate = stats.map(s => s.c.act.lastDate).filter(Boolean).sort().pop();
   const snap = DATA.occOut.map(o => o.snapshot_date).filter(Boolean).sort().pop();
   $("#grpNote").innerHTML =
-    `ยอดขายจริงถึง <b>${lastDate || "—"}</b> · ตัวเลขห้องล่วงหน้าจากรายงาน PMS ณ <b>${snap || "—"}</b> · ทุกช่องคิดจากวันที่มีข้อมูลจริง ไม่ใช่วันปฏิทิน`
+    `ยอดขายจริงถึง <b>${lastDate || "—"}</b> · ตัวเลขห้องล่วงหน้าจากรายงาน PMS ณ <b>${snap || "—"}</b> · ทุกช่องคิดจากวันที่มีข้อมูลจริง ไม่ใช่วันปฏิทิน · <b>ยอดสุทธิ ไม่รวม VAT และ Service</b> เทียบกับเป้าจาก P&L`
     + (noTarget.length ? ` · ยังไม่ตั้งเป้า: <b>${esc(noTarget.join(" · "))}</b> ไม่นับรวมในสรุป` : "");
 }
 
@@ -1840,7 +1859,7 @@ function renderOccBoard() {
           <td class="num"><b>${fmt(m)}</b></td><td class="num">${fmt(mly)}</td><td class="num">${gapTxt(m == null ? null : +m, mly == null ? null : +mly, unit)}</td>
           <td class="num"><b>${fmt(y)}</b></td><td class="num">${fmt(yly)}</td><td class="num">${gapTxt(y == null ? null : +y, yly == null ? null : +yly, unit)}</td></tr>`;
       };
-      yoy = `<div class="occ-sec"><div class="occ-sec-t">📊 ผลจริงเทียบปีก่อน · จากรายงาน S030</div>
+      yoy = `<div class="occ-sec"><div class="occ-sec-t">📊 ผลจริงเทียบปีก่อน · จากรายงาน S030 · ยอดสุทธิ ไม่รวม VAT / Service</div>
       <div style="overflow-x:auto"><table class="occ-tbl yoy">
         <thead><tr><th></th><th class="num" colspan="3">เดือนนี้ (MTD)</th><th class="num" colspan="3">ทั้งปี (YTD)</th></tr>
           <tr><th></th><th class="num">ปีนี้</th><th class="num">ปีก่อน</th><th class="num">ต่าง</th>

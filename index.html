@@ -1036,6 +1036,7 @@ const dToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 const dayDiff = (a, b) => Math.round((a - b) / 864e5);
 const addDays = (v, n) => { const d = dLocal(v); d.setDate(d.getDate() + n);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };   /* วันที่ตามเวลาเครื่อง ไม่ใช่เวลาสากล */
 const thDay = v => { const d = dLocal(v); return `${d.getDate()} ${TG_MONTH_ABBR[d.getMonth()]}`; };
 function toast(msg) { const t = $("#toast"); t.innerHTML = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2800); }
 const role = () => SESSION?.user?.role;
@@ -2096,7 +2097,7 @@ function parseOccPaste(text) {
 }
 
 function openOccPasteModal(presetKey) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayStr();
   const hotelOpts = DATA.hotels.filter(h => canEditHotel(h.key))
     .map(h => `<option value="${esc(h.key)}" ${(presetKey || STATE.hotel) === h.key ? "selected" : ""}>${esc(h.name)}</option>`).join("");
   showModal("วางข้อมูลล่วงหน้าจากรายงาน PMS", `
@@ -2258,7 +2259,7 @@ function openOtbModal(key) {
   const h = hotelByKey(key); if (!h || !canEditHotel(key)) return;
   const { year, month } = fcPeriod();
   const o = otbRow(key, year, month) || {};
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayStr();
   showModal(`ยอดจองล่วงหน้า ${esc(h.name)} · ${TG_MONTH_TH[month - 1]} ${year + 543}`, `
     <div class="full pipe-hint">ดูจากรายงานยอดจองล่วงหน้าใน EASYFO / HotelTime (ไม่ใช่รายงานผลประกอบการรายวัน)
       แล้วกรอกยอดของ<b>ทั้งเดือน</b>นั้น · แนะนำอัปเดตสัปดาห์ละครั้ง</div>
@@ -2314,7 +2315,7 @@ function openPipelineModal(id, presetHotel) {
   const now = fcPeriod();
   const hotelOpts = DATA.hotels.map(h => `<option value="${esc(h.key)}" ${(p.hotel_key || presetHotel || DATA.hotels[0]?.key) === h.key ? "selected" : ""}>${esc(h.name)}</option>`).join("");
   const monthOpts = (sel) => TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === sel ? "selected" : ""}>${m}</option>`).join("");
-  const yearOpts = (sel) => Array.from({ length: 4 }, (_, i) => CURRENT_YEAR + i).map(y => `<option value="${y}" ${y === sel ? "selected" : ""}>${y + 543}</option>`).join("");
+  const yearOpts = (sel) => [...new Set([...(sel ? [sel] : []), ...Array.from({ length: 4 }, (_, i) => CURRENT_YEAR + i)])].sort().map(y => `<option value="${y}" ${y === sel ? "selected" : ""}>${y + 543}</option>`).join("");
   showModal(id ? "แก้รายการล่วงหน้า" : "เพิ่มรายการล่วงหน้า", `
     <div class="full"><label class="fld">โรงแรม</label><select id="pp_hotel">${hotelOpts}</select></div>
     <div class="full"><label class="fld">ลูกค้า / ชื่องาน</label><input type="text" id="pp_name" value="${esc(p.source_name || "")}" placeholder="เช่น บริษัท A พักประจำ / งานสัมมนา PTT"></div>
@@ -2527,7 +2528,7 @@ function renderOtaReviews() {
 function openOtaModal(key) {
   const h = hotelByKey(key) || hotelByKey(STATE.hotel) || DATA.hotels[0];
   if (!h || !canEditHotel(h.key)) return;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayStr();
   const opts = DATA.hotels.filter(x => canEditHotel(x.key))
     .map(x => `<option value="${esc(x.key)}" ${x.key === h.key ? "selected" : ""}>${esc(x.name)}</option>`).join("");
   const fields = OTA_PLATFORMS.map((p, i) => {

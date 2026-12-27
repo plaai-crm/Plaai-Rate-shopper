@@ -1186,6 +1186,7 @@ async function loadAll() {
     const o = { ...s };
     const f = htHotels.has(s.hotel_key) ? ["total_revenue"] : ["room_revenue", "fb_revenue", "total_revenue", "adr"];
     f.forEach(k => { o[k] = netOf(o[k]); o["ly_" + k] = netOf(o["ly_" + k]); });
+    if (htHotels.has(s.hotel_key)) ["room_revenue", "fb_revenue", "adr"].forEach(k => { o[k] = withSc(o[k]); o["ly_" + k] = withSc(o["ly_" + k]); });
     return o;
   });
   DATA.otaScores = Array.isArray(otaScores.data) ? otaScores.data : [];
@@ -1501,7 +1502,7 @@ function renderLastNight() {
         <td><b>${r.adr == null ? "—" : baht(r.adr)}</b>${r.revpar != null ? `<span class="sub">RevPAR ${baht(r.revpar)}</span>` : ""}</td>
         <td>${r.roomRev == null ? "—" : money(r.roomRev)}</td>
         <td><b>${r.totRev == null ? "—" : money(r.totRev)}</b></td>
-        <td>${r.lyOcc == null ? '<span class="sub">รายงานไม่มีปีก่อน</span>'
+        <td>${r.lyOcc == null ? '<span class="sub">ยังไม่มีข้อมูลปีก่อน</span>'
           : `${gapTxt(r.occ, r.lyOcc, "%")}<span class="sub">Occ ปีก่อน ${r.lyOcc.toFixed(1)}%${r.lyAdr != null ? ` · ADR ${baht(r.lyAdr)}` : ""}</span>`}</td>
       </tr>`).join("")}</tbody></table></div>`;
     $("#lnBody").querySelectorAll("[data-ln]").forEach(tr => tr.onclick = () => setScope(tr.dataset.ln));
@@ -1913,7 +1914,7 @@ function renderOccBoard() {
           <td class="num"><b>${fmt(m)}</b></td><td class="num">${fmt(mly)}</td><td class="num">${gapTxt(m == null ? null : +m, mly == null ? null : +mly, unit)}</td>
           <td class="num"><b>${fmt(y)}</b></td><td class="num">${fmt(yly)}</td><td class="num">${gapTxt(y == null ? null : +y, yly == null ? null : +yly, unit)}</td></tr>`;
       };
-      yoy = `<div class="occ-sec"><div class="occ-sec-t">📊 ผลจริงเทียบปีก่อน · จากรายงาน S030 · รวม Service · ไม่รวม VAT</div>
+      yoy = `<div class="occ-sec"><div class="occ-sec-t">📊 ผลจริงเทียบปีก่อน · จากรายงาน ERP · รวม Service · ไม่รวม VAT</div>
       <div style="overflow-x:auto"><table class="occ-tbl yoy">
         <thead><tr><th></th><th class="num" colspan="3">เดือนนี้ (MTD)</th><th class="num" colspan="3">ทั้งปี (YTD)</th></tr>
           <tr><th></th><th class="num">ปีนี้</th><th class="num">ปีก่อน</th><th class="num">ต่าง</th>

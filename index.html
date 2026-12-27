@@ -605,7 +605,7 @@ body.present nav.tabs,body.present .hotelbar{display:none!important}
           <tr><th rowspan="2">โรงแรม</th><th colspan="4" class="num grp-sec">ยอดขายเดือนนี้</th>
               <th colspan="3" class="num grp-sec">Occupancy ล่วงหน้า</th><th rowspan="2">สถานะ</th></tr>
           <tr><th class="num">เป้า</th><th class="num">ทำได้</th><th class="num">เทียบแผน</th><th class="num">คาดสิ้นเดือน</th>
-              <th class="num">พรุ่งนี้</th><th class="num">7 วัน</th><th class="num">30 วัน</th></tr>
+              <th class="num" id="grpTonight">คืนถัดไป</th><th class="num">7 วัน</th><th class="num">30 วัน</th></tr>
         </thead><tbody></tbody></table></div>
       <div class="tg-note" id="grpNote" style="margin-top:16px"></div>
     </div>
@@ -1030,6 +1030,13 @@ const isHotelTime = src => /hoteltime/i.test(src || "");
 const r2 = v => Math.round(v * 100) / 100;
 const netOf = v => (v == null || v === "" || isNaN(+v)) ? v : r2(+v / VAT_DIV);
 const withSc = v => (v == null || v === "" || isNaN(+v)) ? v : r2(+v * SC_MUL);
+/* วันที่แบบ YYYY-MM-DD ให้อ่านเป็นเวลาไทย (new Date("2026-12-27") จะได้ 7 โมงเช้า ทำให้นับวันเกิน) */
+const dLocal = v => new Date(String(v).slice(0, 10) + "T00:00:00");
+const dToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const dayDiff = (a, b) => Math.round((a - b) / 864e5);
+const addDays = (v, n) => { const d = dLocal(v); d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const thDay = v => { const d = dLocal(v); return `${d.getDate()} ${TG_MONTH_ABBR[d.getMonth()]}`; };
 function toast(msg) { const t = $("#toast"); t.innerHTML = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2800); }
 const role = () => SESSION?.user?.role;
 const isOwner = () => role() === "owner";
@@ -1242,7 +1249,8 @@ function initUI() {
   $("#otaEditBtn").onclick = () => openOtaModal(null);
   // target vs actual
   $("#tgMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.tgMonth ? "selected" : ""}>${m}</option>`).join("");
-  $("#tgYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.tgYear ? "selected" : ""}>${y + 543}</option>`).join("");
+  const planYears = [CURRENT_YEAR + 1, ...years];   /* ตั้งเป้าล่วงหน้าข้ามปีได้ */
+  $("#tgYear").innerHTML = planYears.map(y => `<option value="${y}" ${y === STATE.tgYear ? "selected" : ""}>${y + 543}</option>`).join("");
   const tgPeriodChanged = () => { renderTargets(); renderGroupOverview(); };
   $("#tgMonth").onchange = e => { STATE.tgMonth = +e.target.value; tgPeriodChanged(); };
   $("#tgYear").onchange = e => { STATE.tgYear = +e.target.value; tgPeriodChanged(); };
@@ -1264,7 +1272,7 @@ function initUI() {
     b.classList.add("active"); STATE.pipeFilter = b.dataset.pipeFilter; renderPipeline();
   });
   $("#inMonth").innerHTML = TG_MONTH_TH.map((m, i) => `<option value="${i + 1}" ${i + 1 === STATE.inMonth ? "selected" : ""}>${m}</option>`).join("");
-  $("#inYear").innerHTML = years.map(y => `<option value="${y}" ${y === STATE.inYear ? "selected" : ""}>${y + 543}</option>`).join("");
+  $("#inYear").innerHTML = planYears.map(y => `<option value="${y}" ${y === STATE.inYear ? "selected" : ""}>${y + 543}</option>`).join("");
   $("#inMonth").onchange = e => { STATE.inMonth = +e.target.value; renderInputView(); };
   $("#inYear").onchange = e => { STATE.inYear = +e.target.value; renderInputView(); };
   $("#inSaveTargets").onclick = saveAllTargets;
@@ -1407,8 +1415,13 @@ function lnChart(h) {
   };
   const adrs = rows.map(adrOf).filter(v => v != null);
   const avgAdr = adrs.length ? adrs.reduce((a, b) => a + b, 0) / adrs.length : null;
+  /* คืนล่าสุดใช้เลขเดียวกับการ์ด (ห้องพร้อมขายจริง) · คืนก่อนหน้ามีแต่เลขที่คิดจากห้องทั้งตึก */
+  const ln = lnRow(h);
+  const occOf = r => (ln && ln.date === r.date && ln.occ != null) ? ln.occ : (num(r.occupancy_pct) ?? 0);
+  const lastRow = rows[rows.length - 1];
+  const mixed = Math.abs(occOf(lastRow) - (num(lastRow.occupancy_pct) ?? 0)) >= 0.5;
   const bars = rows.map(r => {
-    const o = num(r.occupancy_pct) ?? 0;
+    const o = occOf(r);
     const a = adrOf(r);
     const d = new Date(r.date + "T00:00:00");
     const low = o < OCC_FLOOR;
@@ -1419,13 +1432,14 @@ function lnChart(h) {
       <div class="blab">${dow[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}</div>
       <div class="blab2">${a == null ? "—" : baht(a)}</div></div>`;
   }).join("");
-  const lowDays = rows.filter(r => (num(r.occupancy_pct) ?? 0) < OCC_FLOOR).length;
+  const lowDays = rows.filter(r => occOf(r) < OCC_FLOOR).length;
   return `<div class="spark-wrap">
     <div class="spark-cap"><span>Occupancy รายคืน ${rows.length} คืนล่าสุด · ตัวเลขใต้แท่งคือราคาห้องเฉลี่ยคืนนั้น · <i class="refkey"></i> เส้นประ = ${OCC_FLOOR}%</span>
       <span>${avgAdr != null ? `ราคาเฉลี่ย ${rows.length} คืน <b>${baht(avgAdr)}</b> · ` : ""}ต่ำกว่า ${OCC_FLOOR}% <b>${lowDays} คืน</b></span></div>
     <div class="bchart-wrap occ-wrap"><div class="bchart" role="img"
       aria-label="Occupancy และราคาห้องเฉลี่ยรายคืนของ ${esc(h.name)}">${bars}</div>
       <div class="bref" style="bottom:calc(var(--lab) + var(--trk) * 0.80)"></div></div>
+    ${mixed ? `<div class="occ-hint">คืนล่าสุดคิดจากห้องที่พร้อมขายจริง ${ln.avail} ห้อง (ไม่นับห้องที่ปิดขาย) ตรงกับการ์ดด้านบน · คืนก่อนหน้าคิดจากห้องทั้งตึก จึงอาจต่ำกว่าความจริงเล็กน้อย</div>` : ""}
   </div>`;
 }
 
@@ -1454,12 +1468,17 @@ function renderLastNight() {
   const lyRev = ly.reduce((t, r) => t + (r.lyRoomRev || 0), 0);
   const lyOcc = lyAvail ? lySold / lyAvail * 100 : null;
   const lyAdr = lySold ? lyRev / lySold : null;
+  /* เทียบปีก่อนเฉพาะตึกที่มีข้อมูลทั้งสองปี ไม่งั้นจะเอา 4 ตึกไปเทียบกับ 3 ตึก */
+  const cySold = ly.reduce((t, r) => t + (r.sold || 0), 0), cyAvail = ly.reduce((t, r) => t + (r.avail || 0), 0);
+  const cyRev = ly.reduce((t, r) => t + (r.roomRev || 0), 0);
+  const cyOcc = cyAvail ? cySold / cyAvail * 100 : null, cyAdr = cySold ? cyRev / cySold : null;
+  const part = ly.length < rows.length;
   const cmp = (a, b, unit) => (a == null || b == null) ? null : {
-    txt: (a - b >= 0 ? "🟢 " : "🔴 ") + "ปีก่อน " + (unit === "%" ? b.toFixed(1) + "%" : baht(b))
+    txt: (a - b >= 0 ? "🟢 " : "🔴 ") + (part ? `เทียบ ${ly.length} ตึก: ปีนี้ ${unit === "%" ? a.toFixed(1) + "%" : baht(a)} · ` : "") + "ปีก่อน " + (unit === "%" ? b.toFixed(1) + "%" : baht(b))
       + " · " + (a - b >= 0 ? "+" : "−") + (unit === "%" ? Math.abs(a - b).toFixed(1) + " จุด" : baht(Math.abs(a - b))),
     cls: a - b >= 0 ? "up" : "down"
   };
-  const cOcc = cmp(occ, lyOcc, "%"), cAdr = cmp(adr, lyAdr, "฿");
+  const cOcc = cmp(cyOcc, lyOcc, "%"), cAdr = cmp(cyAdr, lyAdr, "฿");
   $("#lnTiles").innerHTML = [
     { t: "Occupancy", v: occ == null ? "—" : occ.toFixed(1) + "%", d: cOcc ? cOcc.txt : `ขายได้ ${sold} ห้อง`, cls: cOcc?.cls },
     { t: "ราคาห้องเฉลี่ย (ADR) · ไม่รวม VAT", v: adr == null ? "—" : baht(adr), d: cAdr ? cAdr.txt : "รายได้ค่าห้อง ÷ ห้องที่ขายได้", cls: cAdr?.cls },
@@ -1489,7 +1508,7 @@ function renderLastNight() {
     $("#lnBody").innerHTML = lnChart(rows[0].h);
   }
 
-  const stale = latest ? Math.round((Date.now() - new Date(latest + "T00:00:00").getTime()) / 864e5) : null;
+  const stale = latest ? dayDiff(dToday(), dLocal(latest)) - (new Date().getHours() < 6 ? 1 : 0) : null;   /* ก่อน 6 โมงเช้า รายงานเมื่อคืนยังเข้าไม่ครบ */
   const srcs = [...new Set(rows.map(r => r.src).filter(Boolean))];
   $("#lnNote").innerHTML =
     `คืนที่ปิดยอดแล้ว <b>${latest || "—"}</b> · เข้าระบบอัตโนมัติจากรายงานที่ ERP ส่งเข้าอีเมลทุกเช้า`
@@ -1692,13 +1711,16 @@ function renderGroupOverview() {
     { t: "คาดการณ์สิ้นเดือน", v: money(gF), d: !gT ? "" : (gapE >= 0 ? "🟢 เกินเป้า " : "🔴 ต่ำกว่าเป้า ") + money(Math.abs(gapE)), cls: gT ? (gapE >= 0 ? "up" : "down") : "" },
   ].map(x => `<div class="tg-sum ${x.cls || ""}"><div class="t">${x.t}</div><div class="v">${x.v}</div><div class="d">${x.d}</div></div>`).join("");
 
+  const tonight = DATA.hotels.map(h => outRow(h.key, "tomorrow")?.night).filter(Boolean).sort().pop() || null;
+  $("#grpTonight").textContent = tonight ? `คืน ${thDay(tonight)}` : "คืนถัดไป";
   const occCell = (h, hzKey) => {
     const o = outRow(h.key, hzKey);
-    if (!o || o.occ_now == null) return `<td><span class="sub">—</span></td>`;
+    if (!o || o.occ_now == null) return `<td>—${o?.why ? `<span class="sub">${o.why}</span>` : ""}</td>`;
     const now = +o.occ_now, ly = o.occ_last_year == null ? null : +o.occ_last_year;
     const gap = ly == null ? null : now - ly;
+    const other = o.night && tonight && o.night !== tonight ? `<span class="sub">${o.label}</span>` : "";
     return `<td><span class="grp-occ ${gap != null && gap <= OCC_GAP_BAD ? "low" : ""}">${now.toFixed(1)}%</span>
-      ${ly != null ? `<span class="sub">ปีก่อน ${ly.toFixed(1)}% · ${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(0)} จุด</span>` : ""}</td>`;
+      ${ly != null ? `<span class="sub">ปีก่อน ${ly.toFixed(1)}% · ${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(0)} จุด</span>` : ""}${other}</td>`;
   };
 
   tb.innerHTML = stats.sort((a, b) => (a.c.pctPace ?? 1e9) - (b.c.pctPace ?? 1e9)).map(({ h, c }) => {
@@ -1740,9 +1762,36 @@ const occSignal = gap => gap == null ? { cls: "none", txt: "—" }
   : gap > OCC_GAP_BAD ? { cls: "warn", txt: "🟡 ใกล้เคียงปีก่อน" }
   : { cls: "bad", txt: "🔴 ตามหลังปีก่อน · ควรพิจารณาโปร" };
 
-const fcRows = key => DATA.occFc.filter(r => r.hotel_key === key)
-  .slice().sort((a, b) => a.stay_date < b.stay_date ? -1 : 1);
-const outRow = (key, hz) => DATA.occOut.find(o => o.hotel_key === key && o.horizon === hz);
+/* เอาเฉพาะรายงานฉบับล่าสุด และเฉพาะคืนที่ยังมาไม่ถึง (ไม่รวมคืนที่ปิดยอดแล้ว) · รายงานให้มา 7 คืน */
+const fcRows = key => {
+  const all = DATA.occFc.filter(r => r.hotel_key === key);
+  const snap = all.map(r => r.snapshot_date).filter(Boolean).sort().pop();
+  return all.filter(r => r.snapshot_date === snap && r.stay_date > snap)
+    .sort((a, b) => a.stay_date < b.stay_date ? -1 : 1).slice(0, 7);
+};
+const isHtHotel = key => DATA.dailySales.some(r => r.hotel_key === key && isHotelTime(r.source));
+/* ช่วงล่วงหน้าที่พร้อมแสดง
+   EasyFlow: ช่อง 7/31 วันในรายงานนับรวมคืนที่ปิดยอดแล้ว และหยุดที่ 31 ธ.ค. ไม่ข้ามปี
+   → 7 คืนรวมเองจากตารางรายวัน · 30 วัน ถ้าช่วงข้ามปีให้เว้นว่าง ดีกว่าโชว์เลขที่สูงเกินจริง */
+const outRow = (key, hz) => {
+  const o = DATA.occOut.find(x => x.hotel_key === key && x.horizon === hz);
+  if (!o || !o.snapshot_date) return o;
+  if (hz === "tomorrow") {
+    const f = fcRows(key)[0], day = addDays(o.snapshot_date, 1);
+    return { ...o, night: day, label: `คืน ${thDay(day)}`, empty: f && f.stay_date === day ? f.rooms_avail : null };
+  }
+  if (isHtHotel(key)) return o;
+  const crossYear = addDays(o.snapshot_date, o.days_span || (hz === "next7" ? 7 : 31)).slice(0, 4) !== o.snapshot_date.slice(0, 4);
+  if (hz === "next7") {
+    const f = fcRows(key);
+    const ok = f.length === 7 && f[0].stay_date === addDays(o.snapshot_date, 1) && f[6].stay_date === addDays(o.snapshot_date, 7)
+      && f.every(r => r.rooms_occ != null && r.rooms_total);
+    if (ok) return { ...o, days_span: 7, label: `7 คืน (${thDay(f[0].stay_date)} – ${thDay(f[6].stay_date)})`,
+      occ_now: f.reduce((t, r) => t + +r.rooms_occ, 0) / f.reduce((t, r) => t + +r.rooms_total, 0) * 100,
+      empty: f.every(r => r.rooms_avail != null) ? f.reduce((t, r) => t + +r.rooms_avail, 0) : null };
+  }
+  return crossYear ? { ...o, occ_now: null, why: "รายงานนับถึงแค่ 31 ธ.ค." } : o;
+};
 
 const perStat = (key, period) => DATA.pmsStats.find(x => x.hotel_key === key && x.period === period);
 const pctTxt = v => v == null ? "—" : (+v).toFixed(2) + "%";
@@ -1792,9 +1841,9 @@ function renderOccBoard() {
           const gap = (now != null && ly != null) ? now - ly : null;
           const sg = occSignal(gap);
           const span = o.days_span || z.days;
-          const emptyRooms = (rooms && now != null) ? Math.round(rooms * span * (1 - now / 100)) : null;
+          const emptyRooms = o.empty != null ? o.empty : (rooms && now != null) ? Math.round(rooms * span * (1 - now / 100)) : null;
           return `<tr>
-            <td>${span === 1 ? "พรุ่งนี้" : `${span} วันข้างหน้า`}</td>
+            <td>${o.label || `${span} วันข้างหน้า`}${o.why ? `<div class="fc-note">${o.why} ไม่ข้ามปี จึงยังไม่แสดง</div>` : ""}</td>
             <td class="num"><b>${pctTxt(now)}</b></td>
             <td class="num">${emptyRooms == null ? "—" : `${emptyRooms.toLocaleString("en-US")} ห้อง-คืน`}</td>
             ${hasLY ? `<td class="num">${pctTxt(o.occ_prev_month)}</td><td class="num">${pctTxt(ly)}</td>
@@ -1822,7 +1871,7 @@ function renderOccBoard() {
       }).join("");
       const emptyRooms = use.reduce((s, r) => s + (r.rooms_avail || 0), 0);
       const lowDays = use.filter(r => (+r.occ_pct || 0) < 80).length;
-      chart = `<div class="occ-sec"><div class="occ-sec-t">📅 รายวัน ${use.length} วันข้างหน้า</div>
+      chart = `<div class="occ-sec"><div class="occ-sec-t">📅 รายวัน ${use.length} คืนข้างหน้า</div>
         <div class="spark-cap"><span><i class="refkey"></i> เส้นประ = 80% (เกณฑ์ Occ เฉลี่ยขั้นต่ำของกลุ่ม)</span>
           <span>ห้องว่างรวม <b>${emptyRooms} ห้อง-คืน</b> · ต่ำกว่า 80% <b>${lowDays} วัน</b></span></div>
         <div class="bchart-wrap occ-wrap"><div class="bchart">${bars}</div>
@@ -2524,7 +2573,7 @@ function renderHotelCards() {
     const r = lnRow(h);
     const d = document.createElement("div");
     d.className = "hcard" + (h.key === STATE.hotel ? " active" : "");
-    d.onclick = () => { STATE.hotel = h.key; syncAll(); };
+    d.onclick = () => { STATE.hotel = h.key; if (STATE.execScope !== "all") STATE.execScope = h.key; syncAll(); };
     d.innerHTML = `<div class="tier">${esc(h.tier)}</div><div class="hn">${esc(h.name)}</div>
       <div class="hc">${esc((h.city || "").split("(")[0])}</div>
       <div class="hbar"><i style="width:${r?.occ != null ? Math.min(100, r.occ).toFixed(1) : 0}%"></i></div>
@@ -2536,9 +2585,15 @@ function renderHotelCards() {
 }
 
 /* ================= DASHBOARD (ภาคผนวก) ================= */
+/* ใช้ฐานเดียวกับหน้าแรก: รวม Service · ไม่รวม VAT · Occ จากห้องพร้อมขายจริง */
+function dashKpi(h) {
+  const k = h.kpi || {}, r = lnRow(h);
+  return { ...k, mtd: netOf(k.mtd), revLast: netOf(k.revLast),
+    occ: r?.occ != null ? +r.occ.toFixed(1) : k.occ, adr: r?.adr ?? null, revpar: r?.revpar ?? null };
+}
 function renderDash() {
   const h = hotelByKey(STATE.hotel); if (!h) return;
-  const k = h.kpi || {};
+  const k = dashKpi(h);
   $("#dashHotelName").textContent = h.name;
   $("#execDate").textContent = new Date().toLocaleDateString("th-TH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   $("#dashDataStatus").innerHTML = statusHTML("PMS", connectorFor(h, "pms")) + statusHTML("Channel Manager", connectorFor(h, "channel"));
@@ -2580,7 +2635,7 @@ function renderDash() {
   else decisions.push(["รอฐานเปรียบเทียบรายได้", "มี MTD จาก ERP แล้ว แต่ยังไม่มียอดช่วงก่อนหน้าที่ตรวจสอบได้ จึงไม่คำนวณเปอร์เซ็นต์เปลี่ยนแปลง"]);
   $("#decisionList").innerHTML = decisions.slice(0, 3).map(([title, note]) => `<div class="decision"><strong>${title}</strong>${note}</div>`).join("");
   const cards = [
-    { t: "อัตราเข้าพักวันนี้", ic: "🛏️", v: (k.occ || 0) + "%", d: occDelta == null ? "ยังไม่มีฐานเปรียบเทียบ" : (occDelta >= 0 ? "▲ +" : "▼ ") + occDelta + " จุด vs ช่วงก่อน", cls: occDelta == null ? "flat" : occDelta >= 0 ? "up" : "down" },
+    { t: "อัตราเข้าพักเมื่อคืน", ic: "🛏️", v: (k.occ || 0) + "%", d: occDelta == null ? "ยังไม่มีฐานเปรียบเทียบ" : (occDelta >= 0 ? "▲ +" : "▼ ") + occDelta + " จุด vs ช่วงก่อน", cls: occDelta == null ? "flat" : occDelta >= 0 ? "up" : "down" },
     { t: "ADR (ราคาขายเฉลี่ย)", ic: "💵", v: baht(k.adr), d: "ราคาฐาน " + baht(h.base_rate), cls: "flat" },
     { t: "RevPAR (รายได้/ห้อง)", ic: "📈", v: baht(k.revpar), d: "ตัวชี้วัด Yield สำคัญ", cls: "flat" },
     { t: "รายได้เดือนนี้ (MTD)", ic: "🏦", v: money(k.mtd), d: revDelta == null ? "ยอดสะสมจากรายงาน ERP" : (revDelta >= 0 ? "▲ +" : "▼ ") + revDelta.toFixed(1) + "% vs ช่วงก่อน", cls: revDelta == null ? "flat" : revDelta >= 0 ? "up" : "down" },
@@ -2588,7 +2643,7 @@ function renderDash() {
   $("#kpiGrid").innerHTML = cards.map(c => `<div class="kpi"><div class="k-t">${c.ic} ${c.t}</div>
     <div class="k-v">${c.v}</div><div class="k-d ${c.cls}">${c.d}</div></div>`).join("");
 
-  const rows = DATA.hotels.map(hh => ({ hh, k: hh.kpi || {}, live: hasRealKpi(hh) })).sort((a, b) => (b.live ? b.k.revpar : -1) - (a.live ? a.k.revpar : -1));
+  const rows = DATA.hotels.map(hh => ({ hh, k: dashKpi(hh), live: hasRealKpi(hh) })).sort((a, b) => (b.live ? b.k.revpar : -1) - (a.live ? a.k.revpar : -1));
   $("#groupTable tbody").innerHTML = rows.map(r => {
     if (!r.live) return `<tr><td><b>${esc(r.hh.name)}</b><br><span style="font-size:11px;color:var(--muted)">${esc(r.hh.tier)}</span></td><td colspan="4" style="text-align:center;color:var(--muted)">— ยังไม่เชื่อม PMS / ยังไม่มีข้อมูล —</td><td><span class="tag gray">ไม่มีข้อมูล</span></td></tr>`;
     const occ = r.k.occ || 0;
@@ -2641,7 +2696,7 @@ function renderPricing() {
 function renderOccAlert(occ, h) {
   const soonHigh = isConnected(h, "event") && DATA.events.some(e => e.source === "auto" && e.source_url && e.fetched_at
     && e.status === "confirmed" && eventRelevantToHotel(e, h) && e.impact === "high"
-    && new Date(e.ev_date) >= new Date() && (new Date(e.ev_date) - new Date()) < 30 * 864e5);
+    && dayDiff(dLocal(e.ev_date), dToday()) >= 0 && dayDiff(dLocal(e.ev_date), dToday()) < 30);
   let html;
   if (occ >= 71 && soonHigh) html = `<div class="alert warn"><span>🔥</span><span><b>สัญญาณดันราคา!</b> Occ สูง (${occ}%) + มี Event ใหญ่ในพื้นที่ → <b>ปรับขึ้นราคา</b> และ <b>ตั้ง Min Stay 2 คืน</b></span></div>`;
   else if (occ >= 71) html = `<div class="alert warn"><span>📈</span><span>Occ สูง (${occ}%) — ดันราคา Walk-in/Direct ได้เต็มที่</span></div>`;
@@ -2768,20 +2823,20 @@ function renderEvents() {
     return true;
   }).sort((a, b) => new Date(a.ev_date) - new Date(b.ev_date));
 
-  const soon = list.filter(e => { const d = Math.ceil((new Date(e.ev_date) - today) / 864e5); return d >= 0 && d <= lead; });
+  const soon = list.filter(e => { const d = dayDiff(dLocal(e.ev_date), today); return d >= 0 && d <= lead; });
   const chinaRisk = list.find(e => e.event_type === "china_holiday" && e.demand_effect === "decrease");
   $("#notifyBanner").innerHTML = chinaRisk
     ? `<div class="alert warn"><span>🇨🇳</span><span><b>Bowin Demand Warning:</b> ${esc(chinaRisk.name)} ${esc(chinaRisk.ev_date)}${chinaRisk.end_date ? "–" + esc(chinaRisk.end_date) : ""} · ${esc(chinaRisk.rec || "เตรียมชดเชยดีมานด์บริษัทจีน")}</span></div>`
     : soon.length
     ? `<div class="alert warn"><span>🔔</span><span><b>แจ้งเตือนล่วงหน้า ${lead} วัน:</b> มี ${soon.length} กิจกรรมกำลังจะถึง — ` +
-      soon.slice(0, 3).map(e => `${esc(e.name)} (อีก ${Math.ceil((new Date(e.ev_date) - today) / 864e5)} วัน)`).join(", ") +
+      soon.slice(0, 3).map(e => `${esc(e.name)} (อีก ${dayDiff(dLocal(e.ev_date), today)} วัน)`).join(", ") +
       (soon.length > 3 ? " ..." : "") + " · พิจารณาปรับราคา/ตั้ง Min Stay</span></div>"
     : `<div class="alert ok"><span>✅</span><span>ยังไม่มีกิจกรรมภายใน ${lead} วันข้างหน้า</span></div>`;
 
   const impLbl = { high: "ผลกระทบสูง", med: "ปานกลาง", low: "เล็กน้อย" };
   const typeLbl = {thai_holiday:"🇹🇭 วันหยุดไทย",china_holiday:"🇨🇳 วันหยุดจีน",concert:"🎤 คอนเสิร์ต",golf:"⛳ กอล์ฟ",academic:"🎓 แข่งขันวิชาการ",government_exam:"📝 สอบราชการ",sports:"🏃 กีฬา",conference:"🤝 ประชุม",festival:"🎪 เทศกาล",event:"📅 Event"};
   $("#eventList").innerHTML = list.map(e => {
-    const d = new Date(e.ev_date); const days = Math.ceil((d - today) / 864e5);
+    const d = dLocal(e.ev_date); const days = dayDiff(d, today);
     const isSoon = days >= 0 && days <= lead;
     const srcTag = '<span class="tag b" style="margin-left:6px">ออนไลน์ยืนยันแล้ว</span>';
     const hid = e.status === "hidden" ? '<span class="tag gray" style="margin-left:6px">ซ่อน</span>' : "";
@@ -2792,7 +2847,7 @@ function renderEvents() {
     const endLabel = e.end_date && e.end_date !== e.ev_date ? `–${new Date(e.end_date).toLocaleDateString("th-TH", {day:"numeric",month:"short"})}` : "";
     return `<div class="event ${isSoon ? "soon" : ""}">
       <div class="ev-date"><div class="d">${d.getDate()}</div><div class="m">${M[d.getMonth()]}</div>
-        <div class="countdown">${days === 0 ? "วันนี้" : "อีก " + days + " วัน"}</div></div>
+        <div class="countdown">${days < 0 ? "กำลังจัดอยู่" : days === 0 ? "วันนี้" : "อีก " + days + " วัน"}</div></div>
       <div><div class="ev-name">${esc(e.name)}${srcTag}${hid}</div>
         <div class="ev-meta">${typeLbl[e.event_type] || typeLbl.event} · ${effect} · ${esc(e.ev_date)}${endLabel}</div>
         <div class="ev-meta">📍 ${esc(e.area || e.city || "")} · ${esc(e.note || "")}</div>
